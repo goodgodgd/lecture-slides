@@ -82,7 +82,7 @@
     벽까지 거리를 재는 일은 새 노드 <code>wall_range</code>가 맡고, <code>turtle_drive</code>는 그 토픽을 받는다.
   </p>
   <div class="tablewrap">
-  <table>
+  <table><caption>v8~v11에서 더해지는 것</caption>
     <tr><th>단계</th><th>더하는 것</th><th>바뀌는 파일</th><th>거북이는</th></tr>
     <tr><td><strong>v8</strong> (④절)</td><td>새 노드 <code>wall_range</code> — 자세를 받아 <strong>가장 가까운 벽까지 거리</strong>를 <code>sensor_msgs/msg/Range</code>로 <strong>best effort</strong> 발행</td><td><code>src/wall_range.cpp</code>(새) · <code>CMakeLists.txt</code> · <code>package.xml</code> · launch</td><td>v7과 같다. 토픽이 하나 는다</td></tr>
     <tr><td><strong>v9</strong> (⑤절)</td><td><code>turtle_drive</code>가 범위 판정을 <code>/turtle1/wall_range</code>로 한다</td><td><code>turtle_drive.cpp</code> · <code>CMakeLists.txt</code></td><td>구독 QoS가 기본값이면 <strong>출발도 안 한다</strong> → <code>SensorDataQoS()</code>로 고친다</td></tr>
@@ -127,7 +127,7 @@
   </p>
 
   <div class="tablewrap">
-  <table>
+  <table><caption>QoS 정책과 고를 수 있는 값</caption>
     <tr><th>정책</th><th>고를 수 있는 값</th><th>코드의 기본 (<code>10</code>을 줄 때)</th><th><code>rclcpp::SensorDataQoS()</code></th></tr>
     <tr><td>Reliability</td><td>RELIABLE · BEST_EFFORT</td><td><strong>RELIABLE</strong></td><td><strong>BEST_EFFORT</strong></td></tr>
     <tr><td>History · Depth</td><td>KEEP_LAST + N · KEEP_ALL</td><td>KEEP_LAST 10</td><td>KEEP_LAST 5</td></tr>
@@ -146,7 +146,7 @@
     「다시 보내 주겠다」(reliable)를 약속한 쪽은 「안 보내 줘도 된다」(best effort)를 요구하는 쪽과 붙을 수 있다. 거꾸로 「다시 보내 줘야 한다」를 요구하는 쪽에 「다시 안 보낸다」는 쪽은 붙을 수 없다.
   </p>
   <div class="tablewrap">
-  <table>
+  <table><caption>Reliability의 짝과 연결 여부</caption>
     <tr><th>보내는 쪽 (발행)</th><th>받는 쪽 (구독)</th><th>붙나</th></tr>
     <tr><td>RELIABLE</td><td>RELIABLE</td><td>붙는다</td></tr>
     <tr><td>RELIABLE</td><td>BEST_EFFORT</td><td>붙는다 — 받는 쪽은 다시 보내 달라고 하지 않을 뿐이다</td></tr>
@@ -201,7 +201,7 @@ float32 range           # range data [m]
 float32 variance        # variance of the range sensor
 (주석 줄은 줄였다)</code></pre>
   <div class="tablewrap">
-  <table>
+  <table><caption>sensor_msgs/msg/Range의 필드</caption>
     <tr><th>필드</th><th>뜻</th><th><code>wall_range</code>가 넣는 값</th></tr>
     <tr><td><code>header.stamp</code></td><td>이 값을 <strong>잰 시각</strong> (17회 <code>Header</code>)</td><td>계산한 순간의 시각 <code>this-&gt;now()</code> — ⑥절에서 「받은 값의 나이」를 재는 데 쓴다</td></tr>
     <tr><td><code>header.frame_id</code></td><td>어느 좌표계에서 잰 값인가 (17회)</td><td><code>"turtle1"</code> — 거북이에 붙은 센서. ⑩절 rviz2가 이 이름을 본다</td></tr>
@@ -803,7 +803,7 @@ Node name: turtle_drive
     40초 동안 turtlesim의 <code>Oh no! I hit the wall!</code>은 한 줄도 없었다.
   </p>
   <div class="tablewrap">
-  <table>
+  <table><caption>받는 토픽에 따른 구독 QoS</caption>
     <tr><th>받는 토픽</th><th>구독 QoS</th><th>왜</th></tr>
     <tr><td>센서 — <code>/scan</code>(라이다) · 카메라 · 우리 <code>/turtle1/wall_range</code></td><td><code>rclcpp::SensorDataQoS()</code></td><td>보내는 쪽이 대개 best effort다. reliable로 받으면 안 붙는다</td></tr>
     <tr><td>명령·상태 — <code>/turtle1/cmd_vel</code> · <code>/turtle1/pose</code></td><td><code>10</code> (기본)</td><td>보내는 쪽이 reliable이다. 잃으면 곤란한 값이다</td></tr>
@@ -1067,7 +1067,7 @@ ament_package()</code></pre></div>
     오늘 보는 것은 멈추지는 않고 <strong>느리기만 한</strong> 경우다. 거리는 16 ms마다(초당 62.5번) 오는데 콜백 하나가 50 ms 걸린다면, 콜백이 하나를 처리하는 동안 세 개쯤이 더 도착한다.
   </p>
   <div class="tablewrap">
-  <table>
+  <table><caption>구독 큐 깊이에 따라 받는 값</caption>
     <tr><th>구독 큐 깊이</th><th>처리하는 동안 도착한 메시지는</th><th>콜백이 다음에 받는 값</th></tr>
     <tr><td>1</td><td>가장 최근 하나만 남고 나머지는 <strong>버려진다</strong></td><td>최신 값 — 대신 사이 값들을 못 본다</td></tr>
     <tr><td>5 (<code>SensorDataQoS</code>)</td><td>최근 다섯까지 쌓이고 그보다 오래된 것은 버려진다</td><td>큐에서 가장 오래된 것 — 약 4 × 16 ms 전 값</td></tr>
@@ -1177,7 +1177,7 @@ const double took_ms = std::chrono::duration&lt;double, std::milli&gt;(t1 - t0).
   </figure>
   <p>네 설정을 한 표로 모았다. 거북이가 무작위로 움직이므로 돌릴 때마다 숫자가 조금씩 다르다 — 처리 50 ms인 두 판은 두 번씩 돌려 둘 다 적었다. 「벽에 가장 가까이 간 거리」는 검증용 노드로 1분 동안 거북이 자세를 받아 잰 것이다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>처리 시간과 큐 깊이에 따른 결과</caption>
     <tr><th>work_ms · range_depth</th><th>받은 값의 나이</th><th>1초에 처리한 거리</th><th>1분 동안 벽 경고</th><th>벽에 가장 가까이 간 거리 (margin 1.0 m)</th></tr>
     <tr><td>0 · 5</td><td>0.0~0.6 ms</td><td>62~63개 (전부)</td><td>0줄</td><td>0.86 m</td></tr>
     <tr><td>50 · 1</td><td>0.1~16 ms</td><td>20개</td><td>0줄</td><td>0.68 m</td></tr>
@@ -1424,7 +1424,7 @@ int main(int argc, char ** argv)
     다른 하나는 <strong>주기 제한</strong>(throttle)이다. 같은 자리의 로그를 「N ms에 한 번만」 찍게 한다.
   </p>
   <div class="tablewrap">
-  <table>
+  <table><caption>로그 수준과 매크로</caption>
     <tr><th>수준</th><th>매크로</th><th>기본으로 보이나</th><th>쓰는 자리</th></tr>
     <tr><td>DEBUG</td><td><code>RCLCPP_DEBUG</code></td><td>안 보인다</td><td>콜백마다의 자세한 값 — 문제를 찾을 때만 켠다</td></tr>
     <tr><td>INFO</td><td><code>RCLCPP_INFO</code> · <code>RCLCPP_INFO_THROTTLE</code></td><td>보인다</td><td>시작 설정, 상태가 바뀐 순간(「범위 밖 — 돕니다」), 1초 요약</td></tr>
@@ -2018,7 +2018,7 @@ $ ros2 bag play drive1 --topics /turtle1/wall_range /turtle1/pose       # 터미
     공간에 그려 보는 도구가 <strong>rviz2</strong>다(ROS visualization). 메시지의 <code>header.frame_id</code>(17회)를 보고 「그 좌표계에서 이만큼」으로 그린다. 오늘은 시연으로 짧게 보고, 24·26회에서 라이다 점을 띄울 때 제대로 쓴다.
   </p>
   <div class="tablewrap">
-  <table>
+  <table><caption>rviz2에서 Range를 띄우는 순서</caption>
     <tr><th>순서</th><th>rviz2에서 하는 일</th><th>오늘 고른 것</th></tr>
     <tr><td>1</td><td><code>rviz2</code>를 띄운다</td><td>터미널에서 <code>rviz2</code></td></tr>
     <tr><td>2</td><td>왼쪽 <code>Global Options</code> → <strong>Fixed Frame</strong> — 화면의 기준이 되는 좌표계</td><td><code>turtle1</code> — 메시지의 <code>frame_id</code>와 같게</td></tr>
@@ -2045,7 +2045,7 @@ $ ros2 bag play drive1 --topics /turtle1/wall_range /turtle1/pose       # 터미
   <!-- ── ⑪ 3부 정리 ── -->
   <h2 id="part3">⑪ 3부 정리 — 15~22회 <span class="badge b-green">🟢 읽어 둔다</span></h2>
   <div class="tablewrap">
-  <table>
+  <table><caption>3부(15~22회)에서 쌓은 것</caption>
     <tr><th>회</th><th>쌓은 것</th><th>남은 질문 (막혔을 때 이 회차를 다시 연다)</th></tr>
     <tr><td>15</td><td>ROS 설계 철학 — 노드로 쪼갠다</td><td>왜 함수가 아니라 프로세스로 나누나</td></tr>
     <tr><td>16</td><td>설치, <code>source</code>, 작업공간 <code>~/ros_ws</code>, <code>colcon build</code></td><td><code>ros2: command not found</code>가 뜬다</td></tr>
@@ -2209,7 +2209,7 @@ ament_package()</code></pre></div>
   <p>앞 회차 연습문제를 했으면 <code>~/ros_ws/src/turtle_watch/</code>의 파일을 이 세 파일로 바꾼다. <code>turtle_drive</code>는 띄우지 않고 turtlesim과 <code>wall_range</code>만 띄운 뒤, 거북이는 <code>turtle_teleop_key</code>(18회)로 벽 쪽으로 몰아 본다.</p>
   <h3>할 일</h3>
   <div class="tablewrap">
-  <table>
+  <table id="tab-ex-fix"><caption>연습문제에서 고칠 것</caption>
     <tr><th>고칠 것</th><th>오늘 어디서 했나</th><th>확인하는 법</th></tr>
     <tr><td><code>/turtle1/pose</code>로 직접 계산하는 대신 <code>turtle_drive</code> 패키지의 <code>wall_range</code>가 보내는 <code>/turtle1/wall_range</code>를 받아 경고한다</td><td>④ · ⑤</td><td><code>ros2 topic info -v /turtle1/wall_range</code>에서 <code>wall_watch</code>의 Reliability가 <code>BEST_EFFORT</code>, 경고 줄에 받은 거리가 찍힌다</td></tr>
     <tr><td>의존성 <code>sensor_msgs</code> 두 곳 (이제 안 쓰는 <code>turtlesim</code>은 뺀다)</td><td>④</td><td><code>colcon info turtle_watch</code>의 <code>build:</code>·<code>run:</code></td></tr>
@@ -2223,14 +2223,14 @@ ament_package()</code></pre></div>
     ~/ros_ws/src/turtle_watch 패키지의 wall_watch 노드를 고쳐 줘. 고치기 전에 아래 기준마다 어느 파일·줄을 바꿀지 표로 먼저 보여 줘. 기준: /turtle1/pose 로 직접 계산하는 대신 /turtle1/wall_range(sensor_msgs/msg/Range, best effort 로 발행됨)를 rclcpp::SensorDataQoS() 로 구독하고 range 값이 1.5 m 보다 작으면 경고, sensor_msgs 는 package.xml 과 CMakeLists.txt 양쪽에 넣고 안 쓰게 된 turtlesim 의존성은 뺄 것, 콜백 처리 시간을 std::chrono::steady_clock 으로 재서 ms 로, 메시지마다 찍는 줄은 RCLCPP_DEBUG, 요약(받은 개수·거리·처리 시간)은 RCLCPP_INFO_THROTTLE 로 1000 ms 에 한 번, 경고도 RCLCPP_WARN_THROTTLE 로 1000 ms 에 한 번. 빌드는 ~/ros_ws 에서 colcon build --packages-select turtle_watch 로 해 줘. 확인은 내가 할게.
   </div>
   <p>
-    정답은 하나가 아니다. 위 표의 「확인하는 법」이 전부 통과하면 된 것이다. 첫째 줄은 돌려 봐야 확실하다 — 받은 코드가 구독 QoS를 숫자로 두었다면 빌드도 실행도 되는데 아무 줄도 안 찍힌다.
+    정답은 하나가 아니다. <a class="ref" href="#tab-ex-fix"></a>의 「확인하는 법」이 전부 통과하면 된 것이다. 첫째 줄은 돌려 봐야 확실하다 — 받은 코드가 구독 QoS를 숫자로 두었다면 빌드도 실행도 되는데 아무 줄도 안 찍힌다.
   </p>
 
   <!-- ── 한 장 요약표 ── -->
   <h2 id="summary">한 장 요약</h2>
   <p class="readme-first">무엇을 먼저 볼지: <strong>오른쪽 열</strong>이 받은 코드를 검사하거나 막혔을 때 보는 기준이다.</p>
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>이 회차 한 장 요약</caption>
     <tr><th>용어</th><th>코드·명령에서 이렇게 보인다</th><th>이것만 알면 된다</th></tr>
     <tr><td>QoS · Reliability</td><td><code>RELIABLE</code> / <code>BEST_EFFORT</code> (<code>ros2 topic info -v</code>)</td><td>잃은 메시지를 다시 보내 주나. <strong>센서는 대개 best effort, 명령은 reliable</strong></td></tr>
     <tr><td>History · Depth</td><td><code>KEEP_LAST</code>, 큐 깊이 <code>10</code> · <code>5</code> · <code>1</code></td><td>밀렸을 때 몇 개까지 쌓아 두나. <strong>크면 안 잃는 대신 늦어진다</strong></td></tr>
@@ -2249,7 +2249,7 @@ ament_package()</code></pre></div>
   <!-- ── 프롬프트 모음 ── -->
   <h2 id="prompts">🤖 오늘 나온 프롬프트 모음 <span class="badge b-green">🟢 맡긴다</span></h2>
   <div class="tablewrap">
-  <table>
+  <table><caption>오늘 나온 프롬프트</caption>
     <tr><th>이럴 때</th><th>이렇게 말한다</th></tr>
     <tr><td>센서 토픽을 구독하는 코드를 받을 때</td><td>"/turtle1/wall_range(sensor_msgs/msg/Range)를 구독해 줘. 발행 쪽이 best effort 이니 구독 QoS 는 숫자 대신 rclcpp::SensorDataQoS() 로, 콜백은 ConstSharedPtr 로 받아 줘. sensor_msgs 는 package.xml 과 CMakeLists.txt 양쪽에."</td></tr>
     <tr><td>echo로는 오는데 콜백이 안 불릴 때</td><td>⑤절 프롬프트 — <code>info -v</code>로 양쪽 Reliability를 표로 먼저, 이름은 바꾸지 말 것</td></tr>
@@ -2319,5 +2319,6 @@ $ ros2 bag play drive1 --topics /turtle1/wall_range /turtle1/pose --clock</code>
 </div>
 
 <script src="../assets/site.js" defer></script>
+<script src="assets/lecture.js" defer></script>
 </body>
 </html>

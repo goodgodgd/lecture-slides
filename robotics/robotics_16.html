@@ -94,7 +94,7 @@
     우분투 판이 다르면 같은 이름의 패키지가 아예 없다. 이 강의에서 쓰는 둘을 표로 놓으면 이렇다.
   </p>
   <div class="tablewrap">
-  <table>
+  <table><caption>이 강의에서 쓰는 배포판과 우분투</caption>
     <tr><th>배포판</th><th>짝이 되는 우분투</th><th>지원 종료</th><th>이 강의에서</th></tr>
     <tr><td><strong>Jazzy Jalisco</strong></td><td><strong>24.04</strong> (코드명 <code>noble</code>)</td><td>2029년 5월</td><td><strong>쓴다</strong> — 남은 지원 기간이 가장 길다</td></tr>
     <tr><td>Humble Hawksbill</td><td>22.04 (코드명 <code>jammy</code>)</td><td>2027년 5월</td><td>쓰지 않는다. 인터넷 자료가 가장 많은 판이라 검색하면 자주 보인다</td></tr>
@@ -186,7 +186,7 @@ $ sudo apt install -y ros-jazzy-desktop ros-dev-tools</code></pre>
   <h3>2-1 줄마다 무엇을 하나</h3>
   <p class="readme-first">읽는 법: 왼쪽은 위 명령의 줄 번호, 가운데가 그 줄이 시스템에 남기는 것이다. <strong>무엇이 남는지 알면 확인할 수 있다.</strong></p>
   <div class="tablewrap">
-  <table>
+  <table><caption>설치 명령 줄마다 하는 일</caption>
     <tr><th>줄</th><th>하는 일</th><th>무엇이 남나</th></tr>
     <tr><td>1</td><td>우분투 창고의 목록을 새로 받는다</td><td>아무것도 깔리지 않는다. 목록만 새것이 된다</td></tr>
     <tr><td>2</td><td>뒤에서 쓸 도구 셋을 깐다 — 파일 내려받기(<code>curl</code>), 서명 검사(<code>gnupg</code>), 창고 추가 명령(<code>software-properties-common</code>)</td><td>WSL 우분투에는 이미 깔려 있는 경우가 많다. 그러면 「is already the newest version」이라고만 하고 지나간다</td></tr>
@@ -277,7 +277,7 @@ bash: /etc/apt/sources.list.d/test.list: Permission denied</code></pre>
   <h3>2-4 🔧 세팅 블록 — 직접 치면 / 시키면 / 확인하는 것</h3>
   <p class="readme-first">무엇을 먼저 볼지: <strong>맨 오른쪽 열</strong>. 에이전트가 「완료했습니다」라고 해도 그 칸은 여러분이 직접 친다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>세팅 블록 — 직접 치면 / 시키면 / 확인하는 것</caption>
     <tr><th>무엇을 하나</th><th>직접 치면</th><th>에이전트에게 시키는 문장 🤖</th><th>내가 확인하는 것 ✅</th></tr>
     <tr><td>우분투 판 확인</td><td><code>cat /etc/os-release | head -2</code></td><td>(시키지 않는다 — 한 줄이다)</td><td><code>24.04</code>가 보이나</td></tr>
     <tr><td>저장소 등록 (1~6번 줄)</td><td>위 1~6번 줄</td><td>"ROS 2 Jazzy apt 저장소를 등록해 줘. <code>sudo</code>가 붙는 명령은 실행 전에 보여 줘."</td><td><code>ros2.list</code>에 <code>noble main</code>, <code>apt update</code>에 <code>packages.ros.org</code> 줄</td></tr>
@@ -408,9 +408,9 @@ $ echo $AMENT_PREFIX_PATH
   <p>
     이제 <code>ros2 run demo_nodes_cpp talker</code>(⑦절에서 칠 명령) 한 줄이 어떤 순서로 실행 파일을 찾아가는지 그릴 수 있다.
     상황은 이렇다 — <strong>같은 명령을 source 한 터미널과 안 한 터미널에서 쳤다.</strong>
-    아래 그림에서 볼 것은 <strong>어디서 갈라지는가</strong>다.
+    <a class="ref" href="#fig-source-flow"></a>에서 볼 것은 <strong>어디서 갈라지는가</strong>다.
   </p>
-  <figure>
+  <figure id="fig-source-flow">
     <img src="assets/img/16_source_flow.png" width="760"
          alt="ros2 run demo_nodes_cpp talker 를 쳤을 때 셸이 실행 파일을 찾는 흐름도. 먼저 PATH 에서 ros2 를 찾고, 찾으면 /opt/ros/jazzy/bin/ros2 가 실행된다. 그 ros2 가 AMENT_PREFIX_PATH 에서 demo_nodes_cpp 를 찾아 /opt/ros/jazzy/lib/demo_nodes_cpp/talker 를 실행한다. source 하지 않은 터미널에서는 첫 단계에서 bash: ros2: command not found 로 끝난다">
     <figcaption>갈림길은 <strong>첫 상자 ①</strong> 하나다. source를 안 한 터미널은 붉은 점선으로 빠져서 <code>command not found</code>로 끝나고,
@@ -514,7 +514,7 @@ $ ros2 pkg prefix demo_nodes_cpp
   <h3>5-2 작업공간 안의 폴더 넷</h3>
   <p class="readme-first">읽는 법: 사람이 손대는 것은 <strong>첫 줄 하나</strong>다. 나머지 셋은 <code>colcon build</code>가 만든다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>작업공간 안의 폴더 넷</caption>
     <tr><th>폴더</th><th>누가 만드나</th><th>무엇이 들어 있나</th><th>지워도 되나</th></tr>
     <tr><td><code>src/</code></td><td><strong>사람</strong> (<code>mkdir</code>)</td><td>내 패키지의 소스. 패키지 하나가 폴더 하나다</td><td><strong>안 된다</strong> — 내 코드다</td></tr>
     <tr><td><code>build/</code></td><td><code>colcon build</code></td><td>컴파일 중간 산출물. 2부에서 <code>cmake -B build</code>로 만들던 그 <code>build</code>와 같은 것이 패키지마다 하나씩</td><td>된다. 다시 빌드하면 생긴다</td></tr>
@@ -674,7 +674,7 @@ build  install  l06  l08  l09  log</code></pre>
 $ colcon list
 $</code></pre>
   <div class="tablewrap">
-  <table>
+  <table><caption>폴더마다 들어 있는 것과 빌드 명령</caption>
     <tr><th>폴더</th><th>무엇이 들어 있나</th><th>빌드 명령</th></tr>
     <tr><td><code>~/robot_ws/lNN/…</code></td><td>2부 C++ 실습 — 그냥 CMake 프로젝트</td><td><code>cmake -S . -B build</code> → <code>cmake --build build</code> (지금까지처럼)</td></tr>
     <tr><td><code>~/ros_ws/src/…</code></td><td>3부부터의 ROS 2 패키지</td><td><code>~/ros_ws</code>에서 <code>colcon build</code></td></tr>
@@ -729,7 +729,7 @@ $</code></pre>
 
   <h3>7-1 출력 읽는 법</h3>
   <div class="tablewrap">
-  <table>
+  <table><caption>출력에서 볼 곳</caption>
     <tr><th>어디를 보나</th><th>무엇을 확인하나</th></tr>
     <tr><td><strong>listener의 숫자</strong></td><td><strong>1씩 늘며 올라가나.</strong> 이 숫자가 올라가면 통신이 되는 것이다. 오늘의 판정은 이 한 칸이다</td></tr>
     <tr><td>listener의 첫 숫자</td><td>1이 아니라 2부터 시작했다. listener를 1초 늦게 띄웠기 때문이다 — <strong>띄우기 전에 보낸 글은 받지 않는다</strong></td></tr>
@@ -873,7 +873,7 @@ ls</code></pre>
   <h2 id="summary">한 장 요약</h2>
   <p class="readme-first">무엇을 먼저 볼지: <strong>오른쪽 「확인하는 법」 열</strong>이다. 그 칸을 직접 쳐 보지 않았으면 그 줄은 안 끝난 것이다.</p>
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>이 회차 한 장 요약</caption>
     <tr><th>무엇</th><th>무엇이 바뀌나</th><th>확인하는 법</th><th>누가</th></tr>
     <tr><td>apt 저장소 등록</td><td><code>apt</code>가 ROS 패키지를 받아 올 주소와 서명 키가 생긴다</td><td><code>cat /etc/apt/sources.list.d/ros2.list</code>에 <code>noble main</code>이 보이나</td><td><span class="badge b-green">🟢</span></td></tr>
     <tr><td><code>ros-jazzy-desktop</code> 설치</td><td><code>/opt/ros/jazzy</code> 아래에 ROS 2 전체가 깔린다</td><td><code>ls /opt/ros/jazzy</code>에 <code>setup.bash</code>가 있나</td><td><span class="badge b-green">🟢</span></td></tr>
@@ -892,7 +892,7 @@ ls</code></pre>
   <!-- ══════════ 🤖 프롬프트 모음 ══════════ -->
   <h2 id="prompts">🤖 오늘 나온 프롬프트 모음 <span class="badge b-green">🟢 맡긴다</span></h2>
   <div class="tablewrap">
-  <table>
+  <table><caption>오늘 나온 프롬프트</caption>
     <tr><th>이럴 때</th><th>이렇게 말한다</th></tr>
     <tr><td>ROS 2를 처음 깔 때</td><td>"ROS 2 Jazzy를 설치해 줘. <code>sudo</code>가 붙는 명령은 실행하기 전에 한 줄씩 보여 주고 기다려."</td></tr>
     <tr><td><code>.bashrc</code>를 고칠 때</td><td>"<code>~/.bashrc</code> 끝에 <code>source /opt/ros/jazzy/setup.bash</code> 한 줄만 더해 줘. 다른 줄은 넣지 마."</td></tr>
@@ -954,7 +954,7 @@ lrwxrwxrwx root/root         0 2026-07-31 04:44 ./etc/apt/sources.list.d/ros2.so
       <code>setup.bash</code>는 ⑤절에서 본 것처럼 <strong>빌드할 때 기록된 아래층까지 같이</strong> 올린다.
     </p>
     <div class="tablewrap">
-    <table>
+    <table><caption>local_setup.bash와 setup.bash</caption>
       <tr><th>파일</th><th>올리는 것</th><th>언제 쓰나</th></tr>
       <tr><td><code>setup.bash</code></td><td>기록된 아래층 + 이 작업공간</td><td>보통은 이것. 이 강의는 이것만 쓴다</td></tr>
       <tr><td><code>local_setup.bash</code></td><td>이 작업공간만</td><td>아래층은 이미 올려 두었고 이것만 얹고 싶을 때</td></tr>
@@ -971,7 +971,7 @@ lrwxrwxrwx root/root         0 2026-07-31 04:44 ./etc/apt/sources.list.d/ros2.so
       작년에는 <code>.bashrc</code>에 스무 줄 가까이 넣었다. 지금 넣지 않는 이유와, 쓴다면 언제인지를 적어 둔다.
     </p>
     <div class="tablewrap">
-    <table>
+    <table><caption>.bashrc에 넣던 줄과 이 강의에서</caption>
       <tr><th>줄</th><th>무엇을 하나</th><th>이 강의에서</th></tr>
       <tr><td><code>source ~/…_ws/install/local_setup.bash</code></td><td>작업공간을 새 터미널마다 자동으로 올린다</td><td>넣지 않는다 — 19회에서 손으로 하는 이유를 본다</td></tr>
       <tr><td><code>export ROS_DOMAIN_ID=7</code></td><td>같은 망의 다른 ROS 컴퓨터와 섞이지 않게 번호를 나눈다</td><td>실물 로봇을 쓰는 23회에서 다룬다</td></tr>
@@ -1007,5 +1007,6 @@ lrwxrwxrwx root/root         0 2026-07-31 04:44 ./etc/apt/sources.list.d/ros2.so
 </div>
 
 <script src="../assets/site.js" defer></script>
+<script src="assets/lecture.js" defer></script>
 </body>
 </html>

@@ -84,7 +84,7 @@
     Simscape 모델과 Simulink 모델은 같은 편집기 안에 섞여 있지만 선의 뜻이 다르다.
   </p>
   <div class="tablewrap">
-  <table>
+  <table><caption>Simulink 신호선과 Simscape 물리 연결선</caption>
     <tr><th></th><th>Simulink 신호선</th><th>Simscape 물리 연결선</th></tr>
     <tr><td>모양</td><td>화살표가 있다 (검은 선)</td><td>화살표가 없다 (분야마다 색이 다르다 — 기계 초록, 전기 파랑)</td></tr>
     <tr><td>뜻</td><td>값 하나가 한쪽에서 다른 쪽으로 <strong>전해진다</strong></td><td>두 단자가 <strong>붙어 있다</strong> — 같은 위치·같은 전압을 갖는다</td></tr>
@@ -242,7 +242,7 @@ x_final = F0*dcgain(G)</code></pre>
   </figure>
   <p>오늘 쓰는 블록과 위치다. 9회처럼 캔버스를 더블클릭해 이름으로 넣어도 된다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>오늘 쓰는 블록과 4장의 소자</caption>
     <tr><th>블록</th><th>Foundation Library 위치</th><th>4장의 소자 · 역할</th></tr>
     <tr><td>Mass</td><td>Mechanical › Translational Elements</td><td>질량 \(M\) — 미분 요소</td></tr>
     <tr><td>Translational Spring</td><td>Mechanical › Translational Elements</td><td>스프링 \(k\) — 적분 요소</td></tr>
@@ -725,7 +725,7 @@ t = 0.50 s 에서 30.3 rpm — 최종값의 63.4 %
     기계 모델과 나란히 놓으면 블록이 하나씩 짝을 이룬다. ①에서 본 「접점에서 힘의 합은 0」이 전기에서는 「접점에서 전류의 합은 0」(키르히호프 전류 법칙)이 된다.
   </p>
   <div class="tablewrap">
-  <table>
+  <table><caption>기계 모델과 전기 모델의 짝</caption>
     <tr><th></th><th>기계 (④ · ⑦)</th><th>전기 (⑧)</th></tr>
     <tr><td>접점을 지나가는 양</td><td>힘 · 토크</td><td>전류</td></tr>
     <tr><td>두 단자의 차이로 재는 양</td><td>속도 · 각속도</td><td>전압</td></tr>
@@ -913,7 +913,7 @@ fprintf('t = %.2f s 에서 %.2f V — 최종값의 %.1f %%\n', t(i), v(i), 100*v
   <h2 id="summary">한 장 요약</h2>
   <p class="readme-first">왼쪽은 오늘 쓴 블록과 함수, 오른쪽은 그것이 모델링의 어느 자리인지다.</p>
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>이 회차 한 장 요약</caption>
     <tr><th>블록 · 함수</th><th>하는 일</th><th>모델링에서 쓰는 자리</th></tr>
     <tr><td><code>ssc_new</code></td><td>Simscape용 빈 모델을 기본 블록과 함께 연다</td><td>시작</td></tr>
     <tr><td><strong>Mass</strong> · <strong>Translational Spring</strong> · <strong>Translational Damper</strong></td><td>질량 \(M\) · 스프링 \(k\) · 댐퍼 \(b\)</td><td>기계 소자 (4장)</td></tr>
@@ -960,5 +960,6 @@ fprintf('t = %.2f s 에서 %.2f V — 최종값의 %.1f %%\n', t(i), v(i), 100*v
 </main>
 </div>
 <script src="../assets/site.js" defer></script>
+<script src="assets/lecture.js" defer></script>
 </body>
 </html>

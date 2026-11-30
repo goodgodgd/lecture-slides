@@ -186,7 +186,7 @@ add_executable(scan_list main.cpp)</code></pre></div>
   </p>
   <p class="readme-first">무엇을 먼저 볼지: <strong>맨 오른쪽 열</strong>이 고르는 기준이다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>컨테이너 셋과 이 과목에서 쓰는 자리</caption>
     <tr><th>컨테이너</th><th>크기가 정해지는 때</th><th>이 과목에서 쓰는 자리</th></tr>
     <tr><td><code>std::vector&lt;T&gt;</code></td><td>실행 중. 늘었다 줄었다 한다</td><td><strong>기본값.</strong> 라이다 값 360개, 찾아낸 콘 목록</td></tr>
     <tr><td><code>std::array&lt;T, N&gt;</code></td><td>컴파일할 때. 못 바꾼다</td><td>바퀴 속도 4개, x·y·z 3개</td></tr>
@@ -279,7 +279,7 @@ int main()
   </p>
   <p class="readme-first">무엇을 먼저 볼지: <strong>첫 줄이 기본값</strong>이고 나머지 두 줄은 예외다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>함수가 인자를 받는 세 가지 방식</caption>
     <tr><th>이렇게 받는다</th><th>언제</th><th>왜</th></tr>
     <tr><td><code>const T &amp;</code></td><td><strong>기본값.</strong> 함수가 값을 읽기만 할 때</td><td>사본이 안 만들어진다. <code>const</code>가 원본을 못 고친다는 것을 보장한다</td></tr>
     <tr><td><code>T</code> (값)</td><td><code>int</code>·<code>float</code>·<code>bool</code>처럼 8바이트 이하의 작은 값.<br>또는 어차피 사본이 필요할 때</td><td>작은 값은 참조로 받는 것이 <strong>오히려 손해</strong>다</td></tr>
@@ -560,7 +560,7 @@ int main()
   </p>
   <p class="readme-first">무엇을 먼저 볼지: <strong>맨 오른쪽 열</strong>에서 자기 상황을 찾는다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>범위 for 반복 변수의 세 가지 모양</caption>
     <tr><th>이렇게 쓴다</th><th>무슨 일이 나나</th><th>언제 쓰나</th></tr>
     <tr><td><code>for (const auto &amp; x : v)</code></td><td>사본 없음. 못 고침</td><td><strong>기본값.</strong> 읽기만 할 때</td></tr>
     <tr><td><code>for (auto &amp; x : v)</code></td><td>사본 없음. <strong>고칠 수 있음</strong></td><td>돌면서 값을 바꿔야 할 때</td></tr>
@@ -686,7 +686,7 @@ int main()
   <h3>6-4 개념 — 셋을 나란히 놓으면</h3>
   <p class="readme-first">무엇을 먼저 볼지: <strong>맨 오른쪽 열</strong>에서 자기 상황을 찾는다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>vector · deque · list의 넣고 빼기</caption>
     <tr><th>컨테이너</th><th>번호로 꺼내기 <code>[i]</code></th><th>끝에 넣고 빼기</th><th>앞에 넣고 빼기</th><th>중간에 넣고 빼기</th><th>언제 쓰나</th></tr>
     <tr><td><code>std::vector</code></td><td>바로</td><td>싸다</td><td><strong>전부 민다</strong></td><td>뒤를 전부 민다</td><td><strong>기본값.</strong> 뒤에만 붙이고 한 바퀴 도는 일 — 이 과목의 거의 전부</td></tr>
     <tr><td><code>std::deque</code></td><td>바로</td><td>싸다</td><td><strong>싸다</strong></td><td>짧은 쪽을 민다</td><td>새것은 뒤에 붙이고 오래된 것은 앞에서 버리는 <strong>대기열</strong></td></tr>
@@ -892,7 +892,7 @@ it != v.end()          // 아직 끝에 닿지 않았나</code></pre>
   </p>
   <p class="readme-first">무엇을 먼저 볼지: <strong>가운데 열</strong> — <code>it + n</code>이 되는지 안 되는지.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>반복자의 종류와 되는 연산</caption>
     <tr><th>종류</th><th>한 번에 n칸 <code>it + n</code> · 두 자리의 차 <code>it2 - it1</code></th><th>한 칸씩 <code>++it</code> · <code>--it</code></th><th>컨테이너</th></tr>
     <tr><td><strong>임의 접근 반복자</strong>(random access iterator)</td><td>된다</td><td>된다</td><td><code>vector</code> · <code>deque</code> · <code>array</code></td></tr>
     <tr><td><strong>양방향 반복자</strong>(bidirectional iterator)</td><td><strong>안 된다</strong> — 컴파일 오류</td><td>된다</td><td><code>list</code></td></tr>
@@ -1085,7 +1085,7 @@ int main()
   </p>
   <p>언제 무효화되는지는 컨테이너가 원소를 두는 방식(⑥절)에서 바로 나온다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>vector와 list의 반복자 무효화</caption>
     <tr><th>이런 일을 하면</th><th><code>vector</code></th><th><code>list</code></th></tr>
     <tr><td><code>push_back</code>으로 <strong>재할당</strong>이 일어나면 (④절)</td><td>원소가 전부 새 자리로 옮겨 가서 <strong>전부 무효</strong></td><td>재할당이 없다. 아무것도 무효가 되지 않는다</td></tr>
     <tr><td><code>erase(it)</code></td><td>뒤의 원소를 당기므로 <strong><code>it</code>와 그 뒤 전부 무효</strong></td><td>지운 원소를 가리키던 <code>it</code> 하나만 무효</td></tr>
@@ -1437,7 +1437,7 @@ add_executable(cone_list main.cpp)</code></pre></div>
     담는 동안의 8회는 남는 것이 맞다 — <code>push_back(c)</code>는 <code>c</code>의 사본을 컨테이너 안에 만들기 때문이다. 받은 코드에서 아래 항목이 전부 됐는지는 사람이 확인한다.
   </p>
   <div class="tablewrap">
-  <table>
+  <table id="tab-todo"><caption>연습문제에서 고칠 것과 확인하는 법</caption>
     <tr><th>고칠 것</th><th>오늘 어디서 했나</th><th>확인하는 법</th></tr>
     <tr><td><code>float wheel[4]</code>과 <code>wheel_count</code> → <code>std::array&lt;float, 4&gt;</code> 하나</td><td>②</td><td><code>wheel.size()</code>로 개수를 얻는다. <code>wheel_count</code>가 없다</td></tr>
     <tr><td><code>sum_x</code>의 인자를 <code>const &amp;</code>로</td><td>③</td><td>합을 구하는 동안의 복사가 8 줄어든다</td></tr>
@@ -1450,13 +1450,13 @@ add_executable(cone_list main.cpp)</code></pre></div>
     이 코드에서 기본값이 아닌 선택을 전부 찾아 이유를 한 줄씩 적은 뒤 고쳐 줘. C 배열은 <code>std::array</code>로, 읽기만 하는 인자는 <code>const</code> 참조로, 담기 전에 <code>reserve</code>, 범위 for는 <code>const auto &amp;</code>로.
     한 항목 고칠 때마다 빌드해서 복사 횟수가 어떻게 바뀌는지 알려 줘.
   </div>
-  <p>정답은 하나가 아니다. <strong>위 표의 「확인하는 법」이 전부 통과하면</strong> 된 것이다. 수업 시간에 몇 사람의 결과를 같이 본다.</p>
+  <p>정답은 하나가 아니다. <strong><a class="ref" href="#tab-todo"></a>의 「확인하는 법」이 전부 통과하면</strong> 된 것이다. 수업 시간에 몇 사람의 결과를 같이 본다.</p>
 
   <!-- ── 한 장 요약표 ── -->
   <h2 id="summary">한 장 요약 — 학기가 끝나도 이 표만 남으면 된다</h2>
   <p class="readme-first">무엇을 먼저 볼지: <strong>「기본값」이라고 적힌 세 줄</strong>이 오늘의 알맹이다. 나머지는 그 기본값을 벗어날 이유가 있을 때만 고른다.</p>
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>이 회차 한 장 요약</caption>
     <tr><th>용어</th><th>코드에서 이렇게 보인다</th><th>이것만 알면 된다</th></tr>
     <tr><td>컨테이너 · <code>std::vector</code> · <code>std::array</code></td><td><code>std::vector&lt;float&gt; v;</code> / <code>std::array&lt;float, 4&gt; w;</code></td><td><code>vector</code>가 <strong>기본값.</strong> 개수가 코드에 이미 적혀 있을 때만 <code>array</code>. C 배열은 안 쓴다</td></tr>
     <tr><td>값 전달 · 참조 전달</td><td><code>float front(const ScanMsg &amp; msg)</code></td><td>읽기만 할 인자는 <strong><code>const &amp;</code>가 기본값.</strong> 값으로 받으면 부를 때마다 사본이 생긴다</td></tr>
@@ -1475,7 +1475,7 @@ add_executable(cone_list main.cpp)</code></pre></div>
   <!-- ── 프롬프트 모음 ── -->
   <h2 id="prompts">🤖 오늘 나온 프롬프트 모음 <span class="badge b-green">🟢 맡긴다</span></h2>
   <div class="tablewrap">
-  <table>
+  <table><caption>오늘 나온 프롬프트 모음</caption>
     <tr><th>이럴 때</th><th>이렇게 말한다</th></tr>
     <tr><td>함수 인자가 보일 때</td><td>"<code>vector</code>나 구조체를 값으로 받는 인자를 찾아 줘. 읽기만 하는 것은 <code>const</code> 참조로 바꾸고, 작은 값은 그대로 둬."</td></tr>
     <tr><td>담는 코드일 때</td><td>"담는 코드 앞에 <code>reserve</code>를 넣어 줘. 개수는 원본 배열의 크기로 잡고, 숫자를 코드에 박지 말아 줘."</td></tr>
@@ -1538,5 +1538,6 @@ add_executable(cone_list main.cpp)</code></pre></div>
 </div>
 
 <script src="../assets/site.js" defer></script>
+<script src="assets/lecture.js" defer></script>
 </body>
 </html>

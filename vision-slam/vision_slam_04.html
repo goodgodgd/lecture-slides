@@ -30,7 +30,6 @@
 
 <nav class="toc">
   <div class="toc-title">이 회차 목차</div>
-  <a href="#summary">한 장 요약 — 다섯 단계</a>
   <a href="#pinhole">① 핀홀 모델</a>
   <a href="#pinhole" class="sub">1-1 투영이 보존하는 것과 잃는 것</a>
   <a href="#intrinsic">② 내부 파라미터 <span class="mono">K</span></a>
@@ -44,6 +43,7 @@
   <a href="#lab">🧪 점군 오버레이 — 사다리 4단</a>
   <a href="#draw">🎨 이 회차의 그림 — 세 판</a>
   <a href="#verify">🧪 맞는지 어떻게 아나</a>
+  <a href="#summary">한 장 요약 — 다섯 단계</a>
   <a href="#check">✅ 오늘의 점검</a>
   <a href="#more">조금 더 알아두면</a>
 </nav>
@@ -75,61 +75,6 @@
     정답 자세로 방 전체의 3차원 점군을 영상에 투영해 보는 것이다.
     <strong>2회의 좌표계와 오늘의 카메라 모델이 둘 다 맞아야만 겹친다.</strong>
   </p>
-
-  <h2 id="summary">한 장 요약 — 다섯 단계 <span class="badge b-lv">학기 내내 본다</span></h2>
-
-  <p class="readme-first">
-    세 번째 줄이 오늘 시간을 가장 많이 쓰는 곳이고, 네 번째 줄이 뒤 회차에서 가장 많이 말썽을 부리는 곳이다.
-  </p>
-
-  <div class="tablewrap">
-  <table class="summary-table">
-    <tr><th style="width:6%">단계</th><th>무엇을 하나</th><th>식</th><th>여기서 틀리면</th></tr>
-    <tr><td>1</td><td>월드 점을 <strong>카메라 좌표계</strong>로</td>
-      <td>\(\mathbf{p}_C = T_{WC}^{-1}\,\mathbf{p}_W,\quad T_{WC} = T_{WB}T_{BC}\)</td>
-      <td><strong>2회의 문제.</strong> 궤적이 90° 돌아간다</td></tr>
-    <tr><td>2</td><td>깊이로 나눠 <strong>정규화 좌표</strong>로</td>
-      <td>\(x = X/Z,\ y = Y/Z\)</td>
-      <td>\(Z \le 0\)을 안 걸러 <strong>뒤에 있는 점이 앞에 찍힌다</strong></td></tr>
-    <tr><td>3</td><td><strong>왜곡</strong>을 먹인다</td>
-      <td>\(x_d = x(1 + k_1r^2 + k_2r^4) + \cdots\)</td>
-      <td>모서리 점이 <strong>96 px</strong> 어긋난다 (③절)</td></tr>
-    <tr><td>4</td><td><strong>픽셀 좌표</strong>로</td>
-      <td>\(u = f_u x_d + c_u,\ v = f_v y_d + c_v\)</td>
-      <td>\(f_u\)와 \(f_v\)를 바꿔 넣으면 <strong>미세하게</strong> 틀린다</td></tr>
-    <tr><td>5</td><td>영상 밖인지 확인</td>
-      <td>\(0 \le u &lt; 752,\ 0 \le v &lt; 480\)</td>
-      <td>안 보이는 점을 관측으로 쓴다</td></tr>
-  </table>
-  </div>
-
-  <div class="interp">
-    <strong>해석:</strong> 1번과 5번은 식이 아니라 <strong>판정</strong>이다.
-    그리고 그 둘이 실전에서 사고가 가장 많이 나는 자리다.
-    수식이 맞아도 <strong>깊이가 음수인 점</strong>이나 <strong>화면 밖으로 나간 점</strong>을
-    그대로 관측으로 넣으면, 최적화가 조용히 이상한 답으로 끌려간다.
-  </div>
-
-  <div class="box firstseen">
-    <p class="boxtitle">🆕 표에서 처음 나오는 말</p>
-    <dl>
-      <dt>정규화 좌표 (normalized coordinates)</dt>
-      <dd>깊이로 나눈 뒤, <strong>아직 픽셀로 바꾸기 전</strong>의 좌표 \((x, y) = (X/Z, Y/Z)\).
-        카메라마다 다른 \(f_u, c_u\)를 떼어 낸 상태라 <strong>「광축과 이루는 방향」만 남는다.</strong>
-        <strong>여기서는 왜곡을 먹이는 자리를 정하는 데 썼다</strong> — 왜곡은 반드시 이 좌표에서 먹인다.
-        <strong>깊이 \(Z\)가 사라진 상태</strong>이기도 하다 — ①절 마지막에서 이 사실이 회수된다.</dd>
-      <dt>\(Z &gt; 0\) 검사 — <strong>cheirality</strong></dt>
-      <dd>「점이 카메라 앞에 있는가」. 뒤에 있는 점도 식을 그대로 통과하면
-        <strong>부호가 뒤집힌 채 화면 안에 찍힌다.</strong>
-        <strong>여기서는 2단계에서 걸러야 하는 것으로 나왔고</strong>,
-        5회에서 네 개의 해 중 하나를 고르는 조건으로 다시 나온다.</dd>
-      <dt>재투영 오차 (reprojection error)</dt>
-      <dd>3차원 점을 투영한 픽셀과 실제로 관측된 픽셀의 차이.
-        <strong>이 강의에서 최소화하게 될 값</strong>이고, 오늘 만드는 함수가 그 계산의 안쪽에 들어간다.
-        ④절에서 정의를 정확히 쓴다.</dd>
-    </dl>
-    <p class="later">재투영 오차를 실제로 줄이는 일은 8회(번들조정)에서 한다.</p>
-  </div>
 
   <h2 id="pinhole">① 핀홀 모델 — 렌즈를 지운다</h2>
 
@@ -176,7 +121,7 @@
   </p>
 
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>투영 뒤에 남는 것과 사라지는 것</caption>
     <tr><th style="width:34%">무엇</th><th>투영 뒤</th><th>어디서 쓰나</th></tr>
     <tr><td><strong>직선</strong></td><td><strong>직선으로 남는다</strong></td>
       <td>에피폴라 <em>선</em>이 선인 이유 (5회)</td></tr>
@@ -197,6 +142,26 @@
       \(\mathbf{p}_C = Z K^{-1}\tilde{\mathbf{u}}\)이므로, <strong>픽셀만으로는 3차원 점을 복원할 수 없다.</strong>
       이 한 줄이 5회 전체의 주제이자 이 강의에 IMU가 들어오는 이유다.
     </p>
+  </div>
+
+  <div class="box firstseen">
+    <p class="boxtitle">🆕 이 회차에서 계속 쓰는 이름 셋</p>
+    <dl>
+      <dt>정규화 좌표 (normalized coordinates)</dt>
+      <dd>깊이로 나눈 뒤, <strong>아직 픽셀로 바꾸기 전</strong>의 좌표 \((x, y) = (X/Z, Y/Z)\) — 위 비례식에서 \(f = 1\)로 둔 것이다.
+        카메라마다 다른 \(f_u, c_u\)를 떼어 낸 상태라 <strong>「광축과 이루는 방향」만 남는다.</strong>
+        <strong>깊이 \(Z\)가 사라진 상태</strong>이기도 하다 — 바로 위 상자가 말한 것이 이것이다.
+        ③절에서 왜곡을 먹이는 자리가 이 좌표다.</dd>
+      <dt>\(Z &gt; 0\) 검사 — <strong>cheirality</strong></dt>
+      <dd>「점이 카메라 앞에 있는가」. 뒤에 있는 점도 식을 그대로 통과하면
+        <strong>부호가 뒤집힌 채 화면 안에 찍힌다.</strong> 그래서 \(Z\)로 나누기 전에 거른다.
+        5회에서 네 개의 해 중 하나를 고르는 조건으로 다시 나온다.</dd>
+      <dt>재투영 오차 (reprojection error)</dt>
+      <dd>3차원 점을 투영한 픽셀과 실제로 관측된 픽셀의 차이.
+        <strong>이 강의에서 최소화하게 될 값</strong>이고, 오늘 만드는 투영 함수가 그 계산의 안쪽에 들어간다.
+        ④절에서 정의를 정확히 쓴다.</dd>
+    </dl>
+    <p class="later">재투영 오차를 실제로 줄이는 일은 8회(번들조정)에서 한다.</p>
   </div>
 
   <h2 id="intrinsic">② 내부 파라미터 — <span class="mono">sensor.yaml</span>의 여덟 숫자</h2>
@@ -254,7 +219,7 @@ rate_hz:           20</pre>
   </p>
 
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>픽셀 하나가 보는 각도와 덮는 폭</caption>
     <tr><th style="width:36%">픽셀 하나가</th><th>값</th></tr>
     <tr><td>보는 각도</td><td>\(1/f = 2.180\) mrad = <strong>0.125°</strong></td></tr>
     <tr><td>깊이 1 m에서 덮는 폭</td><td>2.18 mm</td></tr>
@@ -293,7 +258,7 @@ rate_hz:           20</pre>
   <h3>3-1 왜 생기나 — 두 가지 원인</h3>
 
   <div class="tablewrap">
-  <table>
+  <table><caption>방사 왜곡과 접선 왜곡의 원인과 계수</caption>
     <tr><th style="width:22%">종류</th><th>물리적 원인</th><th>어떻게 보이나</th><th>계수</th></tr>
     <tr><td><strong>방사</strong> (radial)</td>
       <td>렌즈가 <strong>구면</strong>이라 가장자리를 지나는 빛이 이상적인 자리에 안 맺힌다</td>
@@ -338,7 +303,7 @@ rate_hz:           20</pre>
   <p>숫자로 재면 이렇다.</p>
 
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>왜곡이 없을 때와 실제로 찍히는 자리의 차이</caption>
     <tr><th>어디</th><th>왜곡이 없다면</th><th>실제로 찍히는 자리</th><th>차이</th></tr>
     <tr><td>중심</td><td>(367.2, 248.4)</td><td>(367.2, 248.4)</td><td>0.0 px</td></tr>
     <tr><td>\(x = 0.2\)</td><td>(458.9, 248.4)</td><td>(457.9, 248.4)</td><td><strong>1.0 px</strong></td></tr>
@@ -372,7 +337,7 @@ rate_hz:           20</pre>
   </figure>
 
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>반경 \(r\)에 따른 왜곡 항별 크기</caption>
     <tr><th>반경 \(r\)</th><th>\(k_1\) 항</th><th>\(k_2\) 항</th><th>tangential 항</th></tr>
     <tr><td>0.10</td><td>0.13 px</td><td>0.000 px</td><td>0.0002 px</td></tr>
     <tr><td>0.20</td><td>1.04 px</td><td>0.011 px</td><td>0.0010 px</td></tr>
@@ -392,7 +357,7 @@ rate_hz:           20</pre>
   <h3>3-3 시야각으로 보면 더 분명하다</h3>
 
   <div class="tablewrap">
-  <table>
+  <table><caption>왜곡을 고려할 때와 무시할 때의 시야각</caption>
     <tr><th></th><th>왜곡을 고려하면</th><th>무시하면</th><th>차이</th></tr>
     <tr><td>가로 시야각</td><td><strong>93.1°</strong></td><td>78.7°</td><td><strong>14.5°</strong></td></tr>
     <tr><td>세로 시야각</td><td>59.7°</td><td>55.4°</td><td>4.3°</td></tr>
@@ -408,7 +373,7 @@ rate_hz:           20</pre>
   <h3>3-4 모델의 종류 — 왜 이 데이터셋을 골랐나</h3>
 
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>왜곡 모델의 종류와 이 강의에서의 쓰임</caption>
     <tr><th style="width:22%">모델</th><th>어떤 렌즈에</th><th>역투영</th><th>이 강의에서</th></tr>
     <tr><td><strong>radial-tangential</strong><br>(pinhole + radtan)</td>
       <td>보통 렌즈, 시야각 ~100°까지</td>
@@ -472,7 +437,8 @@ rate_hz:           20</pre>
   <h2 id="reproj">④ 재투영 오차 — 오늘 만든 함수가 쓰이는 자리</h2>
 
   <p>
-    한 장 요약의 다섯 단계를 묶어 <strong>함수 하나</strong>로 부를 때 \(\pi(\cdot)\)라고 쓴다 —
+    2회의 좌표 변환부터 ①~③절까지 본 투영 — 카메라 좌표로 옮기고, 깊이로 나누고, 왜곡을 먹이고, 픽셀로 바꾼 뒤 영상 안인지 보는 다섯 단계 — 를
+    묶어 <strong>함수 하나</strong>로 부를 때 \(\pi(\cdot)\)라고 쓴다 —
     카메라 좌표의 점을 받아 픽셀을 돌려주는 함수다. 논문에서도 이 기호를 쓴다.
     이 함수는 <strong>학기 내내 가장 많이 호출되는 함수</strong>가 되는데,
     부르는 곳은 거의 항상 한 가지 계산이다 —
@@ -606,7 +572,7 @@ rate_hz:           20</pre>
   </p>
 
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>오버레이가 어긋나는 모양과 범인</caption>
     <tr><th>어떻게 어긋나나</th><th>범인</th><th>확인하는 법</th></tr>
     <tr><td><strong>통째로 90° 돌아</strong> 있다</td><td>\(T_{BC}\)를 뺐다</td><td>2회의 축-각 검사 — 89.16°가 나오나</td></tr>
     <tr><td>점들이 <strong>전부 뒤쪽</strong>에 있어 아무것도 안 찍힌다</td><td>역방향으로 곱했다</td><td>\(Z &gt; 0\)인 점의 개수를 세어 본다</td></tr>
@@ -692,7 +658,7 @@ rate_hz:           20</pre>
   </p>
 
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>오늘 쓰는 검증 단계와 통과 기준</caption>
     <tr><th style="width:8%">단</th><th>시험</th><th>통과 기준</th><th>여기서 걸리는 것</th></tr>
     <tr><td>1</td><td>투영 → 역투영 왕복 <strong>(영상 전체 + 네 모서리)</strong></td>
       <td><span class="mono">&lt; 1e-6 px</span></td><td>역투영 반복이 덜 돌았다</td></tr>
@@ -718,6 +684,42 @@ rate_hz:           20</pre>
     <strong>숫자로 판정할 수 없는 것을 눈으로 판정하는 자리</strong>를 하나쯤 두는 것이
     이 강의에서 계속 쓰는 방식이다.
   </div>
+
+  <h2 id="summary">한 장 요약 — 다섯 단계 <span class="badge b-lv">학기 내내 본다</span></h2>
+
+  <p class="readme-first">
+    오늘 만든 투영 함수를 다섯 단계로 돌아본다. 세 번째 줄이 오늘 시간을 가장 많이 쓴 곳이고, 네 번째 줄이 뒤 회차에서 가장 많이 말썽을 부리는 곳이다.
+  </p>
+
+  <div class="tablewrap">
+  <table class="summary-table"><caption>투영 다섯 단계 한 장 요약</caption>
+    <tr><th style="width:6%">단계</th><th>무엇을 하나</th><th>식</th><th>여기서 틀리면</th></tr>
+    <tr><td>1</td><td>월드 점을 <strong>카메라 좌표계</strong>로</td>
+      <td>\(\mathbf{p}_C = T_{WC}^{-1}\,\mathbf{p}_W,\quad T_{WC} = T_{WB}T_{BC}\)</td>
+      <td><strong>2회의 문제.</strong> 궤적이 90° 돌아간다</td></tr>
+    <tr><td>2</td><td>깊이로 나눠 <strong>정규화 좌표</strong>로</td>
+      <td>\(x = X/Z,\ y = Y/Z\)</td>
+      <td>\(Z \le 0\)을 안 걸러 <strong>뒤에 있는 점이 앞에 찍힌다</strong></td></tr>
+    <tr><td>3</td><td><strong>왜곡</strong>을 먹인다</td>
+      <td>\(x_d = x(1 + k_1r^2 + k_2r^4) + \cdots\)</td>
+      <td>모서리 점이 <strong>96 px</strong> 어긋난다 (③절)</td></tr>
+    <tr><td>4</td><td><strong>픽셀 좌표</strong>로</td>
+      <td>\(u = f_u x_d + c_u,\ v = f_v y_d + c_v\)</td>
+      <td>\(f_u\)와 \(f_v\)를 바꿔 넣으면 <strong>미세하게</strong> 틀린다</td></tr>
+    <tr><td>5</td><td>영상 밖인지 확인</td>
+      <td>\(0 \le u &lt; 752,\ 0 \le v &lt; 480\)</td>
+      <td>안 보이는 점을 관측으로 쓴다</td></tr>
+  </table>
+  </div>
+
+  <div class="interp">
+    <strong>해석:</strong> 1번과 5번은 식이 아니라 <strong>판정</strong>이다.
+    그리고 그 둘이 실전에서 사고가 가장 많이 나는 자리다.
+    수식이 맞아도 <strong>깊이가 음수인 점</strong>이나 <strong>화면 밖으로 나간 점</strong>을
+    그대로 관측으로 넣으면, 최적화가 조용히 이상한 답으로 끌려간다.
+  </div>
+
+
 
   <h2 id="check">✅ 오늘의 점검</h2>
   <ul class="check">
@@ -762,7 +764,7 @@ rate_hz:           20</pre>
     </p>
 
     <div class="tablewrap">
-    <table class="summary-table">
+    <table class="summary-table"><caption>영상을 펴는 방법과 좌표만 펴는 방법</caption>
       <tr><th style="width:24%"></th><th>영상을 편다</th><th><strong>좌표만 편다</strong> (이 강의)</th></tr>
       <tr><td>언제 계산하나</td><td>영상마다 한 번, 전체 픽셀에</td><td><strong>특징점에만</strong> — 프레임당 수백 개</td></tr>
       <tr><td>비용</td><td>752×480 = 36만 픽셀 보간</td><td>수백 번의 반복법</td></tr>
@@ -886,5 +888,6 @@ rate_hz:           20</pre>
 
 </div>
 <script src="../assets/site.js" defer></script>
+<script src="assets/lecture.js" defer></script>
 </body>
 </html>

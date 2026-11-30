@@ -31,7 +31,6 @@
 <nav class="toc">
   <div class="toc-title">이 회차 목차</div>
   <a href="#vins">VINS-Mono에서 이 모듈의 자리</a>
-  <a href="#summary">한 장 요약 — 대응점 하나가 만들어지기까지</a>
   <a href="#frontend">프론트엔드와 <span class="mono">Tracker</span></a>
   <a href="#tensor">① 특징점과 구조 텐서</a>
   <a href="#corner">② Harris 코너와 Shi-Tomasi 코너</a>
@@ -51,6 +50,7 @@
   <a href="#verify">🧪 맞는지 어떻게 아나</a>
   <a href="#learned">⑩ 학습 특징 (옵션)</a>
   <a href="#other">다른 방향 — 같은 자리를 다른 시스템은</a>
+  <a href="#summary">한 장 요약 — 대응점 하나가 만들어지기까지</a>
   <a href="#check">✅ 오늘의 점검</a>
   <a href="#more">조금 더 알아두면</a>
 </nav>
@@ -102,34 +102,11 @@
     오늘 자료가 따라가는 순서가 정확히 그것이고, 파라미터도 VINS-Mono의 EuRoC 설정과 같게 두었다(②절).
   </p>
 
-  <h2 id="summary">한 장 요약 — 대응점 하나가 만들어지기까지 <span class="badge b-lv">학기 내내 본다</span></h2>
-
   <p>
     오늘 내내 <strong>예시 한 쌍</strong>을 따라간다 — V1_01의 <strong>프레임 1200 → 1201</strong>,
     시작 후 60.00초 지점이다. 드론이 방 안에서 천천히 움직이는 평범한 구간이고,
-    점의 이동은 중앙값 3.69 px다. 아래 표의 오른쪽 열이 그 한 쌍에서 단계마다 남은 점의 수다.
-    점을 고른 뒤 <strong>세 겹</strong>으로 걸러 낸다.
+    점의 이동은 중앙값 3.69 px다. 이 한 쌍에서 점을 고르고, 따라가고, 걸러 내는 단계마다 몇 개가 남는지를 절마다 숫자로 적는다.
   </p>
-
-  <div class="tablewrap">
-  <table class="summary-table">
-    <tr><th style="width:7%">절</th><th style="width:30%">단계</th><th>하는 일</th><th style="width:16%">예시 한 쌍</th></tr>
-    <tr><td>①②</td><td><strong>검출</strong> — Shi-Tomasi</td><td>다시 찾기 쉬운 점(모서리)을 고른다</td><td><strong>150</strong></td></tr>
-    <tr><td>③</td><td><strong>추적</strong> — KLT</td><td>그 점이 다음 영상 어디로 갔는지 따라간다</td><td>—</td></tr>
-    <tr><td>⑦</td><td><strong>1겹</strong> 상태·경계 검사</td><td>KLT가 실패를 표시했거나 영상 밖으로 나간 점을 뺀다</td><td>148 <span class="q">버림 2</span></td></tr>
-    <tr><td>④</td><td><strong>2겹</strong> 순방향-역방향 검사</td><td>거꾸로 따라가 제자리로 오는지 본다</td><td>147 <span class="q">버림 1</span></td></tr>
-    <tr><td>⑦</td><td><strong>3겹</strong> RANSAC(F)</td><td>5회의 에피폴라 제약에 안 맞는 대응을 뺀다</td><td><strong>144</strong> <span class="q">버림 3</span></td></tr>
-    <tr><td>⑧</td><td><strong>보충</strong></td><td>100개 밑으로 떨어지면 빈 자리에서 새로 뽑는다</td><td>— <span class="q">144라 안 뽑는다</span></td></tr>
-  </table>
-  </div>
-
-  <div class="interp">
-    <strong>해석:</strong> 이 한 쌍에서는 150개 중 6개(4 %)를 버렸다. 145초 전체로 넓히면
-    <strong>한 쌍에서 평균 6.0 %를 잃는다</strong>. 그런데 <strong>어떤 프레임에서는 80 % 넘게 한꺼번에 잃는다.</strong>
-    평균은 건강한데 가끔 무너지는 것 — 그 「가끔」이 어디서 오는지가 ⑨절이고,
-    그것을 한눈에 보이게 하는 것이 오늘 만드는 <strong>프론트엔드 계기판</strong>이다.
-    겹은 원래 넷인데, 넷째(IMU 예측)는 10회 사전적분 이후에 붙인다(⑦절).
-  </div>
 
   <h2 id="frontend">프론트엔드와 <span class="mono">Tracker</span> 인터페이스</h2>
 
@@ -278,6 +255,7 @@ class Tracker {
 
   <div class="tablewrap">
   <table>
+    <caption>\(\lambda_1\), \(\lambda_2\)로 갈리는 세 경우</caption>
     <tr><th style="width:18%">곳</th><th style="width:22%">\(\lambda_1\), \(\lambda_2\)</th><th>뜻</th></tr>
     <tr><td>평평한 곳</td><td>둘 다 작다</td><td>어느 방향으로 옮겨도 안 변한다 — 다시 찾을 수 없다</td></tr>
     <tr><td>변 위</td><td>\(\lambda_1\)만 크다</td><td>변을 가로지르면 변하고 <strong>변을 따라가면 안 변한다</strong> — 한 방향으로만 찾을 수 있다</td></tr>
@@ -306,6 +284,7 @@ class Tracker {
 
   <div class="tablewrap">
   <table>
+    <caption>세 곳의 \(M\)과 고윳값 실제 값</caption>
     <tr><th>곳</th><th>\(M\) [(밝기/px)²]</th><th>\(\lambda_1\)</th><th>\(\lambda_2\)</th><th>\(\lambda_1/\lambda_2\)</th></tr>
     <tr><td>평평</td><td class="mono">[621  22; 22  864]</td><td>866</td><td>619</td><td>1.4</td></tr>
     <tr><td>변</td><td class="mono">[1868  −1194; −1194  131613]</td><td>131,624</td><td><strong>1,857</strong></td><td><strong>70.9</strong></td></tr>
@@ -334,6 +313,7 @@ class Tracker {
 
   <div class="tablewrap">
   <table>
+    <caption>구조 텐서의 성질</caption>
     <tr><th style="width:34%">성질</th><th>왜</th><th>코드에서 쓰는 자리</th></tr>
     <tr><td>대칭이고 \(\lambda_1, \lambda_2 \ge 0\)</td>
       <td>\(\mathbf{d}^\top M\mathbf{d} = \sum(\nabla I^\top\mathbf{d})^2 \ge 0\)이므로 양의 준정부호다</td>
@@ -495,6 +475,7 @@ cv::goodFeaturesToTrack(img, pts,
 
   <div class="tablewrap">
   <table>
+    <caption>KLT의 세 가정</caption>
     <tr><th style="width:5%">#</th><th style="width:30%">가정</th><th>식으로</th><th style="width:28%">깨지면</th></tr>
     <tr><td>1</td><td><strong>밝기 불변</strong> — 같은 점은 다음 영상에서도 같은 밝기다</td>
       <td>\(I_1(\mathbf{u}+\mathbf{d}) = I_0(\mathbf{u})\)</td><td>⑨절. 노출이 바뀌면 무너진다</td></tr>
@@ -577,6 +558,7 @@ cv::goodFeaturesToTrack(img, pts,
 
   <div class="tablewrap">
   <table>
+    <caption>\(G\)의 고윳값과 \(G\mathbf{d} = \mathbf{g}\)의 풀림</caption>
     <tr><th>곳</th><th>\(G\)의 고윳값</th><th>\(G\mathbf{d} = \mathbf{g}\)는</th></tr>
     <tr><td>평평</td><td>둘 다 작다 (866, 619)</td><td>\(G\)가 0에 가까워 잡음 섞인 \(\mathbf{g}\)를 크게 키운다. 답이 아무 데나 간다</td></tr>
     <tr><td>변</td><td>하나만 크다 (131,624, <strong>1,857</strong>)</td>
@@ -609,6 +591,7 @@ cv::goodFeaturesToTrack(img, pts,
 
   <div class="tablewrap">
   <table>
+    <caption>V1_01 전 구간에서 추적된 점의 프레임 사이 이동</caption>
     <tr><th>중앙값</th><th>90 %</th><th>99 %</th><th>최대</th></tr>
     <tr><td>4.89 px</td><td>11.89 px</td><td>17.76 px</td><td>44.1 px</td></tr>
   </table>
@@ -639,6 +622,7 @@ cv::goodFeaturesToTrack(img, pts,
 
   <div class="tablewrap">
   <table>
+    <caption>정수 픽셀 이동에서 피라미드에 따른 KLT 오차</caption>
     <tr><th>이동 크기</th><th>피라미드</th><th><span class="mono">status = 1</span></th><th>그중 오차 &lt; 0.1 px</th><th>그중 오차 &gt; 1 px</th></tr>
     <tr><td rowspan="2">3.6 px (3, −2)</td><td>없음 (0층만)</td><td>124 / 124</td><td>114</td><td>10</td></tr>
     <tr><td>3층</td><td>124 / 124</td><td>124</td><td>0</td></tr>
@@ -669,6 +653,7 @@ cv::calcOpticalFlowPyrLK(img0, img1, p0, p1, status, err,
 
   <div class="tablewrap">
   <table>
+    <caption>KLT — 무엇을 담고 어떻게 쓰나</caption>
     <tr><th style="width:24%">칸</th><th>KLT에서</th></tr>
     <tr><td>무엇을 담나</td><td>점마다 이동 \(\mathbf{d}\) 두 숫자. 결과 좌표는 <strong>서브픽셀 실수</strong>다</td></tr>
     <tr><td>어떤 성질이 있나</td><td>창이 모서리일 때만 잘 풀린다(\(G\)). 밝기 불변·작은 이동을 가정한다. <strong>틀려도 <span class="mono">status = 1</span>을 줄 수 있다</strong></td></tr>
@@ -735,6 +720,7 @@ std::vector&lt;uchar&gt; trackFB(const cv::Mat&amp; img0, const cv::Mat&amp; img
 
   <div class="tablewrap">
   <table>
+    <caption>V1_01 전 구간의 순방향-역방향 오차 분포</caption>
     <tr><th>중앙값</th><th>90 %</th><th>95 %</th><th>99 %</th><th>0.5 px 초과</th><th>1 px 초과</th></tr>
     <tr><td>0.003 px</td><td>0.038 px</td><td>0.138 px</td><td><strong>8.29 px</strong></td><td>2.62 %</td><td>1.94 %</td></tr>
   </table>
@@ -769,6 +755,7 @@ std::vector&lt;uchar&gt; trackFB(const cv::Mat&amp; img0, const cv::Mat&amp; img
 
   <div class="tablewrap">
   <table>
+    <caption>순방향-역방향 검사를 켜고 끈 결과</caption>
     <tr><th></th><th>검사 켬</th><th>검사 끔</th></tr>
     <tr><td>RANSAC까지 통과한 점 중 순방향-역방향 오차 ≥ 1 px</td><td>0개</td><td><strong>2,246개</strong> (남은 점의 0.69 %)</td></tr>
     <tr><td>그런 점이 하나라도 섞인 프레임</td><td>0 %</td><td><strong>32.9 %</strong></td></tr>
@@ -896,6 +883,7 @@ std::vector&lt;uchar&gt; trackFB(const cv::Mat&amp; img0, const cv::Mat&amp; img
 
   <div class="tablewrap">
   <table>
+    <caption>틀린 짝을 거르는 두 가지 거름</caption>
     <tr><th style="width:22%">거름</th><th>하는 일</th></tr>
     <tr><td><strong>cross check</strong></td><td>A의 최근접이 B이고 <strong>B의 최근접도 A일 때만</strong> 짝으로 인정한다</td></tr>
     <tr><td><strong>ratio test</strong></td><td>최근접 거리 \(h_1\)과 둘째 거리 \(h_2\)를 비교해 \(h_1 &lt; 0.8\,h_2\)일 때만 인정한다.
@@ -907,6 +895,7 @@ std::vector&lt;uchar&gt; trackFB(const cv::Mat&amp; img0, const cv::Mat&amp; img
 
   <div class="tablewrap">
   <table>
+    <caption>예시 한 쌍에서 ORB 짝짓기 결과</caption>
     <tr><th></th><th>짝 수</th><th>시간</th><th>RANSAC(1 px) 뒤</th></tr>
     <tr><td>검출 + 기술자</td><td>1000 / 1000</td><td>4.86 ms (한 장)</td><td></td></tr>
     <tr><td>cross check</td><td>794</td><td>10.79 ms</td><td>537 (67.6 %)</td></tr>
@@ -922,6 +911,7 @@ std::vector&lt;uchar&gt; trackFB(const cv::Mat&amp; img0, const cv::Mat&amp; img
 
   <div class="tablewrap">
   <table>
+    <caption>RANSAC 기준에 따른 inlier 비율</caption>
     <tr><th>RANSAC 기준</th><th>1 px</th><th>2 px</th><th>3 px</th><th>5 px</th></tr>
     <tr><td>inlier</td><td>67.6 %</td><td>89.8 %</td><td>94.1 %</td><td>98.6 %</td></tr>
     <tr><td>　원본 층(0층)에서 잡힌 점만</td><td>79.8 %</td><td>96.1 %</td><td>97.8 %</td><td>100 %</td></tr>
@@ -939,6 +929,7 @@ std::vector&lt;uchar&gt; trackFB(const cv::Mat&amp; img0, const cv::Mat&amp; img
 
   <div class="tablewrap">
   <table>
+    <caption>ORB 기술자 매칭 — 무엇을 담고 어떻게 쓰나</caption>
     <tr><th style="width:24%">칸</th><th>ORB 기술자 매칭에서</th></tr>
     <tr><td>무엇을 담나</td><td>점마다 위치·방향 \(\theta\)·피라미드 층·<strong>256비트 기술자</strong></td></tr>
     <tr><td>어떤 성질이 있나</td><td>회전·크기 변화에 견딘다. 위치 정밀도가 KLT보다 낮다(층이 높을수록). <strong>영상이 멀리 떨어져 있어도 짝을 찾는다</strong> (⑥절)</td></tr>
@@ -972,6 +963,7 @@ std::vector&lt;uchar&gt; trackFB(const cv::Mat&amp; img0, const cv::Mat&amp; img
 
   <div class="tablewrap">
   <table>
+    <caption>영상 사이 간격에 따른 남은 대응 수</caption>
     <tr><th>간격</th><th>1 (50 ms)</th><th>2</th><th>5</th><th>10</th><th>20</th><th>40 (2 s)</th></tr>
     <tr><td>KLT 남은 수 (평균)</td><td>104.6</td><td>96.0</td><td>75.3</td><td>45.0</td><td>23.1</td><td><strong>7.6</strong></td></tr>
     <tr><td>ORB inlier 수 (평균)</td><td>604.7</td><td>560.9</td><td>456.9</td><td>352.6</td><td>255.9</td><td><strong>164.7</strong></td></tr>
@@ -987,6 +979,7 @@ std::vector&lt;uchar&gt; trackFB(const cv::Mat&amp; img0, const cv::Mat&amp; img
 
   <div class="tablewrap">
   <table>
+    <caption>KLT 추적과 기술자 매칭의 비교</caption>
     <tr><th style="width:24%"></th><th><strong>KLT 추적</strong> (VINS-Mono)</th><th><strong>기술자 매칭</strong> (ORB-SLAM)</th></tr>
     <tr><td>하는 일</td><td>앞 영상의 점이 <strong>어디로 갔는지</strong> 따라간다</td><td>두 영상에서 점을 각각 뽑아 <strong>짝을 찾는다</strong></td></tr>
     <tr><td>전제</td><td>프레임 사이 이동이 작다 (V1_01 중앙값 4.9 px)</td><td>이동이 커도 된다</td></tr>
@@ -1023,6 +1016,7 @@ std::vector&lt;uchar&gt; trackFB(const cv::Mat&amp; img0, const cv::Mat&amp; img
 
   <div class="tablewrap">
   <table>
+    <caption>outlier 제거의 네 겹</caption>
     <tr><th style="width:6%">겹</th><th style="width:24%">방법</th><th>무엇을 보나</th><th style="width:22%">잃은 점 중 몫 (전 구간)</th></tr>
     <tr><td>1</td><td><strong>상태·경계 검사</strong></td><td>KLT가 실패를 표시했나, 결과 좌표가 영상 밖(가장자리 1 px)으로 나갔나</td><td>28.6 %</td></tr>
     <tr><td>2</td><td><strong>순방향-역방향 검사</strong> (④절)</td><td>영상만으로 — 되돌아오면 제자리인가</td><td>32.1 %</td></tr>
@@ -1094,6 +1088,7 @@ cv::findFundamentalMat(u0, u1, cv::FM_RANSAC, 1.0, 0.99, inlier);   // 1 px · 9
 
   <div class="tablewrap">
   <table>
+    <caption>outlier 제거의 네 겹 — 무엇을 담고 어떻게 쓰나</caption>
     <tr><th style="width:24%">칸</th><th>outlier 제거의 네 겹에서</th></tr>
     <tr><td>무엇을 담나</td><td>점마다 「살았나, 몇째 겹에서 죽었나」</td></tr>
     <tr><td>어떤 성질이 있나</td><td>겹마다 보는 것이 다르다 — 영상(2겹) / 기하(3겹) / 운동(4겹). <strong>앞 겹이 뒤 겹을 싸게 만든다</strong></td></tr>
@@ -1121,6 +1116,7 @@ cv::findFundamentalMat(u0, u1, cv::FM_RANSAC, 1.0, 0.99, inlier);   // 1 px · 9
 
   <div class="tablewrap">
   <table>
+    <caption>점 80개를 뽑은 위치에 따른 회전·이동 방향 오차</caption>
     <tr><th>점 80개의 위치</th><th>회전 오차 (중앙값 / 90 %)</th><th>이동 방향 오차 (중앙값 / 90 %)</th></tr>
     <tr><td>영상 전체</td><td>0.28° / 0.54°</td><td>2.9° / 5.5°</td></tr>
     <tr><td>왼쪽 위 188×120 px</td><td><strong>3.04° / 8.49°</strong></td><td><strong>12.9° / 38.8°</strong></td></tr>
@@ -1173,6 +1169,7 @@ void refill(const cv::Mat&amp; img, std::vector&lt;cv::Point2f&gt;&amp; pts,
 
   <div class="tablewrap">
   <table>
+    <caption>특징점 보충 규칙 두 가지의 결과</caption>
     <tr><th></th><th>100 밑일 때만 채움 (이 강의)</th><th>두 프레임마다 150까지 채움</th></tr>
     <tr><td>세 겹을 통과한 점 수 평균 / 중앙값</td><td>110.6 / 109</td><td>126.9 / 135</td></tr>
     <tr><td>검출을 돌린 프레임</td><td>18.6 %</td><td>47.4 %</td></tr>
@@ -1226,6 +1223,7 @@ void refill(const cv::Mat&amp; img, std::vector&lt;cv::Point2f&gt;&amp; pts,
 
   <div class="tablewrap">
   <table>
+    <caption>잃은 비율과 각속도·밝기 변화의 상관계수</caption>
     <tr><th>잃은 비율과의 상관계수</th><th>값</th></tr>
     <tr><td>각속도 크기 \(\lVert\boldsymbol\omega\rVert\) (중앙값 13.3 °/s, 최대 51.5 °/s)</td><td>0.187</td></tr>
     <tr><td><strong>평균 밝기 변화</strong> \(\lvert\Delta\bar{I}\rvert\) (중앙값 0.47, 최대 34.9 / 255)</td><td><strong>0.742</strong></td></tr>
@@ -1238,12 +1236,12 @@ void refill(const cv::Mat&amp; img, std::vector&lt;cv::Point2f&gt;&amp; pts,
   </p>
 
   <p>
-    시간축에 그려 보면 모양이 분명하다. 그림 아래 칸은 이런 실험이다 — <strong>앞 프레임에서 점을 새로 뽑고</strong>
+    시간축에 그려 보면 모양이 분명하다. <a class="ref" href="#fig-exposure"></a>의 아래 칸은 이런 실험이다 — <strong>앞 프레임에서 점을 새로 뽑고</strong>
     다음 프레임으로 추적해 <strong>세 겹을 통과한 비율</strong>을 낸다. 점을 매번 새로 뽑으므로 앞선 프레임의 사정이 섞이지 않고,
     그 한 쌍의 추적이 얼마나 되는지만 보인다.
   </p>
 
-  <figure>
+  <figure id="fig-exposure">
     <img src="assets/img/09_exposure.png"
          alt="위 그래프는 6초에서 10초 사이 영상 평균 밝기의 계단 모양 변화. 7.3초에 134에서 106으로, 7.6초에 115에서 92로 뚝 떨어진다. 아래 그래프는 프레임마다 앞 프레임에서 새로 뽑은 점 중 세 겹을 통과한 비율. 밝기가 크게 뛰는 7.3초와 7.6초에 26퍼센트, 30퍼센트로 떨어지고, 그보다 작은 밝기 계단에서도 60퍼센트대까지 내려간다. 나머지는 대부분 90퍼센트 안팎이다.">
     <figcaption>V1_01의 6~10초. 위: 영상 평균 밝기 — <strong>세 프레임 동안 그대로 있다가 한 번에 바뀐다.</strong>
@@ -1273,6 +1271,7 @@ void refill(const cv::Mat&amp; img, std::vector&lt;cv::Point2f&gt;&amp; pts,
 
   <div class="tablewrap">
   <table>
+    <caption>밝기만 바꾼 합성 실험의 추적 결과</caption>
     <tr><th>다음 영상</th><th>순방향-역방향 통과</th><th>통과한 점의 위치 오차 (중앙값 / 최대)</th></tr>
     <tr><td>옮기기만</td><td>138 / 138</td><td>0.0003 / 0.0032 px</td></tr>
     <tr><td>옮기고 밝기 ×0.8</td><td><strong>56 / 138</strong></td><td><strong>0.57 / 113 px</strong></td></tr>
@@ -1310,12 +1309,13 @@ clahe-&gt;apply(raw, img);       // 검출·추적 전에 한 번. 두 영상 �
   </p>
 
   <p>
-    실제 데이터에서도 확인한다. 가장 많이 잃은 여섯 프레임에서, 그림 아래 칸과 같은 실험(앞 프레임에서 새로 뽑은 점을 다음 프레임으로 추적)을
+    실제 데이터에서도 확인한다. 가장 많이 잃은 여섯 프레임에서, <a class="ref" href="#fig-exposure"></a>의 아래 칸과 같은 실험(앞 프레임에서 새로 뽑은 점을 다음 프레임으로 추적)을
     <strong>같은 점으로</strong> 원본 영상과 CLAHE를 건 영상에서 각각 돌렸다.
   </p>
 
   <div class="tablewrap">
   <table>
+    <caption>가장 많이 잃은 여섯 프레임 — 원본과 CLAHE</caption>
     <tr><th>프레임</th><th>평균 밝기</th><th>뽑은 점</th><th>원본에서 세 겹 통과</th><th>CLAHE에서 세 겹 통과</th></tr>
     <tr><td>146</td><td>134 → 106</td><td>69</td><td>18</td><td>58</td></tr>
     <tr><td>152</td><td>115 → 92</td><td>63</td><td>19</td><td>50</td></tr>
@@ -1330,6 +1330,7 @@ clahe-&gt;apply(raw, img);       // 검출·추적 전에 한 번. 두 영상 �
 
   <div class="tablewrap">
   <table>
+    <caption>V1_01 전 구간 — 원본과 CLAHE</caption>
     <tr><th>V1_01 전 구간</th><th>원본</th><th>CLAHE</th></tr>
     <tr><td>세 겹을 통과한 점 수 최저</td><td>5</td><td><strong>28</strong></td></tr>
     <tr><td>　1 % 분위</td><td>50</td><td>81</td></tr>
@@ -1511,6 +1512,7 @@ clahe-&gt;apply(raw, img);       // 검출·추적 전에 한 번. 두 영상 �
 
   <div class="tablewrap">
   <table>
+    <caption>프론트엔드 계기판 네 장이 판정하는 것</caption>
     <tr><th style="width:18%">장</th><th>무엇을 판정하나</th><th>이 그림에서 읽히는 것</th></tr>
     <tr><td>(가) 추적선</td><td>흐름이 매끄러운가, <strong>혼자 다른 방향으로 튀는 선</strong>이 있는가</td>
       <td>꼬리가 모두 비슷한 방향·길이다. 튀는 선이 보이면 세 겹을 빠져나간 점이다</td></tr>
@@ -1539,6 +1541,7 @@ clahe-&gt;apply(raw, img);       // 검출·추적 전에 한 번. 두 영상 �
 
   <div class="tablewrap">
   <table class="summary-table">
+    <caption>단마다 시험과 통과 기준</caption>
     <tr><th style="width:7%">단</th><th>시험</th><th style="width:26%">통과 기준</th><th>여기서 걸리는 것</th></tr>
     <tr><td><strong>3</strong></td><td><strong>의뢰서의 시험 (1)~(4)</strong> — 정수 이동 합성, 밝기 ×0.8 합성, 보충 거리, id</td>
       <td>의뢰서에 적은 숫자 그대로</td><td>좌표 원점 반 픽셀 어긋남, CLAHE를 한 영상에만 건 실수, 마스크 누락, id 재사용</td></tr>
@@ -1664,6 +1667,7 @@ python tools/match_pairs.py      --feats feats/   --model lightglue  --out match
 
   <div class="tablewrap">
   <table class="summary-table">
+    <caption>같은 자리를 다른 시스템이 푸는 방식</caption>
     <tr><th style="width:20%">방향</th><th style="width:18%">대표</th><th>이 자리를 어떻게 푸나</th><th style="width:20%">본문</th></tr>
     <tr><td><strong>KLT 추적</strong> (오늘의 기본)</td><td>VINS-Mono</td>
       <td>앞 영상의 점이 어디로 갔는지 따라간다. 이동이 작다는 가정이 맞으면 빠르고 정밀하다.
@@ -1686,6 +1690,36 @@ python tools/match_pairs.py      --feats feats/   --model lightglue  --out match
     어느 쪽이 낫다기보다 <strong>무엇을 최적화했는가</strong>가 다르다 — 이웃 프레임 추적의 정밀도와 속도(KLT),
     넓은 기선과 재인식(기술자), 저텍스처에서 쓸 픽셀 수(직접법), 조명·시점 변화(학습).
   </div>
+
+  <h2 id="summary">한 장 요약 — 대응점 하나가 만들어지기까지 <span class="badge b-lv">학기 내내 본다</span></h2>
+
+  <p>
+    오늘 내내 따라간 예시 한 쌍(V1_01 프레임 1200 → 1201)을 단계별로 돌아본다.
+    <a class="ref" href="#tab-summary"></a>의 오른쪽 열이 그 한 쌍에서 단계마다 남은 점의 수다.
+    점을 고른 뒤 <strong>세 겹</strong>으로 걸러 냈다.
+  </p>
+
+  <div class="tablewrap">
+  <table class="summary-table" id="tab-summary">
+    <caption>이 회차 한 장 요약 — 예시 한 쌍에서 단계마다 남은 점</caption>
+    <tr><th style="width:7%">절</th><th style="width:30%">단계</th><th>하는 일</th><th style="width:16%">예시 한 쌍</th></tr>
+    <tr><td>①②</td><td><strong>검출</strong> — Shi-Tomasi</td><td>다시 찾기 쉬운 점(모서리)을 고른다</td><td><strong>150</strong></td></tr>
+    <tr><td>③</td><td><strong>추적</strong> — KLT</td><td>그 점이 다음 영상 어디로 갔는지 따라간다</td><td>—</td></tr>
+    <tr><td>⑦</td><td><strong>1겹</strong> 상태·경계 검사</td><td>KLT가 실패를 표시했거나 영상 밖으로 나간 점을 뺀다</td><td>148 <span class="q">버림 2</span></td></tr>
+    <tr><td>④</td><td><strong>2겹</strong> 순방향-역방향 검사</td><td>거꾸로 따라가 제자리로 오는지 본다</td><td>147 <span class="q">버림 1</span></td></tr>
+    <tr><td>⑦</td><td><strong>3겹</strong> RANSAC(F)</td><td>5회의 에피폴라 제약에 안 맞는 대응을 뺀다</td><td><strong>144</strong> <span class="q">버림 3</span></td></tr>
+    <tr><td>⑧</td><td><strong>보충</strong></td><td>100개 밑으로 떨어지면 빈 자리에서 새로 뽑는다</td><td>— <span class="q">144라 안 뽑는다</span></td></tr>
+  </table>
+  </div>
+
+  <div class="interp">
+    <strong>해석:</strong> 이 한 쌍에서는 150개 중 6개(4 %)를 버렸다. 145초 전체로 넓히면
+    <strong>한 쌍에서 평균 6.0 %를 잃는다</strong>. 그런데 <strong>어떤 프레임에서는 80 % 넘게 한꺼번에 잃는다.</strong>
+    평균은 건강한데 가끔 무너지는 것 — 그 「가끔」이 어디서 오는지를 ⑨절에서 봤고,
+    그것을 한눈에 보이게 하는 것이 오늘 만든 <strong>프론트엔드 계기판</strong>이다.
+    겹은 원래 넷인데, 넷째(IMU 예측)는 10회 사전적분 이후에 붙인다(⑦절).
+  </div>
+
 
   <h2 id="check">✅ 오늘의 점검</h2>
   <ul class="check">
@@ -1775,5 +1809,6 @@ python tools/match_pairs.py      --feats feats/   --model lightglue  --out match
 
 </div>
 <script src="../assets/site.js" defer></script>
+<script src="assets/lecture.js" defer></script>
 </body>
 </html>

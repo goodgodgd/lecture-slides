@@ -91,7 +91,7 @@
   </p>
 
   <div class="tablewrap">
-  <table>
+  <table><caption>로봇 개발에 리눅스가 필요한 이유</caption>
     <tr><th>이유</th><th>무슨 뜻인가</th><th>윈도우로 우회하면</th></tr>
     <tr>
       <td><strong>로봇 소프트웨어가 우분투에서만 공식 지원된다</strong></td>
@@ -232,7 +232,7 @@
 
     <h4>(8) 숫자로 확인한다</h4>
     <div class="tablewrap">
-    <table>
+    <table><caption>숫자로 확인한 사실</caption>
       <tr><th>무엇</th><th>확인된 사실</th></tr>
       <tr><td>유닉스가 만들어지는 데 걸린 시간</td><td><strong>1969년 여름, 3주</strong>. 낡은 PDP-7 한 대에서 시작했다</td></tr>
       <tr><td>리누스가 첫 글을 올린 날</td><td><strong>1991년 8월 25일</strong>. 위 인용문이 그 글이다</td></tr>
@@ -272,7 +272,7 @@
   </figure>
 
   <div class="tablewrap">
-  <table>
+  <table><caption>리눅스를 이루는 층</caption>
     <tr><th>층</th><th>하는 일</th><th>바꿔 낄 수 있나</th></tr>
     <tr><td><strong>커널</strong></td><td>CPU 나눠 쓰기, 파일 저장하기, 메모리 관리, 네트워크, 키보드·화면 다루기</td><td>못 바꾼다. 이게 곧 「리눅스」다</td></tr>
     <tr><td><strong>시스템 호출</strong></td><td>바깥에서 커널의 기능을 부르는 <strong>정해진 창구</strong></td><td>못 바꾼다</td></tr>
@@ -323,7 +323,7 @@
   </p>
 
   <div class="tablewrap">
-  <table>
+  <table><caption>배포판의 세 갈래</caption>
     <tr><th>계열</th><th>대표</th><th>프로그램 설치 명령</th><th>우리가 쓰나</th></tr>
     <tr><td><strong>데비안 계열</strong></td><td>데비안, <strong>우분투</strong>, 민트</td><td><strong><code>apt</code></strong></td><td><strong>우분투를 쓴다</strong></td></tr>
     <tr><td>레드햇 계열</td><td>RHEL, 페도라, 로키</td><td><code>dnf</code> / <code>yum</code></td><td>안 쓴다 (서버 쪽에서 많이 쓴다)</td></tr>
@@ -375,7 +375,7 @@
   </p>
 
   <div class="tablewrap">
-  <table>
+  <table><caption>윈도우에서 리눅스를 쓰는 기존 방법</caption>
     <tr><th>방법</th><th>어떻게 되나</th><th>불편한 점</th></tr>
     <tr><td>가상 머신</td><td>윈도우 위에 컴퓨터 한 대를 통째로 흉내 낸다</td><td>메모리와 디스크를 <strong>미리 잘라서</strong> 떼어 준다. 남아도 윈도우가 못 쓴다</td></tr>
     <tr><td>듀얼 부팅</td><td>디스크를 나눠 리눅스를 따로 깔고 <strong>껐다 켜서</strong> 갈아탄다</td><td>성능은 가장 좋다. 대신 <strong>둘을 동시에 못 쓴다</strong></td></tr>
@@ -391,7 +391,7 @@
     이 과목의 분량에는 WSL로 충분하다.
   </div>
 
-  <figure>
+  <figure id="fig-wsl2-arch">
     <img src="assets/img/02_wsl2_arch.png"
          alt="WSL 2 구조도. 맨 아래 하이퍼바이저 위에 윈도우 NT 커널과 리눅스 커널이 나란히 있고, 각각 위에 윈도우 사용자 영역과 GNU/리눅스 사용자 영역이 올라가 있으며 두 사용자 영역이 화살표로 이어져 있다">
     <figcaption><strong>가운데 줄의 상자 두 개</strong>를 본다. 왼쪽이 윈도우 커널, 오른쪽이 리눅스 커널이다.
@@ -403,7 +403,7 @@
     <dl>
       <dt>하이퍼바이저 (hypervisor)</dt>
       <dd>운영체제 <strong>여러 개를 한 컴퓨터 위에 나란히 얹어 주는 밑판</strong>이다.
-          위 그림의 맨 아랫줄이 그것이고, 윈도우 커널과 리눅스 커널이 <strong>둘 다 그 위에 올라타 있다.</strong>
+          <a class="ref" href="#fig-wsl2-arch"></a>의 맨 아랫줄이 그것이고, 윈도우 커널과 리눅스 커널이 <strong>둘 다 그 위에 올라타 있다.</strong>
           첫 주에 확인한 「가상화: 사용」이 바로 이 밑판을 쓸 수 있느냐는 표시였다.</dd>
       <dt>wsl</dt>
       <dd>윈도우 쪽 터미널에서 치는 <strong>명령어 이름</strong>이다.
@@ -434,7 +434,7 @@
 
   <p class="readme-first">무엇을 먼저 볼지: <strong>맨 오른쪽 「내가 확인하는 것」 열</strong>. 그 칸을 못 채우면 그 줄은 안 끝난 것이다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>WSL 설치 순서와 확인할 것</caption>
     <tr><th>무엇을 하나</th><th>이걸 친다</th><th>어디서</th><th>내가 확인하는 것 ✅</th></tr>
     <tr>
       <td>WSL을 켜고 우분투를 받는다</td>
@@ -957,7 +957,7 @@ tree:
     <strong>두 줄만 보면 된다.</strong>
   </p>
   <div class="tablewrap">
-  <table>
+  <table><caption>apt policy 출력의 두 줄</caption>
     <tr><th>줄</th><th>뜻</th><th>이럴 때 의심한다</th></tr>
     <tr><td><code>Installed:</code></td><td><strong>지금 내 컴퓨터에 깔린 판</strong></td><td><code>(none)</code>이면 <strong>안 깔린 것</strong>이다</td></tr>
     <tr><td><code>Candidate:</code></td><td>창고에서 지금 받을 수 있는 판</td><td>두 줄이 <strong>다르면</strong> 갱신이 안 된 것이다</td></tr>
@@ -1023,7 +1023,7 @@ tree:
 
   <p class="readme-first">무엇을 먼저 볼지: <strong>맨 오른쪽 열</strong>. 그 칸을 눈으로 못 봤으면 그 줄은 안 끝난 것이다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>Antigravity IDE 설치 순서</caption>
     <tr><th>순서</th><th>무엇을 하나</th><th>내가 확인하는 것 ✅</th></tr>
     <tr>
       <td>(1)</td>
@@ -1088,7 +1088,7 @@ cd ~/robotics</code></pre>
   </p>
 
   <div class="tablewrap">
-  <table>
+  <table><caption>깔아 둘 확장 하나</caption>
     <tr><th>확장</th><th>무엇을 해 주나</th><th>내가 확인하는 것 ✅</th></tr>
     <tr><td><strong>WSL 연결</strong></td><td>편집기가 리눅스 쪽 파일을 직접 열게 해 준다. <strong>Antigravity에 들어 있다. 따로 깔지 않는다</strong></td><td>왼쪽 아래 <code>WSL: Ubuntu</code></td></tr>
     <tr><td><strong>Extension Pack for C/C++</strong><br><span style="color:var(--muted)">만든 곳: KylinIdeTeam</span></td><td>C++ 코드 색칠·자동완성(Kylin Clangd), CMake 빌드 단추(Kylin CMake Workflow), 중단점 디버그(C/C++ Debug) — 셋이 한 묶음으로 들어온다</td><td>목록의 <code>INSTALLED</code> 아래에 <strong>묶음 이름과 셋</strong>이 보이나</td></tr>
@@ -1120,7 +1120,7 @@ cd ~/robotics</code></pre>
   </p>
 
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>Antigravity CLI가 깔리는 곳과 하는 일</caption>
     <tr><th>무엇</th><th>어디에 깔리나</th><th>무엇을 하나</th></tr>
     <tr>
       <td><strong>Antigravity IDE</strong></td>
@@ -1158,7 +1158,7 @@ ubuntu@DESKTOP-ABC123:~$</code></pre>
   </p>
 
   <div class="tablewrap">
-  <table>
+  <table><caption>리눅스 안으로 들어가는 명령</caption>
     <tr><th>내가 알고 싶은 것</th><th>그때 이걸 친다</th><th>어디서</th></tr>
     <tr><td>리눅스 안으로 들어간다</td><td><code>wsl</code></td><td>PowerShell</td></tr>
     <tr><td>어떤 리눅스가 깔려 있나</td><td><code>wsl -l -v</code></td><td>PowerShell</td></tr>
@@ -1235,7 +1235,7 @@ Note: The binary is installed, but it is not in your active PATH.</code></pre>
   <h3>처음 한 번 로그인하고, 작업 폴더에서 연다</h3>
 
   <div class="tablewrap">
-  <table>
+  <table><caption>처음 로그인하고 작업 폴더에서 열기</caption>
     <tr><th>순서</th><th>무엇을</th><th>내가 확인하는 것 ✅</th></tr>
     <tr><td>(1)</td><td><code>cd ~/robotics</code>로 <strong>작업 폴더에 먼저 들어간다</strong></td><td><code>pwd</code>가 그 폴더를 찍나</td></tr>
     <tr><td>(2)</td><td><code>agy</code>라고 치면 실행된다</td><td>글자 화면이 뜨나</td></tr>
@@ -1274,7 +1274,7 @@ Note: The binary is installed, but it is not in your active PATH.</code></pre>
   </p>
 
   <div class="tablewrap">
-  <table>
+  <table><caption>다른 도구가 갖춰야 할 것</caption>
     <tr><th>이것이 되어야 한다</th><th>왜 필요한가</th><th>확인하는 법 ✅</th></tr>
     <tr><td><strong>리눅스(WSL) 안에서 돈다</strong></td><td>우리 작업 폴더가 리눅스 쪽에 있다</td><td>물어봤을 때 리눅스 쪽 파일 이름을 말하나</td></tr>
     <tr><td><strong>내가 연 폴더의 파일을 읽고 고친다</strong></td><td>글만 주는 것은 도구가 아니라 상담이다</td><td>파일 하나를 고쳐 달라고 해서 실제로 바뀌나</td></tr>
@@ -1411,7 +1411,7 @@ agy --version</code></pre>
     <div class="box trap" style="margin-top:1rem">
       <div class="boxtitle">⚠️ 여기서 막히면 이렇게 좁힌다</div>
       <div class="tablewrap">
-      <table>
+      <table><caption>막힐 때 증상별로 먼저 볼 것</caption>
         <tr><th>증상</th><th>먼저 볼 것</th></tr>
         <tr><td>2번에서 설치가 도중에 멈춘다</td><td>첫 주에 확인한 <strong>「가상화: 사용」</strong>. 꺼져 있으면 여기서 멈춘다</td></tr>
         <tr><td><code>E: Unable to locate package</code></td><td><strong><code>sudo apt update</code>를 먼저 했나.</strong> 이름 문제가 아닌 경우가 대부분이다</td></tr>
@@ -1426,7 +1426,7 @@ agy --version</code></pre>
   <h2 id="summary">한 장 요약 — 학기가 끝나도 이 표만 남으면 된다</h2>
   <p class="readme-first">무엇을 먼저 볼지: <strong>맨 오른쪽 「확인하는 법」 열</strong>. 이 강의는 이름을 외우게 하지 않고 확인하게 한다.</p>
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>이 회차 한 장 요약</caption>
     <tr><th>이름</th><th>한 줄로 말하면</th><th>우리 경우</th><th>확인하는 법</th></tr>
     <tr>
       <td><strong>커널</strong> (kernel)</td>
@@ -1503,7 +1503,7 @@ agy --version</code></pre>
     <summary>우분투 말고 다른 계열은 어떻게 생겼나</summary>
     <p>우리는 안 쓰지만, 검색 결과에서 만나면 알아볼 수 있어야 한다.</p>
     <div class="tablewrap">
-    <table>
+    <table><caption>우리가 안 쓰는 배포판 계열</caption>
       <tr><th>계열</th><th>대표</th><th>성격</th></tr>
       <tr><td>레드햇</td><td>RHEL(유료·기업용), 페도라(새 기술 먼저), 로키</td><td>서버 시장에서 강하다. 설치 명령이 <code>dnf</code>·<code>yum</code></td></tr>
       <tr><td>아치</td><td>아치 리눅스, 만자로</td><td>갱신이 가장 빠르다. 사용자가 직접 조립해 쓴다</td></tr>
@@ -1564,5 +1564,6 @@ agy --version</code></pre>
 </div>
 
 <script src="../assets/site.js" defer></script>
+<script src="assets/lecture.js" defer></script>
 </body>
 </html>

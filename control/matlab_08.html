@@ -298,7 +298,7 @@ phase_sum =
   </p>
   <p>각 줄이 어디서 나왔는지 \(\omega = 1\)에서 손으로 짚어 본다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>ω = 1에서 요소별 크기와 위상</caption>
     <tr><th>요소</th><th>\(G_i(j1)\)</th><th>크기 → dB</th><th>위상</th></tr>
     <tr><td>\(G_1 = 10\)</td><td>\(10\)</td><td>\(20\log_{10}10 = 20\)</td><td>\(0^\circ\)</td></tr>
     <tr><td>\(G_2 = s+2\)</td><td>\(2 + j1\)</td><td>\(20\log_{10}\sqrt5 = 6.99\)</td><td>\(\tan^{-1}(1/2) = 26.57^\circ\)</td></tr>
@@ -437,7 +437,7 @@ grid on</code></pre>
   </p>
   <p>기본 요소 다섯 종류의 점근선을 표로 모은다. \(a\)는 꺾임 주파수다.</p>
   <div class="tablewrap">
-  <table>
+  <table id="tab-asym"><caption>기본 요소의 점근선</caption>
     <tr><th>요소</th><th>크기 점근선</th><th>위상 점근선</th></tr>
     <tr><td>상수 \(K\)</td><td>\(20\log_{10}K\) 수평선</td><td>\(0^\circ\) (\(K>0\))</td></tr>
     <tr><td>미분기 \(s\)</td><td>+20 dB/decade, \(\omega = 1\)에서 0 dB</td><td>\(+90^\circ\)</td></tr>
@@ -454,7 +454,7 @@ grid on</code></pre>
   </div>
 
   <p>
-    점근선이 실제 곡선과 얼마나 다른지 \(G_4 = 1/(s+5)\) 하나로 확인한다. 점근선은 위 표의 규칙을 그대로 코드로 옮긴 것이다.
+    점근선이 실제 곡선과 얼마나 다른지 \(G_4 = 1/(s+5)\) 하나로 확인한다. 점근선은 <a class="ref" href="#tab-asym"></a>의 규칙을 그대로 코드로 옮긴 것이다.
   </p>
 
 <!-- mcode 08/b06_asymptote -->
@@ -567,7 +567,7 @@ grid on</code></pre>
   \omega_n = 5,\ \ \zeta = 0.2
   $$
   <div class="tablewrap">
-  <table>
+  <table><caption>주파수 응답 사양</caption>
     <tr><th>사양</th><th>정의</th><th>무엇과 이어지나</th></tr>
     <tr><td><strong>대역폭</strong> \(\omega_B\) (bandwidth)</td><td>크기가 DC 이득의 \(1/\sqrt2\)(−3 dB)로 떨어지는 주파수</td><td>클수록 응답이 빠르다 (상승시간이 짧다)</td></tr>
     <tr><td><strong>공진 첨두값</strong> \(M_r\) (resonant peak)</td><td>크기 \(|G(j\omega)|\)의 최댓값</td><td>클수록 최대초과가 크다</td></tr>
@@ -1029,7 +1029,7 @@ ans =
   <h2 id="summary">한 장 요약</h2>
   <p class="readme-first">왼쪽 함수 이름보다 <strong>오른쪽 열</strong>을 먼저 본다. 그 함수가 교재의 어느 개념을 계산하는지가 거기 있다.</p>
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>이 회차 한 장 요약</caption>
     <tr><th>함수</th><th>하는 일</th><th>제어공학에서 쓰는 자리</th></tr>
     <tr><td><code>bode(G)</code></td><td>크기(dB)와 위상(deg)을 로그 주파수축에 그린다</td><td>보드 선도 — \(|G(j\omega)|\), \(\angle G(j\omega)\)</td></tr>
     <tr><td><code>[mag, phase, w] = bode(G, w)</code></td><td>그리지 않고 값만 돌려준다. <strong>크기는 dB가 아니다</strong></td><td>특정 주파수에서의 이득·위상을 숫자로</td></tr>
@@ -1081,5 +1081,6 @@ bodeplot(G, opts)</code></pre>
 </main>
 </div>
 <script src="../assets/site.js" defer></script>
+<script src="assets/lecture.js" defer></script>
 </body>
 </html>

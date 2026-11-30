@@ -124,7 +124,7 @@
   <h3>1-1 운영체제가 하는 일과 ROS가 더하는 일</h3>
   <p class="readme-first">무엇을 먼저 볼지: <strong>가운데 열</strong>이다. 오른쪽은 ROS가 그 위에 얹는 것이다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>운영체제가 하는 일과 ROS가 더하는 일</caption>
     <tr><th>분야</th><th>운영체제(우분투)가 이미 하는 일</th><th>ROS가 그 위에 더하는 일</th></tr>
     <tr><td>프로그램 실행</td><td>프로세스를 만들고 끝낸다 (3회 <code>Ctrl+C</code>)</td><td>로봇 기능 하나하나를 <strong>노드</strong>라는 프로세스로 띄우고, 여럿을 한 번에 띄운다(21회 launch)</td></tr>
     <tr><td>통신</td><td>네트워크 소켓, 파이프(3회 <code>|</code>)</td><td>노드끼리 <strong>형식이 정해진 메시지</strong>를 주고받게 한다. 상대가 어느 컴퓨터에 있는지 몰라도 된다</td></tr>
@@ -148,7 +148,7 @@
   </p>
   <p class="readme-first">무엇을 먼저 볼지: <strong>오른쪽 열</strong>이다. 지금 이름을 외울 필요는 없고, 「어느 회차에서 손에 잡히는가」만 보면 된다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>ROS 2를 이루는 층</caption>
     <tr><th>층</th><th>무엇이 있나 (대표 이름)</th><th>하는 일</th><th>desktop에 들어 있나 · 만나는 곳</th></tr>
     <tr><td>핵심(Core)</td><td>DDS · RMW · RCL(<code>rclcpp</code>, <code>rclpy</code>)</td><td>프로세스 사이 통신, 그것을 C++·파이썬에서 부르는 라이브러리</td><td>들어 있다 · ⑥절, 19회</td></tr>
     <tr><td>인터페이스</td><td><code>std_msgs</code> · <code>sensor_msgs</code> · <code>geometry_msgs</code> 등 <code>_msgs</code> 22개</td><td>노드끼리 주고받는 <strong>메시지 형식</strong>의 정의</td><td>들어 있다 · 17회</td></tr>
@@ -430,7 +430,7 @@ Aborted (core dumped)</code></pre>
   </p>
   <p class="readme-first">무엇을 먼저 볼지: <strong>마지막 두 줄</strong>이다. 노드 방식이 치르는 대가가 거기 있다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>라이브러리 방식과 노드 방식의 비교</caption>
     <tr><th>무엇을 보나</th><th>라이브러리 방식 (함수 호출)</th><th>노드 방식 (메시지)</th></tr>
     <tr><td>붙는 조건</td><td>같은 언어, 링크</td><td><strong>같은 메시지 형식</strong> — 언어는 달라도 된다</td></tr>
     <tr><td>한 곳이 멈추면</td><td>프로세스 전체가 멈춘다 (③절 출력)</td><td>그 노드만 멈춘다. 나머지는 기다린다 (④절 출력)</td></tr>
@@ -453,7 +453,7 @@ Aborted (core dumped)</code></pre>
     4부에서 만들 콘 트랙 주행 로봇을 이 기준으로 나눠 보면 이렇다. 노드 이름은 이 자료에서 붙인 것이고, 실제 이름은 27회 이후 정해진다.
   </p>
   <div class="tablewrap">
-  <table>
+  <table><caption>콘 트랙 로봇을 노드로 나누면</caption>
     <tr><th>노드</th><th>누가 만드나</th><th>받는 것 → 내보내는 것</th><th>이 노드가 멈추면</th></tr>
     <tr><td>라이다 드라이버</td><td>제조사 (23회에 설치)</td><td>센서 장치 → 거리 값 360개</td><td>콘 인식이 새 값을 못 받는다</td></tr>
     <tr><td>콘 인식</td><td><strong>우리</strong> (24·26회)</td><td>거리 값 → 콘 위치</td><td>주행 판단이 새 목표를 못 받는다</td></tr>
@@ -582,7 +582,7 @@ Aborted (core dumped)</code></pre>
     ROS 1은 윌로 개러지가 PR2를 만들면서 키운 소프트웨어다. 그래서 PR2가 놓였던 환경에 맞춰져 있었다.
   </p>
 <div class="tablewrap">
-  <table>
+  <table><caption>ROS 1이 전제한 것과 그 뒤의 요구</caption>
     <tr><th>ROS 1이 전제한 것</th><th>그 뒤 로봇 분야가 요구하게 된 것</th></tr>
     <tr><td>로봇 한 대</td><td>로봇 여러 대가 한 네트워크에</td></tr>
     <tr><td>성능 좋은 컴퓨터</td><td>라즈베리파이 같은 작은 임베디드 컴퓨터</td></tr>
@@ -653,7 +653,7 @@ Aborted (core dumped)</code></pre>
   <p>이제 두 쪽이 무엇인지 세웠으니 나란히 놓을 수 있다.</p>
   <p class="readme-first">무엇을 먼저 볼지: <strong>오른쪽 「이 과목에서」 열</strong>이다. 달라진 것이 몇 회에서 학생 손에 닿는지 적었다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>ROS 1에서 ROS 2로 달라진 것</caption>
     <tr><th>무엇</th><th>ROS 1</th><th>ROS 2</th><th>이 과목에서</th></tr>
     <tr><td>통신</td><td>ROS가 직접 만든 통신(TCPROS)</td><td><strong>DDS 표준</strong>에 맡긴다</td><td>설치하면 Fast DDS가 따라온다 (16회)</td></tr>
     <tr><td>서로 찾기</td><td><strong>마스터</strong>에 등록</td><td>노드끼리 <strong>발견</strong>, 마스터 없음</td><td>노드를 아무 순서로 띄워도 된다 (16회~)</td></tr>
@@ -680,7 +680,7 @@ Aborted (core dumped)</code></pre>
       아래 이름이 보이면 ROS 1 쪽이라고 보면 대체로 맞다. 지금 칠 것이 아니라 <strong>받은 답이 어느 쪽인지 알아보는 표시</strong>다.
     </p>
     <div class="tablewrap">
-    <table>
+    <table><caption>ROS 1과 ROS 2에서 보이는 이름</caption>
       <tr><th>무엇</th><th>ROS 1에서 보이는 이름</th><th>ROS 2에서 보이는 이름</th></tr>
       <tr><td>C++ 라이브러리</td><td><code>roscpp</code>, 코드에 <code>ros::</code></td><td><code>rclcpp</code>, 코드에 <code>rclcpp::</code></td></tr>
       <tr><td>파이썬 라이브러리</td><td><code>rospy</code></td><td><code>rclpy</code></td></tr>
@@ -709,7 +709,7 @@ Aborted (core dumped)</code></pre>
   </p>
   <p class="readme-first">무엇을 먼저 볼지: <strong>「짝인 우분투」 열</strong>이다. ROS 배포판은 우분투 판에 묶여 있다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>ROS 2 배포판과 짝인 우분투</caption>
     <tr><th>배포판</th><th>나온 날</th><th>짝인 우분투</th><th>지원 종료</th><th>비고</th></tr>
     <tr><td>Foxy Fitzroy</td><td>2020-06-05</td><td>20.04</td><td>2023-06</td><td>LTS · 끝남</td></tr>
     <tr><td>Humble Hawksbill</td><td>2022-05-23</td><td>22.04</td><td>2027-05</td><td>LTS · 자료가 가장 많다</td></tr>
@@ -810,7 +810,7 @@ Aborted (core dumped)</code></pre>
   <h2 id="summary">한 장 요약</h2>
   <p class="readme-first">무엇을 먼저 볼지: <strong>오른쪽 「이것만 알면 된다」 열</strong>이다. 학기가 끝나도 이 열만 남으면 된다.</p>
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>이 회차 한 장 요약</caption>
     <tr><th>용어</th><th>한 줄 뜻</th><th>이것만 알면 된다</th><th>수준</th></tr>
     <tr><td><strong>메타 운영체제</strong>(meta-operating system)</td><td>운영체제 위에 얹혀 로봇에 필요한 기능을 더해 주는 층</td><td>ROS는 리눅스를 <strong>대신하지 않는다.</strong> 우분투 위에 설치한다</td><td><span class="badge b-lv">[알아보기]</span></td></tr>
     <tr><td><strong>미들웨어</strong>(middleware)</td><td>운영체제와 응용 프로그램 사이에서 둘을 잇는 소프트웨어</td><td>ROS가 하는 일의 알맹이는 <strong>프로세스 사이에 메시지를 날라 주는 것</strong>이다</td><td><span class="badge b-lv">[알아보기]</span></td></tr>
@@ -835,7 +835,7 @@ Aborted (core dumped)</code></pre>
     오늘은 코드를 시키는 날이 아니라 <strong>설계를 묻고 검토받는</strong> 날이다. 에이전트가 무엇이라 답하든 마지막 판단은 사람이 한다.
   </p>
   <div class="tablewrap">
-  <table>
+  <table><caption>오늘 나온 프롬프트</caption>
     <tr><th>이럴 때</th><th>이렇게 말한다</th></tr>
     <tr><td>ROS 질문을 시작할 때 (매번)</td><td>"나는 ROS 2 Jazzy Jalisco를 우분투 24.04에서 쓰고 있어. 앞으로 ROS 2 Jazzy 기준으로만 답해 줘. ROS 1의 코드나 명령은 쓰지 마."</td></tr>
     <tr><td>설계를 검토받을 때</td><td>"아래는 콘 트랙 주행 로봇을 ROS 2 노드로 나눈 내 설계야. 노드마다 받는 것과 내보내는 것을 적었어. 빠진 노드나 이상한 연결이 있으면 짚어 주고, 고친 곳마다 이유를 한 줄씩 붙여 줘. 코드는 아직 쓰지 마."</td></tr>
@@ -895,7 +895,7 @@ Aborted (core dumped)</code></pre>
   <details>
     <summary>배포판 이름 전부 — 거북이 스물몇 마리</summary>
     <div class="tablewrap">
-    <table>
+    <table><caption>배포판 이름 전부</caption>
       <tr><th>ROS 1 (2010~2020)</th><th>ROS 2 (2017~)</th></tr>
       <tr><td>Box Turtle · C Turtle · Diamondback · Electric Emys · Fuerte · Groovy Galapagos · Hydro Medusa · Indigo Igloo · Jade Turtle · Kinetic Kame · Lunar Loggerhead · Melodic Morenia · <strong>Noetic Ninjemys</strong>(마지막)</td>
           <td>Ardent Apalone · Bouncy Bolson · Crystal Clemmys · Dashing Diademata · Eloquent Elusor · Foxy Fitzroy · Galactic Geochelone · Humble Hawksbill · Iron Irwini · <strong>Jazzy Jalisco</strong> · Kilted Kaiju · Lyrical Luth</td></tr>
@@ -923,5 +923,6 @@ Aborted (core dumped)</code></pre>
 </div>
 
 <script src="../assets/site.js" defer></script>
+<script src="assets/lecture.js" defer></script>
 </body>
 </html>

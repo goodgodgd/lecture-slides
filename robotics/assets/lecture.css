@@ -205,3 +205,60 @@ details.fullcode .codefile button:hover { background: var(--accent); color: #fff
 .hl-fn { color: var(--hl-ns); }
 .hl-prompt { color: var(--muted); }
 .hl-cmd { color: var(--accent); font-weight: 600; }
+
+/* ── 번호 · 상호참조 · 목차 위치 — lecture.js 와 짝이다. 과목에 묶인 것이 없어 그대로 옮겨 쓴다 ── */
+
+/* 목차를 눌러 왔을 때 제목이 상단 경로 막대(.bar, 56px) 밑에 숨지 않게 */
+main h2[id], main h3[id], main h4[id], main [id] { scroll-margin-top: 76px; }
+
+/* 목차 — 지금 읽는 절·소절 */
+nav.toc a { transition: color .15s, border-color .15s, background-color .15s; }
+nav.toc a.is-active { color: var(--accent); border-left-color: var(--accent); font-weight: 700; background: var(--accent-soft); }
+nav.toc a.is-parent { color: var(--fg); border-left-color: var(--accent); }
+@media (max-width: 900px) {
+  nav.toc a.is-active, nav.toc a.is-parent { background: none; }
+}
+
+/* 그림·표 번호 — 「그림 3.」「표 2.」 */
+.num-label { font-weight: 700; color: var(--fg); margin-right: .15em; white-space: nowrap; }
+table > caption { caption-side: top; text-align: left; font-size: .85rem; color: var(--muted);
+                  padding: 0 0 .4rem; line-height: 1.55; }
+.firstseen table > caption, .box table > caption { color: inherit; }
+
+/* 상호참조 링크 — 「식 (5)」「그림 3」 */
+a.ref { white-space: nowrap; }
+a.ref-broken { color: var(--bad); }
+
+/* 블록 수식 — 오른쪽 끝에 (N) */
+.eq { position: relative; padding-right: 3.4rem; margin: 1em 0; }
+.eq-body { overflow-x: auto; overflow-y: hidden; position: relative; }  /* relative — MathJax 의 화면낭독용 사본(mjx-assistive-mml)이 페이지를 가로로 밀지 않게 */
+.eq-body > mjx-container[display="true"] { margin: .4em 0 !important; }
+.eq-no { position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+         font-size: .92rem; color: var(--muted); font-family: var(--sans); white-space: nowrap; }
+@media (max-width: 600px) { .eq { padding-right: 2.6rem; } .eq-no { font-size: .82rem; } }
+
+/* 식 옆 설명(\text{…})이 번호 자리까지 밀려 나오면 한 줄로 줄이고 끝에 「…」 */
+.eq-note-in { display: inline-block; vertical-align: top; }
+.eq-note-in.eq-note { overflow: hidden; white-space: nowrap; position: relative; }
+.eq-note-in.is-cut { cursor: help; }
+.eq-note-in.is-cut::after { content: "…"; position: absolute; right: 0; bottom: 0; padding-left: .5em;
+                            background: linear-gradient(to right, transparent, var(--bg) 40%); color: var(--muted); }
+.eq-note-in.is-cut:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* 상자 안(🆕·함정 등)에서는 「…」 바탕을 상자 색에 맞춘다 */
+.firstseen .eq-note-in.is-cut::after { background: linear-gradient(to right, transparent, var(--new-soft) 40%); }
+.trap .eq-note-in.is-cut::after { background: linear-gradient(to right, transparent, var(--warn-soft) 40%); }
+.stop .eq-note-in.is-cut::after { background: linear-gradient(to right, transparent, var(--bad-soft) 40%); }
+details.fold .eq-note-in.is-cut::after { background: linear-gradient(to right, transparent, var(--card) 40%); }
+details.story .eq-note-in.is-cut::after { background: linear-gradient(to right, transparent, var(--story-soft) 40%); }
+
+/* 펼친 설명 — 원래 칸 위에 겹쳐 띄우고, 오른쪽 번호를 덮어 가린다 */
+.eq-pop { position: absolute; z-index: 5; background: var(--bg); color: var(--fg);
+          border: 1px solid var(--line); border-radius: 6px; box-shadow: var(--lift);
+          padding: .35em .6em; max-width: 100%; box-sizing: border-box; cursor: default; line-height: 1.4; }
+.eq-pop .eq-note-in { display: inline; white-space: normal; overflow: visible; max-width: none !important; }
+.eq-pop .eq-note-in::after { content: none !important; }
+.eq-pop mjx-mtext, .eq-pop mjx-utext { white-space: normal !important; }
+.eq.note-open .eq-no { visibility: hidden; }
+.eq-pop > mjx-container { display: inline-block; line-height: 1.4; }
+.eq-pop.one-line, .eq-pop.one-line * { white-space: nowrap !important; }
+.eq-pop.one-line { max-width: none; }

@@ -255,7 +255,7 @@ add_executable(scan_guard main.cpp)</code></pre></div>
   </p>
   <p class="readme-first">무엇을 먼저 볼지: <strong>꺾쇠와 따옴표</strong>가 찾는 곳을 정한다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>#include의 두 모양</caption>
     <tr><th>모양</th><th>어디서 찾나</th><th>무엇을 가져올 때</th></tr>
     <tr><td><code>#include &lt;vector&gt;</code></td><td>시스템에 깔린 표준·라이브러리 헤더</td><td>C++ 표준 라이브러리, ROS 2 같은 남의 라이브러리</td></tr>
     <tr><td><code>#include "front.hpp"</code></td><td><strong>내 프로젝트 폴더에서 먼저</strong>, 없으면 시스템</td><td>내가 만든 헤더 — ⑩절</td></tr>
@@ -386,7 +386,7 @@ int main()
   </p>
   <p class="readme-first">무엇을 먼저 볼지: 꺾쇠를 보면 <strong>"원소 타입이 무엇인가"</strong>만 읽으면 된다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>꺾쇠 안의 타입 읽기</caption>
     <tr><th>이렇게 쓰면</th><th>무엇이 되나</th></tr>
     <tr><td><code>std::vector&lt;float&gt;</code></td><td>실수를 담는 컨테이너 — 라이다 거리 값</td></tr>
     <tr><td><code>std::vector&lt;std::string&gt;</code></td><td>문자열을 담는 컨테이너 — 좌표계 이름 목록</td></tr>
@@ -517,7 +517,7 @@ int main()
   </p>
   <p class="readme-first">무엇을 먼저 볼지: <strong>가운데 열</strong>이 판단 기준이다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>auto를 쓰는 경우와 아닌 경우</caption>
     <tr><th>이럴 때</th><th><code>auto</code>를 쓰나</th><th>왜</th></tr>
     <tr><td>타입 이름이 길거나 외우기 어려울 때</td><td><strong>쓴다</strong></td><td>사람이 적으면 틀린다. 컴파일러는 안 틀린다</td></tr>
     <tr><td>오른쪽만 봐도 무엇인지 뻔할 때</td><td><strong>쓴다</strong></td><td><code>for (auto r : ranges)</code> — <code>float</code> 컨테이너에서 꺼냈으니 <code>float</code>이다</td></tr>
@@ -619,7 +619,7 @@ int main()
   </p>
   <p class="readme-first">무엇을 먼저 볼지: <strong>둘째 줄과 셋째 줄의 차이</strong>가 오늘의 알맹이다. 첫 줄은 다음 절에서 나온다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>인자를 받는 세 가지 방법</caption>
     <tr><th>이렇게 받는다</th><th>이름</th><th>무슨 뜻인가</th><th>언제</th></tr>
     <tr><td><code>const T &amp; x</code></td><td>const 참조</td><td>원본을 보되 <strong>안 바꾼다</strong></td><td><strong>기본값.</strong> 읽기만 할 때 — ⑥절</td></tr>
     <tr><td><code>T &amp; x</code></td><td>참조</td><td>원본을 보고 <strong>바꾼다</strong></td><td>함수가 원본을 고쳐야 할 때 — 이 절</td></tr>
@@ -825,7 +825,7 @@ int main()
   </p>
   <p class="readme-first">무엇을 먼저 볼지: <strong>가운데 열의 위치</strong>가 뜻을 정한다. 오늘은 앞의 둘을 쓴다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>const가 붙은 위치와 뜻</caption>
     <tr><th>어디에 붙었나</th><th>모양</th><th>무슨 뜻인가</th></tr>
     <tr><td>변수 앞</td><td><code>const float stop_dist = 0.7f;</code></td><td>이 변수는 <strong>다시 대입할 수 없다</strong></td></tr>
     <tr><td>함수 인자 앞</td><td><code>float nearest(const std::vector&lt;float&gt; &amp; r)</code></td><td>이 함수는 <strong>넘겨받은 것을 안 바꾼다</strong></td></tr>
@@ -1146,7 +1146,7 @@ int main()
   </p>
   <p class="readme-first">무엇을 먼저 볼지: <strong>왼쪽 열의 앞부분</strong>만 보면 그것이 누구 것인지 안다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>네임스페이스로 누구 것인지 읽기</caption>
     <tr><th>이렇게 보이면</th><th>네임스페이스</th><th>알아두면 좋은 것</th></tr>
     <tr><td><code>std::vector</code>, <code>std::string</code>, <code>std::cout</code></td><td>C++ 표준 라이브러리</td><td>가장 많이 보게 된다. 믿고 써도 되는 것들이다</td></tr>
     <tr><td><code>rclcpp::Node</code>, <code>sensor_msgs::msg::LaserScan</code></td><td>ROS 2</td><td>3부에서 계속 만난다. 상자가 두 겹이면 <code>::</code>도 두 번이다</td></tr>
@@ -1276,7 +1276,7 @@ int main()
   </p>
   <p class="readme-first">무엇을 먼저 볼지: <strong>「비어 있을 수 있나」 행</strong>이 둘을 가르는 핵심이다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>참조와 포인터 비교</caption>
     <tr><th></th><th>참조 <code>T &amp;</code></th><th>포인터 <code>T *</code></th></tr>
     <tr><td>무엇을 담나</td><td>원본에 붙인 다른 이름</td><td>원본의 주소</td></tr>
     <tr><td>비어 있을 수 있나</td><td><strong>없다.</strong> 만들 때 원본을 정한다</td><td><strong>있다.</strong> <code>nullptr</code></td></tr>
@@ -1540,7 +1540,7 @@ int main()
 
   <p class="readme-first">무엇을 먼저 볼지: <strong>왼쪽 열이 헤더</strong>, 오른쪽이 소스다. 헤더 쪽이 짧아야 정상이다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>헤더와 소스에 들어가는 것</caption>
     <tr><th>헤더 (<code>.hpp</code>) — 무엇이 있는지</th><th>소스 (<code>.cpp</code>) — 어떻게 하는지</th></tr>
     <tr><td>클래스에 무슨 함수가 있는지</td><td>그 함수가 실제로 무엇을 하는지</td></tr>
     <tr><td>함수 이름과 인자 모양, 그리고 세미콜론</td><td>중괄호 안의 코드 전부</td></tr>
@@ -1736,7 +1736,7 @@ int main()
 
   <p class="readme-first">무엇을 먼저 볼지: <strong>오른쪽 열</strong>이 왜 이게 문제인지다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>안 쓰는 #include가 문제인 이유</caption>
     <tr><th>무엇이 문제인가</th><th>왜 그런가</th></tr>
     <tr><td>빌드가 느려진다</td><td><code>#include</code>는 <strong>파일 내용을 통째로 붙여 넣는 것</strong>이다. 안 쓰는 것도 매번 붙는다</td></tr>
     <tr><td>이 코드가 무엇을 쓰는지 안 보인다</td><td>맨 위 목록은 <strong>"이 파일이 무엇에 기대고 있나"</strong>를 알려 주는 자리다. 거짓 정보가 섞이면 못 믿는다</td></tr>
@@ -1798,7 +1798,7 @@ void fill_missing(std::vector&lt;float&gt; &amp; r)
 // 고친 뒤 — &amp; 만 지웠다
 void fill_missing(std::vector&lt;float&gt; r)</code></pre>
         저장하고 <code>cmake --build build &amp;&amp; ./build/scan_guard</code>를 다시 한다.
-        <strong>가장 가까운 장애물이 몇 m로 나오는지</strong> 아래 표에 적는다. 그다음 <code>&amp;</code>를 되돌린다.
+        <strong>가장 가까운 장애물이 몇 m로 나오는지</strong> <a class="ref" href="#tab-lab-check"></a>에 적는다. 그다음 <code>&amp;</code>를 되돌린다.
       </li>
       <li>
         <strong>(3분) <code>report</code>에서 <code>if (s == nullptr) { ... }</code> 네 줄을 지운다.</strong>
@@ -1816,7 +1816,7 @@ STOP</code></pre>
 
     <p class="boxtitle">(5) 4·5단계에서 무엇이 달라졌나</p>
     <div class="tablewrap">
-    <table>
+    <table id="tab-lab-check"><caption>실습에서 확인할 것</caption>
       <tr><th>확인할 것</th><th>내가 본 것</th></tr>
       <tr><td>4단계: 컴파일이 됐나 · 경고가 있었나</td><td>________</td></tr>
       <tr><td>4단계: 가장 가까운 장애물은 몇 m인가</td><td>________ m</td></tr>
@@ -1886,7 +1886,7 @@ RIGHT</code></pre>
     직접 쳐도 되고 에이전트에게 시켜도 된다 — 단, <strong>받은 코드에서 아래 항목이 전부 됐는지는 사람이 확인한다.</strong>
   </p>
   <div class="tablewrap">
-  <table>
+  <table id="tab-fix-list"><caption>고칠 것과 확인하는 법</caption>
     <tr><th>고칠 것</th><th>오늘 어디서 했나</th><th>확인하는 법</th></tr>
     <tr><td><code>printf</code> → <code>std::cout</code>, <code>&lt;stdio.h&gt;</code>·<code>&lt;math.h&gt;</code> → C++ 헤더 이름</td><td>②절</td><td>파일에 <code>printf</code>·<code>.h</code>가 남아 있지 않다</td></tr>
     <tr><td><code>float[8]</code> → <code>std::vector&lt;float&gt;</code>. <code>4</code>와 <code>8</code>을 코드에 박지 않는다</td><td>③절</td><td>원소를 하나 더 넣어도 절반 계산이 저절로 맞는다 (<code>size() / 2</code>)</td></tr>
@@ -1905,7 +1905,7 @@ RIGHT</code></pre>
   </div>
 
   <p>
-    정답은 하나가 아니다. <strong>위 표의 「확인하는 법」이 전부 통과하고, 출력이 원본과 같으면</strong>(앞에 <code>[base_scan]</code>이 붙는 것은 괜찮다) 된 것이다.
+    정답은 하나가 아니다. <strong><a class="ref" href="#tab-fix-list"></a>의 「확인하는 법」이 전부 통과하고, 출력이 원본과 같으면</strong>(앞에 <code>[base_scan]</code>이 붙는 것은 괜찮다) 된 것이다.
     수업 시간에 몇 사람의 결과를 같이 본다.
   </p>
 
@@ -1913,7 +1913,7 @@ RIGHT</code></pre>
   <h2 id="summary">한 장 요약 — 학기가 끝나도 이 표만 남으면 된다</h2>
   <p class="readme-first">무엇을 먼저 볼지: <strong>맨 오른쪽 「이것만 알면 된다」 열</strong>이 오늘 수업에서 남길 것이다. 순서는 오늘 프로그램에 적용한 순서다.</p>
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>이 회차 한 장 요약</caption>
     <tr><th>기호</th><th>이름</th><th>코드에서 이렇게 보인다</th><th>이것만 알면 된다</th></tr>
     <tr>
       <td><code>#include</code></td>
@@ -1975,7 +1975,7 @@ RIGHT</code></pre>
   <!-- ── 프롬프트 모음 ── -->
   <h2 id="prompts">🤖 오늘 나온 프롬프트 모음 <span class="badge b-green">🟢 맡긴다</span></h2>
   <div class="tablewrap">
-  <table>
+  <table><caption>오늘 나온 프롬프트 모음</caption>
     <tr><th>이럴 때</th><th>이렇게 말한다</th></tr>
     <tr><td>모르는 기호를 만났을 때</td><td>"이 줄을 조각으로 끊어서, 각 조각이 무슨 뜻인지 한 줄씩 설명해 줘. 문법 이름 말고 하는 일로 설명해 줘."</td></tr>
     <tr><td>함수가 고친 것이 원본에 안 남을 때</td><td>"이 함수가 원본을 고쳐야 하니까 인자를 값이 아니라 참조(<code>&amp;</code>)로 받아 줘."</td></tr>
@@ -2074,7 +2074,7 @@ const auto &amp; b = r;   // 복사가 없다      (직접 적어 줘야 한다)
   <details>
     <summary>이 회차에서 일부러 안 다룬 것</summary>
     <div class="tablewrap">
-    <table>
+    <table><caption>이 회차에서 안 다룬 것</caption>
       <tr><th>안 다룬 것</th><th>왜</th><th>언제 다루나</th></tr>
       <tr><td><code>CMakeLists.txt</code> 네 줄의 뜻</td><td>파일이 하나일 때는 몰라도 된다</td><td>8회</td></tr>
       <tr><td><code>const</code>가 <code>*</code> 앞뒤 어디에 붙느냐에 따른 네 가지</td><td>포인터를 직접 다룰 일이 거의 없다</td><td>다루지 않는다</td></tr>
@@ -2098,5 +2098,6 @@ const auto &amp; b = r;   // 복사가 없다      (직접 적어 줘야 한다)
 </div>
 
 <script src="../assets/site.js" defer></script>
+<script src="assets/lecture.js" defer></script>
 </body>
 </html>

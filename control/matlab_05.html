@@ -150,13 +150,13 @@ K = 5.00  극점 = -1.5000+2.1794j   -1.5000-2.1794j</code></pre>
   <p>
     그렇다면 s 평면의 어떤 점 \(s_0\)가 근궤적 위에 있는지는 어떻게 판정할까? 특성방정식을 고쳐 쓰면 된다.
   </p>
-  $$
+  <div class="eq" id="eq-onlocus">$$
   1 + K\,G(s_0)H(s_0) = 0
   \quad\Longleftrightarrow\quad
   K\,G(s_0)H(s_0) = -1
-  $$
+  $$</div>
   <p>
-    \(K\)는 양의 실수이고 \(-1\)은 크기 1, 각도 180°인 복소수다. 그래서 위 식은 두 조건으로 나뉜다.
+    \(K\)는 양의 실수이고 \(-1\)은 크기 1, 각도 180°인 복소수다. 그래서 <a class="ref" href="#eq-onlocus"></a>의 등식은 두 조건으로 나뉜다.
   </p>
   $$
   \angle G(s_0)H(s_0) = (2k+1)\cdot 180^\circ \qquad \text{(각도 조건)}
@@ -259,7 +259,7 @@ ans =
     함수 파일은 4회에서처럼 파일 이름을 함수 이름과 같게 해서 현재 폴더에 저장한다. 마지막 ⑧절에서 이 함수들을 한데 묶어 근궤적 그림 위에 겹쳐 그린다.
   </p>
   <div class="tablewrap">
-  <table>
+  <table><caption>근궤적 규칙과 함수 파일</caption>
     <tr><th>절</th><th>규칙</th><th>함수 파일</th><th>돌려주는 값</th></tr>
     <tr><td>④</td><td>점근선</td><td><code>find_asymptote.m</code></td><td>점근선 중심 \(\sigma_a\), 각도 \(\theta_k\)</td></tr>
     <tr><td>⑤</td><td>분기점</td><td><code>find_break_point.m</code></td><td>분기점 위치와 그때의 \(K\)</td></tr>
@@ -488,7 +488,7 @@ end</code></pre>
   c_1 = \frac{b_1 \cdot (6 + K) - 6 \cdot 0}{b_1} = 6 + K
   $$
   <div class="tablewrap">
-  <table>
+  <table><caption>Routh 표</caption>
     <tr><th>행</th><th>첫 열</th><th>둘째 열</th></tr>
     <tr><td>\(s^3\)</td><td>1</td><td>11</td></tr>
     <tr><td>\(s^2\)</td><td>6</td><td>\(6 + K\)</td></tr>
@@ -1391,7 +1391,7 @@ root_locus(ex4)</code></pre>
   <h2 id="summary">한 장 요약</h2>
   <p class="readme-first">왼쪽은 이 회차에서 쓴 함수, 오른쪽은 그 함수가 이어지는 근궤적 규칙이다.</p>
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>이 회차 한 장 요약</caption>
     <tr><th>함수</th><th>하는 일</th><th>제어공학에서 쓰는 자리</th></tr>
     <tr><td><code>rlocus(GH)</code></td><td>개루프 전달함수 \(G(s)H(s)\)의 근궤적을 그린다</td><td>\(1+KG(s)H(s)=0\)의 근이 \(K\)에 따라 움직이는 자취</td></tr>
     <tr><td><code>evalfr(GH, s0)</code> · <code>angle</code> · <code>abs</code></td><td>한 점에서 \(G(s_0)H(s_0)\)의 값·각도·크기</td><td><strong>각도 조건</strong>과 <strong>크기 조건</strong></td></tr>
@@ -1444,5 +1444,6 @@ root_locus(ex4)</code></pre>
 </main>
 </div>
 <script src="../assets/site.js" defer></script>
+<script src="assets/lecture.js" defer></script>
 </body>
 </html>

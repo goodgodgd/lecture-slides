@@ -180,10 +180,10 @@
 
   <p>
     ③절에서 설치하는 것들은 전부 이 로봇의 어떤 부품과 이어진다. 무엇을 왜 설치하는지 알려면 로봇이 무엇으로 이루어져 있는지부터 보는 것이 좋다.
-    로봇을 앞에 두고 아래 표의 부품을 하나씩 찾아보세요.
+    로봇을 앞에 두고 <a class="ref" href="#tab-parts"></a>의 부품을 하나씩 찾아보세요.
   </p>
   <div class="tablewrap">
-  <table>
+  <table id="tab-parts"><caption>터틀봇3 버거의 부품</caption>
     <tr><th>부품</th><th>하는 일</th><th>컴퓨터와 무엇으로 이어지나</th><th>③절에서 설치하는 것</th></tr>
     <tr><td><strong>로봇 컴퓨터</strong></td><td>ROS 노드가 도는 곳. 원래 버거에는 라즈베리파이가 달려 나오지만 <strong>우리 로봇은 작은 x86 PC로 바꿔 달았다</strong></td><td>—</td><td>터틀봇3 패키지 전부</td></tr>
     <tr><td><strong>OpenCR</strong></td><td>모터 보드. 바퀴 모터에 명령을 주고, 바퀴가 얼마나 돌았는지와 IMU(기울기·회전 센서) 값을 읽는다. 배터리 전원도 여기서 나눠 준다</td><td>USB — <code>/dev/ttyACM0</code></td><td><strong>펌웨어</strong>(3-6) · 포트 규칙(3-5)</td></tr>
@@ -209,7 +209,7 @@
     아래 명령과 출력은 전부 수업용 로봇 한 대에서 <strong>ROS를 통째로 지운 뒤 처음부터 다시 쳐서</strong> 받은 것이다.
   </p>
   <div class="tablewrap">
-  <table>
+  <table><caption>터틀봇3 시스템 준비 단계</caption>
     <tr><th>단계</th><th>무엇을</th><th>어떻게</th><th>sudo</th></tr>
     <tr><td>3-1</td><td><strong>꼬였을 때만</strong> — 깨끗한 우분투로 되돌리기</td><td>ROS 패키지·저장소 설정 지우기</td><td>필요</td></tr>
     <tr><td>3-2</td><td>ROS 2 Jazzy · <code>~/.bashrc</code> · 빈 작업공간</td><td>16회 명령 그대로</td><td>필요</td></tr>
@@ -251,7 +251,7 @@ E: Unable to locate package ros-jazzy-xacro</code></pre>
     로봇 컴퓨터에서 실제로 났던 오류 셋과 원인은 이렇다.
   </p>
   <div class="tablewrap">
-  <table>
+  <table><caption>로봇 컴퓨터에서 났던 오류와 원인</caption>
     <tr><th>오류 메시지 (앞부분)</th><th>원인</th><th>해결</th></tr>
     <tr><td><code>E: Unable to locate package ros-jazzy-…</code></td><td>ROS 창고를 등록하기 전에 ROS 패키지를 깔려고 했다 (위 ⚠️)</td><td>3-2부터 한다</td></tr>
     <tr><td><code>E: Conflicting values set for option Signed-By regarding source http://packages.ros.org/ros2/ubuntu/ noble</code></td><td>같은 ROS 창고가 <strong>두 번, 서로 다른 키로</strong> 등록됐다</td><td>아래 되돌리기</td></tr>
@@ -289,7 +289,7 @@ $ cp /etc/skel/.bashrc ~/.bashrc
 $ sudo apt update</code></pre>
   </div>
   <div class="tablewrap">
-  <table>
+  <table><caption>되돌리기 명령의 줄마다 지우는 것</caption>
     <tr><th>줄</th><th>무엇을 지우나</th></tr>
     <tr><td>1</td><td>ROS 창고 주소 파일 둘. <strong>맨 먼저 지운다</strong> — 이것이 남아 있으면 apt가 목록을 못 읽어서 2~4번 줄이 전부 막힌다</td></tr>
     <tr><td>2</td><td>공식 안내서 방식의 <code>ros2-apt-source</code> 패키지. 깐 적이 없으면 「Unable to locate package」가 나오고 지나간다</td></tr>
@@ -391,7 +391,7 @@ export TURTLEBOT3_MODEL=burger
 export LDS_MODEL=LDS-02</code></pre></div>
 </details>
   <div class="tablewrap">
-  <table>
+  <table><caption>~/.bashrc에 붙이는 줄</caption>
     <tr><th>줄</th><th>무엇을 하나</th><th>어디서</th></tr>
     <tr><td><code>export PATH=…</code></td><td>내 홈의 <code>~/.local/bin</code>에 깔린 명령(<code>pip</code>로 깐 도구, 에이전트 도구 등)을 찾게 한다</td><td>3회</td></tr>
     <tr><td><code>source /opt/ros/jazzy/setup.bash</code></td><td>apt로 깐 ROS 2를 쓸 수 있게 한다 — underlay</td><td>16회 ④절</td></tr>
@@ -445,7 +445,7 @@ build  install  log  src</code></pre>
 <pre class="lang-sh"><code>$ ros2 pkg prefix dynamixel_sdk
 /opt/ros/jazzy</code></pre>
   <div class="tablewrap">
-  <table>
+  <table><caption>apt로 까는 패키지</caption>
     <tr><th>패키지</th><th>무엇인가</th></tr>
     <tr><td><code>ros-jazzy-dynamixel-sdk</code></td><td>다이나믹셀 모터와 이야기하는 라이브러리. 터틀봇3 노드가 이것으로 OpenCR에 명령을 보낸다</td></tr>
     <tr><td><code>ros-jazzy-turtlebot3-msgs</code></td><td>터틀봇3만 쓰는 메시지 타입 (<code>SensorState</code> 등)</td></tr>
@@ -587,7 +587,7 @@ $ ./update.sh $OPENCR_PORT $OPENCR_MODEL.opencr</code></pre>
     올리기가 끝나면 보드가 다시 시작하면서 USB가 한 번 끊겼다 다시 붙는다. 제대로 올라갔는지는 3-8에서 로봇을 켠 뒤 <code>/odom</code>으로 확인한다.
   </p>
   <div class="tablewrap">
-  <table>
+  <table><caption>펌웨어를 올리는 줄</caption>
     <tr><th>줄</th><th>하는 일</th></tr>
     <tr><td><code>export OPENCR_PORT=…</code> · <code>OPENCR_MODEL=…</code></td><td>OpenCR이 꽂힌 장치 파일과 로봇 모델을 변수에 담는다. 와플이면 <code>waffle</code>. 이 터미널에서만 쓰는 값이라 <code>.bashrc</code>에 넣지 않는다</td></tr>
     <tr><td><code>wget …</code> · <code>tar -xvf …</code></td><td>로보티즈가 올려 둔 최신 펌웨어 묶음을 받아 푼다. <code>opencr_update/</code> 폴더가 생긴다</td></tr>
@@ -618,7 +618,7 @@ $ ./update.sh $OPENCR_PORT $OPENCR_MODEL.opencr</code></pre>
 export TURTLEBOT3_MODEL=burger
 export LDS_MODEL=LDS-02</code></pre>
   <div class="tablewrap">
-  <table>
+  <table><caption>터틀봇3가 쓰는 환경변수</caption>
     <tr><th>변수</th><th>무엇을 정하나</th><th>틀리면</th></tr>
     <tr><td><code>ROS_DOMAIN_ID</code></td><td>ROS 2 노드들을 무리로 나누는 번호 (아래)</td><td>옆 로봇의 토픽을 받거나, 내 로봇에 옆 사람의 명령이 간다</td></tr>
     <tr><td><code>TURTLEBOT3_MODEL</code></td><td>로봇 모델 — 바퀴 간격 같은 치수와 모양을 고른다</td><td>속도 계산이 어긋난다. 없으면 켜기가 바로 멈춘다</td></tr>
@@ -700,7 +700,7 @@ $ ros2 topic list
 /tf_static</code></pre>
   <p class="readme-first">무엇을 먼저 볼지: 오늘 남은 시간에 보는 것은 <strong>두 토픽</strong>이다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>오늘 쓰는 두 토픽</caption>
     <tr><th>토픽</th><th>방향</th><th>무엇</th><th>어디서</th></tr>
     <tr><td><code>/scan</code></td><td>로봇 → 내 노드</td><td>라이다가 잰 둘레의 거리</td><td>④~⑦절</td></tr>
     <tr><td><code>/cmd_vel</code></td><td>내 노드 → 로봇</td><td>로봇에 보내는 속도 명령</td><td>⑧절</td></tr>
@@ -767,7 +767,7 @@ average rate: 19.974
       <strong>가까운 물체(초록)와 먼 물체(파랑)가 센서의 다른 자리에 맺힌다.</strong></figcaption>
   </figure>
   <div class="tablewrap">
-  <table>
+  <table><caption>비행 시간(ToF)과 삼각 측량</caption>
     <tr><th></th><th>비행 시간 (ToF)</th><th>삼각 측량</th></tr>
     <tr><td>재는 것</td><td>빛이 갔다 오는 <strong>시간</strong></td><td>빛점이 센서에 맺히는 <strong>자리</strong></td></tr>
     <tr><td>어려운 점</td><td>빛이 너무 빠르다 — 1cm를 가리려면 약 67피코초(1조분의 67초)를 재야 해서 회로가 비싸다</td><td>멀어질수록 맺히는 자리가 거의 안 움직여 <strong>멀수록 덜 정확하다.</strong> 너무 가까우면 빛점이 센서 밖으로 나가 못 잰다</td></tr>
@@ -803,7 +803,7 @@ average rate: 19.974
     <figcaption><strong>LDS-02.</strong> 벨트가 <strong>주황색</strong>이고 원통 옆면에 렌즈 구멍이 뚜렷하다. (사진: ROBOTIS)</figcaption>
   </figure>
   <div class="tablewrap">
-  <table>
+  <table><caption>LDS-01 · LDS-02 · LDS-03</caption>
     <tr><th></th><th>LDS-01</th><th>LDS-02</th><th>LDS-03</th></tr>
     <tr><td>다른 이름 · 만든 곳</td><td>HLS-LFCD2 · HLDS</td><td>LD08 · LDROBOT</td><td>COIN-D4</td></tr>
     <tr><td><code>LDS_MODEL</code>에 적는 값</td><td><code>LDS-01</code></td><td><code>LDS-02</code></td><td><code>LDS-03</code></td></tr>
@@ -912,7 +912,7 @@ float32[] intensities        # intensity data [device-specific units].  If your
                              # the array empty.</code></pre>
   <p class="readme-first">무엇을 먼저 볼지: <strong><code>ranges</code></strong>와 <strong><code>angle_</code>으로 시작하는 셋</strong>이다. 이 넷이 「어느 방향으로 몇 m」를 만든다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>LaserScan의 필드</caption>
     <tr><th>필드</th><th>단위</th><th>뜻</th></tr>
     <tr><td><code>header.frame_id</code></td><td>—</td><td>이 값들을 어느 좌표계에서 쟀나. 라이다 자신이다(25회)</td></tr>
     <tr><td><strong><code>ranges[]</code></strong></td><td>m</td><td><strong>방향마다 잰 거리</strong>를 한 줄로 늘어놓은 배열. 이 메시지의 본체다</td></tr>
@@ -975,7 +975,7 @@ intensities:
    (… 아래 줄임 …)</code></pre>
   <p class="readme-first">무엇을 먼저 볼지: <code>angle_increment</code>와 <code>ranges</code>의 맨 끝 <code>'...'</code>이다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>이 로봇에서 받은 LaserScan 값</caption>
     <tr><th>필드</th><th>받은 값</th><th>뜻</th></tr>
     <tr><td><code>frame_id</code></td><td><code>base_scan</code></td><td>라이다 자신의 좌표계 이름</td></tr>
     <tr><td><code>angle_min</code></td><td>0.0140 rad = 0.80°</td><td>첫 값은 앞에서 0.8° 돌아간 방향이다. 0°가 아니다</td></tr>
@@ -1045,7 +1045,7 @@ angle_min(도): 0.03 ~ 3.64</code></pre>
     빛이 돌아오지 않거나, 돌아왔는데 잴 수 없는 자리에 맺히면 값이 없다. 흔한 경우는 넷이다.
   </p>
   <div class="tablewrap">
-  <table>
+  <table><caption>NaN이 생기는 경우</caption>
     <tr><th>경우</th><th>무슨 일이 생기나</th><th>이 로봇에서 해 본 것</th></tr>
     <tr><td><strong>너무 가깝다</strong></td><td>빛점이 센서 바깥에 맺힌다(⑤절). LDS-02는 0.16m 안쪽</td><td>손바닥을 라이다에 바짝 대면 그 방향이 내내 <code>nan</code></td></tr>
     <tr><td><strong>너무 멀다</strong></td><td>돌아온 빛이 약하다</td><td>방 안에서 가장 먼 값이 5m쯤이었다</td></tr>
@@ -1112,7 +1112,7 @@ Vector3  angular
     그래서 <code>turtlebot3_node</code>는 그 넷을 넣어도 <strong>무시한다.</strong>
   </p>
   <div class="tablewrap">
-  <table>
+  <table><caption>Twist의 값과 버거의 한계</caption>
     <tr><th>값</th><th>단위</th><th>양수면</th><th>버거의 한계</th></tr>
     <tr><td><code>linear.x</code></td><td>m/s</td><td>앞으로 간다</td><td>0.22 m/s</td></tr>
     <tr><td><code>angular.z</code></td><td>rad/s</td><td>위에서 볼 때 반시계 — 왼쪽으로 돈다</td><td>2.84 rad/s</td></tr>
@@ -1178,7 +1178,7 @@ Twist twist
 
     <p class="boxtitle">이렇게 되면 성공이다</p>
     <div class="tablewrap">
-    <table>
+    <table><caption>내 로봇 준비 확인</caption>
       <tr><th>번호</th><th>이 자료의 로봇에서</th><th>여러분의 로봇에서</th></tr>
       <tr><td>1</td><td><code>ROS_DOMAIN_ID=30</code> · <code>burger</code> · <code>LDS-02</code></td><td>도메인 번호는 자기 번호</td></tr>
       <tr><td>2·3</td><td>주황 벨트 · <code>FOUND LDS-02</code></td><td>실물 · 변수 · 로그 셋이 같은 라이다를 가리킨다</td></tr>
@@ -1198,7 +1198,7 @@ Twist twist
   <h2 id="summary">한 장 요약</h2>
   <p class="readme-first">무엇을 먼저 볼지: <strong>오른쪽 「이것만 알면 된다」 열</strong>이다.</p>
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>이 회차 한 장 요약</caption>
     <tr><th>용어</th><th>한 줄 정의</th><th>이 로봇에서 본 것</th><th>이것만 알면 된다</th></tr>
     <tr><td><strong>터틀봇</strong></td><td>ROS를 배우는 사람을 위한 값싼 표준 로봇</td><td>터틀봇3 버거 (2017, 로보티즈)</td><td>교재·예제가 이 로봇 기준이다</td></tr>
     <tr><td><strong>OpenCR</strong> · <strong>펌웨어</strong></td><td>모터·IMU를 다루는 보드 · 그 안의 프로그램</td><td><code>/dev/ttyACM0</code></td><td>컴퓨터 패키지와 짝이 맞아야 한다. <strong>⛔ 올리는 것은 사람이</strong></td></tr>
@@ -1229,7 +1229,7 @@ Twist twist
     ros2 topic echo /scan --once --full-length 의 출력이야. angle_min, angle_increment, ranges의 개수를 뽑고, 인덱스 0, 마지막 인덱스, 그리고 90도에 가장 가까운 방향의 인덱스와 그 값을 계산 과정과 함께 보여 줘. NaN은 따로 세어 줘. (아래에 출력을 붙인다)
   </div>
   <div class="tablewrap">
-  <table>
+  <table><caption>오늘 나온 프롬프트</caption>
     <tr><th>프롬프트</th><th>받은 뒤 사람이 확인하는 것</th></tr>
     <tr><td>켜기 오류 진단</td><td>후보마다 알려 준 명령을 직접 쳐서 결과를 본다. <code>LDS_MODEL</code>·포트 권한·펌웨어 순으로 ③절과 맞춰 본다</td></tr>
     <tr><td>스캔 읽기</td><td>90도 인덱스를 7-1의 식으로 직접 한 번 계산해 견준다. 인덱스 90이라고 답하면 틀린 것이다</td></tr>
@@ -1316,5 +1316,6 @@ Twist twist
 </div>
 
 <script src="../assets/site.js" defer></script>
+<script src="assets/lecture.js" defer></script>
 </body>
 </html>

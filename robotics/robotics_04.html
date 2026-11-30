@@ -83,7 +83,7 @@
   <div class="box">
     <p class="boxtitle">git은 두 회차로 나눠 다룬다</p>
     <div class="tablewrap">
-    <table>
+    <table><caption>git을 다루는 두 회차</caption>
       <tr><th>회차</th><th>무엇을</th><th>한 줄로</th></tr>
       <tr><td><strong>4회 (오늘)</strong></td>
           <td>저장소 · <code>add</code> · <code>commit</code> · <code>push</code> · <code>.gitignore</code> · 커밋 하나의 크기</td>
@@ -153,7 +153,7 @@
 
     <h4>(5) 숫자로 확인한다</h4>
     <div class="tablewrap">
-    <table>
+    <table><caption>숫자로 확인한 것</caption>
       <tr><th>무엇</th><th>숫자</th><th>어디서 확인했나</th></tr>
       <tr><td>첫 줄부터 <strong>자기 자신을 관리</strong>하기까지</td><td><strong>4일</strong> (4월 3일 → 4월 7일)</td><td>기록으로 남은 날짜</td></tr>
       <tr><td>리눅스 커널 관리를 넘겨받기까지</td><td><strong>열흘</strong></td><td>기록으로 남은 날짜</td></tr>
@@ -199,7 +199,7 @@ $ git commit -m "콘 트랙 주행 노드 뼈대 추가"
 
   <p class="readme-first">무엇을 먼저 볼지: <strong>오른쪽 열</strong>이다. 왼쪽은 이미 겪어 본 것이다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>이름으로 판을 관리할 때 못 하는 것</caption>
     <tr><th>이름으로 판 관리를 할 때</th><th>못 하는 것</th><th>git이 그 자리에 놓는 것</th></tr>
     <tr>
       <td><code>v0.4</code>와 <code>v0.5</code>가 있다</td>
@@ -238,7 +238,7 @@ $ git commit -m "콘 트랙 주행 노드 뼈대 추가"
   <h3>2-1 가입하고 저장소를 하나 만든다</h3>
 
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>GitHub 가입과 저장소 만들기</caption>
     <tr><th>순서</th><th>무엇을 하나</th><th>내가 확인하는 것 ✅</th></tr>
     <tr><td>(1)</td><td><a href="https://github.com/">github.com</a>에서 가입한다</td><td>로그인한 화면이 나오나</td></tr>
     <tr><td>(2)</td><td>초록색 <strong>New</strong> 버튼 → 저장소 이름 <code>sch-robotics</code></td><td>이름 칸에 초록색 체크가 뜨나</td></tr>
@@ -265,7 +265,7 @@ $ git commit -m "콘 트랙 주행 노드 뼈대 추가"
   </p>
 
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>토큰을 만드는 순서</caption>
     <tr><th>순서</th><th>어디를 누르나</th></tr>
     <tr><td>(1)</td><td>오른쪽 위 <strong>내 사진</strong> → <strong>Settings</strong></td></tr>
     <tr><td>(2)</td><td>왼쪽 목록 맨 아래 <strong>Developer settings</strong></td></tr>
@@ -550,7 +550,7 @@ fatal: Authentication failed for 'https://github.com/…'</code></pre>
   </p>
 
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>origin/main이 실제로 있는 곳</caption>
     <tr><th>이름</th><th>실제로 어디에 있나</th><th>언제 갱신되나</th></tr>
     <tr><td><code>main</code></td><td><strong>내 컴퓨터</strong>의 지금 갈래</td><td>내가 <code>commit</code>할 때마다</td></tr>
     <tr><td><code>origin/main</code></td><td><strong>내 컴퓨터</strong>에 있는 <strong>「서버가 이랬다」는 메모</strong></td><td><code>push</code>·<code>pull</code>·<code>fetch</code>를 할 때만</td></tr>
@@ -595,7 +595,7 @@ fatal: Authentication failed for 'https://github.com/…'</code></pre>
   </p>
 
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>저장소의 세 자리</caption>
     <tr><th>자리</th><th>무엇이 있나</th><th>여기로 보내는 명령</th></tr>
     <tr><td><strong>작업트리</strong> (내 폴더)</td><td>지금 내가 편집기로 보고 있는 파일 그대로</td><td>—</td></tr>
     <tr><td><strong>인덱스</strong> (담는 바구니)</td><td>이번 커밋에 담기로 <strong>고른 것만</strong></td><td><code>git add</code></td></tr>
@@ -622,7 +622,7 @@ fatal: Authentication failed for 'https://github.com/…'</code></pre>
   <p>파일 쪽에서 보면 상태가 넷이다. ⑤⑥절에서 <code>git status</code>가 찍어 준 이름 그대로다.</p>
 
   <div class="tablewrap">
-  <table>
+  <table id="tab-file-states"><caption>파일의 네 가지 상태</caption>
     <tr><th>상태</th><th>언제 이 상태가 되나</th><th><code>git status</code>에서 보이는 말</th></tr>
     <tr><td><strong>Untracked</strong></td><td>파일을 새로 만들었고 아직 <code>add</code> 안 했다</td><td><code>Untracked files</code></td></tr>
     <tr><td><strong>Staged</strong></td><td><code>git add</code>를 했다</td><td><code>Changes to be committed</code></td></tr>
@@ -635,7 +635,7 @@ fatal: Authentication failed for 'https://github.com/…'</code></pre>
     <img src="assets/img/04_git_states.png"
          alt="파일 상태 다섯 개를 세로줄로 늘어놓은 그림. 왼쪽부터 Untracked, Modified, Staged, Unmodified, Remote 이고 가로 화살표가 상태 사이를 잇는다. add 는 Untracked 와 Modified 에서 Staged 로, commit 은 Staged 에서 Unmodified 로, push 는 Unmodified 에서 Remote 로 간다. 반대 방향으로 pull 과 clone 이 오고, edit 는 Unmodified 를 Modified 로 되돌린다">
     <figcaption><strong>가로 화살표가 전부 명령 이름</strong>이다. 세로줄은 상태이고, 명령이 파일을 옆 줄로 옮긴다.
-      <strong>위 표가 「어떤 상태가 있나」라면 이 그림은 「무엇이 그 상태를 바꾸나」다.</strong>
+      <strong><a class="ref" href="#tab-file-states"></a>에서 본 것이 「어떤 상태가 있나」라면 이 그림에서 보는 것은 「무엇이 그 상태를 바꾸나」다.</strong>
       <code>add</code>가 두 줄에서 출발하는 것을 본다 — 새 파일도 고친 파일도 같은 명령으로 담는다.</figcaption>
   </figure>
 
@@ -750,7 +750,7 @@ d081e4d 빌드 결과는 올리지 않는다
   </div>
 
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>커밋 메시지 고쳐 쓰기</caption>
     <tr><th>이렇게 쓰지 않는다</th><th>이렇게 쓴다</th><th>왜</th></tr>
     <tr><td><code>수정</code>, <code>ㅇㅇ</code>, <code>asdf</code></td><td><code>조향 계산 함수 추가</code></td><td>목록을 훑을 때 <strong>이 줄만 읽는다</strong></td></tr>
     <tr><td><code>main.cpp 수정</code></td><td><code>출력 문구를 v2 로 바꿈</code></td><td>파일 이름은 <strong>이미 기록에 있다.</strong> <strong>무엇을 했는지</strong>를 쓴다</td></tr>
@@ -833,7 +833,7 @@ git status</code></pre>
   <p class="readme-first">무엇을 먼저 볼지: <strong>왼쪽 「내가 알고 싶은 것」 열</strong>만 읽는다. 아래 두 줄이 오늘의 중심이다.</p>
 
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>이 회차 한 장 요약</caption>
     <tr><th>내가 알고 싶은 것 / 하고 싶은 것</th><th>그때 이걸 친다</th><th>수준</th></tr>
     <tr><td>서버에 있는 저장소를 <strong>내 컴퓨터로 받아 온다</strong></td><td><code>git clone 주소</code></td><td><span class="badge b-lv">[알아보기]</span></td></tr>
     <tr><td>지금 무엇이 바뀌어 있나</td><td><code>git status</code></td><td><span class="badge b-lv">[요구]</span></td></tr>
@@ -863,7 +863,7 @@ git status</code></pre>
 
   <p class="readme-first">무엇을 먼저 볼지: 오른쪽 문장에서 <strong>굵게 칠한 한 마디</strong>. 그 한 마디가 없으면 그냥 던진 것이다.</p>
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>오늘 나온 프롬프트 세 개</caption>
     <tr><th>이럴 때</th><th>왜 시키나</th><th>이렇게 말한다 🤖</th></tr>
     <tr><td>인증에서 막혔을 때</td>
         <td>학기에 한 번 하는 설정이고 환경마다 방법이 다르다</td>
@@ -907,7 +907,7 @@ git status</code></pre>
       그런데 <strong>컴퓨터가 둘이 되거나 사람이 둘이 되면</strong> 사정이 달라진다.
     </p>
     <div class="tablewrap">
-    <table>
+    <table><caption>다음 시간에 겪을 것</caption>
       <tr><th>다음 시간에 겪을 것</th><th>무엇이 문제인가</th></tr>
       <tr><td>집에서 고친 뒤 학교에서 <code>push</code></td><td><strong>서버가 안 받아 준다.</strong> 왜 그런지, 그때 무엇을 하는지</td></tr>
       <tr><td>같은 줄을 둘이 다르게 고쳤다</td><td><strong>충돌(conflict)</strong> — git이 덮지 않고 멈춰서 물어본다</td></tr>
@@ -924,7 +924,7 @@ git status</code></pre>
   <details>
     <summary><strong>실수했을 때 되돌리는 법 — 이름만 알아 둔다</strong></summary>
     <div class="tablewrap">
-    <table>
+    <table><caption>실수했을 때 찾아볼 이름</caption>
       <tr><th>이럴 때</th><th>이걸 찾아본다</th></tr>
       <tr><td>아직 <code>add</code> 안 한 변경을 버리고 싶다</td><td><code>git restore 파일</code></td></tr>
       <tr><td><code>add</code>한 것을 바구니에서 빼고 싶다</td><td><code>git restore --staged 파일</code></td></tr>
@@ -947,5 +947,6 @@ git status</code></pre>
 </div>
 
 <script src="../assets/site.js" defer></script>
+<script src="assets/lecture.js" defer></script>
 </body>
 </html>

@@ -95,7 +95,7 @@
 
   <h3 id="toxy-def">1-1 극좌표와 직교좌표</h3>
   <div class="tablewrap">
-  <table>
+  <table><caption>극좌표와 직교좌표</caption>
     <tr><th>이름</th><th>점 하나를 무엇으로 적나</th><th>무엇에 편한가</th></tr>
     <tr><td><strong>극좌표</strong> (polar coordinates)</td><td>거리 r 과 각도 θ — 라이다가 재는 방식 그대로</td><td>「이 방향에 뭐가 있나」</td></tr>
     <tr><td><strong>직교좌표</strong> (Cartesian coordinates)</td><td>서로 직각인 두 축 위의 값 x 와 y</td><td>두 점 사이의 간격, 가운데 점, 기준 옮기기</td></tr>
@@ -109,7 +109,7 @@
   <h3 id="toxy-rep">1-2 ROS 좌표 규약</h3>
   <p>x와 y로 적으려면 어느 쪽이 x이고 어느 쪽이 +인지부터 정해야 한다. ROS는 이것을 약속으로 정해 두었다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>ROS 좌표 규약</caption>
     <tr><th>무엇</th><th>약속</th><th>24회에서 본 것과의 연결</th></tr>
     <tr><td><strong>x</strong></td><td>로봇의 <strong>앞</strong>이 +</td><td>각도 0도의 방향</td></tr>
     <tr><td><strong>y</strong></td><td>로봇의 <strong>왼쪽</strong>이 +</td><td>각도 90도의 방향</td></tr>
@@ -368,7 +368,7 @@ $ ros2 run cone_drive scan_points</code></pre>
   <p>
     값 215개쯤 가운데 190개 안팎이 점이 됐다. 가장 가까운 것은 <strong>앞으로 14cm, 왼쪽으로 10cm</strong> 자리에 있다. 「35도 방향 17.5cm」보다 손으로 가리키기 쉬운 말이 됐다.
   </p>
-  <figure>
+  <figure id="fig-scan-xy">
     <img src="assets/img/25_scan_xy.png" width="680"
          alt="가로세로 1미터 눈금 위에 파란 점 195개가 방의 윤곽을 이룬다. 가운데 검은 점에서 위로 붉은 x축 화살표, 왼쪽으로 초록 y축 화살표가 나간다. x축 위의 점 A 0.76, 0.00과 왼쪽 멀리의 점 B 0.02, 3.23이 주황색으로 표시되고 둘을 잇는 점선에 3.32미터라고 적혀 있다">
     <figcaption>같은 프레임을 전부 편 모습. 23회 그림과 같은 방인데 이제 <strong>점마다 좌표가 있다.</strong> 눈금 한 칸이 1m다.
@@ -384,7 +384,7 @@ B = (0.015, 3.234)      90도 방향, 거리 3.234 m
 
 d = √( 0.748² + 3.232² ) = √11.006 = 3.318 m</code></pre>
   <div class="interp">
-    <strong>해석:</strong> 3.32m다. 거리를 뺀 2.44m보다 88cm나 길다. 위 그림의 주황 점선이 이 길이다.
+    <strong>해석:</strong> 3.32m다. 거리를 뺀 2.44m보다 88cm나 길다. <a class="ref" href="#fig-scan-xy"></a>의 주황 점선이 이 길이다.
     직교좌표에서는 <strong>같은 축의 값끼리 빼는 것이 뜻을 가진다</strong> — 극좌표에서 안 되던 것이 이것이다.
     26회에서 「이웃한 두 점 사이가 얼마나 벌어졌나」를 이 식으로 잰다.
   </div>
@@ -477,7 +477,7 @@ d = √( 0.748² + 3.232² ) = √11.006 = 3.318 m</code></pre>
     노드마다 이 관계를 숫자로 따로 적어 두면 같은 숫자가 여기저기 흩어지고, 하나만 고쳐도 서로 어긋난다. ROS에서는 이 관계를 <strong>한곳에 모아 두고 누구나 물어볼 수 있게</strong> 한다.
   </p>
   <div class="tablewrap">
-  <table>
+  <table><caption>TF2에서 쓰는 용어</caption>
     <tr><th>용어</th><th>뜻</th></tr>
     <tr><td><strong>프레임</strong> (frame)</td><td>좌표계 하나. ROS에서는 <strong>이름(글자)</strong>으로 부른다 — <code>base_link</code>, <code>base_scan</code>, <code>odom</code></td></tr>
     <tr><td><strong>변환</strong> (transform)</td><td>두 프레임 사이의 관계 — 한쪽에서 본 다른 쪽의 <strong>자리(평행이동)와 방향(회전)</strong>. ②절의 변환 행렬을 3차원으로 넓힌 것이다</td></tr>
@@ -500,7 +500,7 @@ d = √( 0.748² + 3.232² ) = √11.006 = 3.318 m</code></pre>
 
   <h3 id="fr-table">4-1 프레임의 종류</h3>
   <div class="tablewrap">
-  <table>
+  <table id="tab-frames"><caption>터틀봇3의 프레임</caption>
     <tr><th>프레임 이름</th><th>원점이 어디인가</th><th>부모</th><th>관계가 바뀌나</th></tr>
     <tr><td><code>odom</code></td><td><strong>bringup을 켠 순간 로봇이 있던 자리</strong></td><td>(맨 위)</td><td>—</td></tr>
     <tr><td><code>base_footprint</code></td><td>두 바퀴 축의 가운데를 <strong>바닥</strong>에 내린 점</td><td><code>odom</code></td><td><strong>바뀐다</strong> — 로봇이 움직이면</td></tr>
@@ -533,7 +533,7 @@ d = √( 0.748² + 3.232² ) = √11.006 = 3.318 m</code></pre>
   </div>
 
   <h3 id="fr-view">4-2 TF 트리 보기 — <code>view_frames</code></h3>
-  <p>위 표를 믿지 않아도 된다. 지금 내 로봇에 어떤 프레임이 있고 어떻게 이어져 있는지는 명령으로 직접 볼 수 있다. bringup이 떠 있는 채로 터미널 2에서 친다.</p>
+  <p><a class="ref" href="#tab-frames"></a>에 적은 이름을 그대로 믿지 않아도 된다. 지금 내 로봇에 어떤 프레임이 있고 어떻게 이어져 있는지는 명령으로 직접 볼 수 있다. bringup이 떠 있는 채로 터미널 2에서 친다.</p>
 <pre class="lang-sh"><code>$ cd ~
 $ ros2 run tf2_tools view_frames
 [INFO] [1794551373.540292446] [view_frames]: Listening to tf data for 5.0 seconds...
@@ -567,7 +567,7 @@ At time 0.0
   0.000  0.000  0.000  1.000</code></pre>
   <p class="readme-first">무엇을 먼저 볼지: <strong><code>Translation</code> 한 줄</strong>이다. 1초마다 같은 것이 되풀이해 찍히므로 <kbd>Ctrl</kbd>+<kbd>C</kbd>로 끈다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>tf2_echo 출력 읽기</caption>
     <tr><th>줄</th><th>뜻</th><th>여기서 읽히는 것</th></tr>
     <tr><td><code>tf2_echo base_link base_scan</code></td><td><strong>앞 프레임에서 본 뒤 프레임</strong>의 자리와 방향</td><td>「몸체에서 본 라이다」</td></tr>
     <tr><td><code>Translation</code></td><td>x, y, z (m)</td><td>뒤로 3.2cm, 위로 17.2cm — <strong>2-4에서 손으로 넣은 −0.032가 이것이다</strong></td></tr>
@@ -641,7 +641,7 @@ Point point
   </p>
   <p>TF2를 코드에서 쓰려면 물건 둘을 만들어 둔다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>TF2를 코드에서 쓰는 물건</caption>
     <tr><th>이름</th><th>클래스</th><th>하는 일</th></tr>
     <tr><td><strong>버퍼</strong> (buffer)</td><td><code>tf2_ros::Buffer</code></td><td>프레임 사이의 변환을 <strong>모아 두는 곳.</strong> 최근 10초치를 시각과 함께 들고 있다가, 물으면 트리를 따라가며 계산해 준다</td></tr>
     <tr><td><strong>리스너</strong> (listener)</td><td><code>tf2_ros::TransformListener</code></td><td><code>/tf</code>와 <code>/tf_static</code>을 구독해서 받은 것을 <strong>버퍼에 채워 넣는다</strong></td></tr>
@@ -1022,7 +1022,7 @@ $ ros2 run cone_drive scan_points --ros-args -p target_frame:=base_footprint
 
     <p class="boxtitle">이렇게 되면 성공이다</p>
     <div class="tablewrap">
-    <table>
+    <table><caption>자로 재서 확인하는 단계</caption>
       <tr><th>단계</th><th>보여야 하는 것</th><th>다르게 나오면</th></tr>
       <tr><td>1</td><td>(0.40, 0.0)쯤</td><td>x가 아니라 y가 0.40이면 24회 실습으로 돌아가 정면이 어느 각도인지 다시 본다</td></tr>
       <tr><td>2</td><td>왼쪽이면 y가 +, 오른쪽이면 −</td><td>반대로 나오면 좌우가 뒤집혔다 — 24회 1-5에서 라이다 방향을 다시 본다</td></tr>
@@ -1169,7 +1169,7 @@ ament_package()</code></pre></div>
 <!-- /fullcode -->
 
   <div class="tablewrap">
-  <table>
+  <table><caption>연습문제에서 고칠 것</caption>
     <tr><th>고칠 것</th><th>오늘 어디서 했나</th><th>확인하는 법</th></tr>
     <tr><td>방법 1 — 두 거리를 뺀 것을 간격이라고 한다</td><td>①절 머리 · 1-5</td><td>이 방법을 남겨 둘 까닭이 있나</td></tr>
     <tr><td><code>std::cos(90)</code> · <code>std::sin(90)</code> — 도를 그대로 넣었다</td><td>1-4의 🆕</td><td>왼쪽 점의 x가 0 근처, y가 + 로 나오나</td></tr>
@@ -1189,7 +1189,7 @@ ament_package()</code></pre></div>
   <h2 id="summary">한 장 요약</h2>
   <p class="readme-first">무엇을 먼저 볼지: <strong>오른쪽 「이것만 알면 된다」 열</strong>이다.</p>
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>이 회차 한 장 요약</caption>
     <tr><th>용어</th><th>코드에서 이렇게 보인다</th><th>이것만 알면 된다</th></tr>
     <tr><td><strong>극좌표 → 직교좌표</strong></td><td><code>r * std::cos(theta)</code> · <code>r * std::sin(theta)</code></td><td><code>cos</code>·<code>sin</code>은 <strong>라디안</strong>을 받는다. 거르기가 변환보다 먼저였다</td></tr>
     <tr><td><strong>ROS 좌표 규약</strong> (REP 103)</td><td>x 앞 · y 왼쪽 · 반시계 +</td><td><strong>y가 +이면 왼쪽.</strong> 화면 좌표(y가 아래)와 다르다</td></tr>
@@ -1219,7 +1219,7 @@ ament_package()</code></pre></div>
     이 코드에서 std::cos, std::sin, std::atan2에 들어가는 각도가 전부 라디안인지 확인해 줘. 도를 그대로 넣은 곳이나 인덱스 번호를 각도처럼 쓴 곳이 있으면 줄 번호와 함께 알려 줘. 코드는 고치지 마.
   </div>
   <div class="tablewrap">
-  <table>
+  <table><caption>오늘 나온 프롬프트</caption>
     <tr><th>프롬프트</th><th>받은 뒤 사람이 확인하는 것</th></tr>
     <tr><td>점으로 펴기</td><td>정면에 놓은 상자의 x가 +이고 y가 0 근처인가, 왼쪽에 놓은 상자의 y가 +인가 (🧪 1 · 2번)</td></tr>
     <tr><td>TF2로 옮기기</td><td>프레임 이름을 코드에 적지 않고 <code>msg-&gt;header</code>를 썼나. <code>try</code>로 감쌌나. <code>base_link</code> 기준 x가 0.032 작게 나오나</td></tr>
@@ -1300,5 +1300,6 @@ ament_package()</code></pre></div>
 </div>
 
 <script src="../assets/site.js" defer></script>
+<script src="assets/lecture.js" defer></script>
 </body>
 </html>

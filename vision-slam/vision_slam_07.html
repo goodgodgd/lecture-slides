@@ -31,7 +31,6 @@
 
 <nav class="toc">
   <div class="toc-title">이 회차 목차</div>
-  <a href="#summary">한 장 요약</a>
   <a href="#notation">기호 — 2부와 3부가 끝까지 쓰는 한 벌</a>
   <a href="#problem">① SLAM을 확률로 세운다</a>
   <a href="#rules">② 확률의 네 규칙</a>
@@ -43,7 +42,7 @@
   <a href="#kf-map" class="sub">5-2 갱신 — 곱을 최소제곱으로</a>
   <a href="#kf-algo" class="sub">5-3 알고리즘 — 일곱 줄과 그 뜻</a>
   <a href="#kf-num" class="sub">5-4 숫자로 한 걸음</a>
-  <a href="#kf-use" class="sub">5-5 쓰는 법 — Q와 W · 측정이 없을 때 · gating</a>
+  <a href="#kf-use" class="sub">5-5 쓰는 법 — W와 Q · 측정이 없을 때 · gating</a>
   <a href="#kf-check" class="sub">5-6 필터가 맞게 도는지 — NIS · NEES</a>
   <a href="#kf-joseph" class="sub">5-7 Joseph 형 — 같은 P를 다르게 계산하는 식</a>
   <a href="#ekf">⑥ 확장 칼만 필터(EKF)</a>
@@ -55,6 +54,7 @@
   <a href="#consistency" class="sub">7-5 계산량과 일관성</a>
   <a href="#marginal">⑧ 필터가 하는 일 — 과거를 주변화한다</a>
   <a href="#handcheck">✍️ 식이 맞는지 손으로 확인하는 법</a>
+  <a href="#summary">한 장 요약</a>
   <a href="#check">✅ 오늘의 점검</a>
   <a href="#more">조금 더 알아두면</a>
 </nav>
@@ -86,21 +86,6 @@
     나머지 시간은 <strong>그 알고리즘의 각 줄이 무슨 뜻인지, 쓸 때 무엇을 정해야 하고 돌리면 어떻게 되는지</strong>에 쓴다.
   </p>
 
-  <!-- ─────────────────────────── 요약 ─────────────────────────── -->
-  <h2 id="summary">한 장 요약</h2>
-
-  <div class="tablewrap">
-  <table class="summary-table">
-    <tr><th style="width:20%">단계</th><th>무엇을 가정하나</th><th>무엇이 나오나</th><th style="width:7%">절</th></tr>
-    <tr><td>베이즈 필터</td><td>마르코프 가정 두 개 (상태는 바로 앞만 기억 · 측정은 지금 상태만 본다)</td>
-      <td>예측 \(\overline{\mathrm{bel}} = \int p(\mathbf{x}_k\mid\mathbf{x}_{k-1},\mathbf{u}_k)\,\mathrm{bel}\) · 갱신 \(\mathrm{bel} = \eta\, p(\mathbf{z}_k\mid\mathbf{x}_k)\,\overline{\mathrm{bel}}\)</td><td>③</td></tr>
-    <tr><td>칼만 필터</td><td>+ 선형 모형 · 가우시안 잡음</td><td>예측은 선형변환, 갱신은 <strong>두 가우시안의 곱 = 가중 최소제곱</strong>. 예측 2줄 + 갱신 5줄</td><td>④⑤</td></tr>
-    <tr><td>EKF</td><td>+ 비선형을 지금 추정값에서 1차로 편다</td><td>KF 식에 야코비안 \(F, H\)를 넣고, 혁신만 비선형 함수로. 평균이 치우치고 공분산이 작아질 수 있다</td><td>⑥</td></tr>
-    <tr><td>EKF-SLAM</td><td>지도를 상태에 넣는다</td><td>상관을 타고 루프가 지도를 고친다 · 대신 \(O(N^2)\)과 일관성 문제</td><td>⑦</td></tr>
-    <tr><td>한 문장</td><td></td><td><strong>필터는 과거를 주변화한다</strong> → 8회는 과거를 지우지 않는다</td><td>⑧</td></tr>
-  </table>
-  </div>
-
   <!-- ─────────────────────────── 기호 ─────────────────────────── -->
   <h2 id="notation">기호 — 2부와 3부가 끝까지 쓰는 한 벌</h2>
 
@@ -111,6 +96,7 @@
 
   <div class="tablewrap">
   <table>
+    <caption>2부와 3부가 끝까지 쓰는 기호</caption>
     <tr><th style="width:24%">기호</th><th>뜻</th><th style="width:22%">크기 · 비고</th></tr>
     <tr><td>\(k = 0,1,\dots,K\)</td><td>시각(스텝) 번호</td><td></td></tr>
     <tr><td>\(\mathbf{x}_k\)</td><td>시각 \(k\)의 <strong>로봇 상태</strong> (위치·자세·속도 …)</td><td>\(n\times1\)</td></tr>
@@ -118,8 +104,8 @@
     <tr><td>\(\mathbf{u}_k\)</td><td>\(k-1\to k\) 사이의 <strong>입력</strong> — 제어 명령 · 바퀴 주행계 · IMU</td><td></td></tr>
     <tr><td>\(\mathbf{z}_k\) · \(\mathbf{z}_{kj}\)</td><td>시각 \(k\)의 <strong>측정</strong> · 시각 \(k\)에 랜드마크 \(j\)를 본 측정</td><td>\(m\times1\)</td></tr>
     <tr><td>\(f(\cdot)\) · \(h(\cdot)\)</td><td><strong>운동 모델</strong> · <strong>측정 모델</strong></td><td></td></tr>
-    <tr><td>\(\mathbf{w}_k\sim\mathcal{N}(\mathbf{0},Q_k)\)</td><td>운동 잡음과 그 공분산</td><td>\(n\times n\)</td></tr>
-    <tr><td>\(\mathbf{v}_k\sim\mathcal{N}(\mathbf{0},W_k)\)</td><td>측정 잡음과 그 공분산</td><td>\(m\times m\) · <strong>\(R\)은 회전행렬이라 \(W\)</strong></td></tr>
+    <tr><td>\(\mathbf{w}_k\sim\mathcal{N}(\mathbf{0},W_k)\)</td><td>운동 잡음과 그 공분산</td><td>\(n\times n\) · <strong>잡음은 소문자, 그 공분산은 같은 글자의 대문자</strong></td></tr>
+    <tr><td>\(\mathbf{q}_k\sim\mathcal{N}(\mathbf{0},Q_k)\)</td><td>측정 잡음과 그 공분산</td><td>\(m\times m\) · 교재마다 흔한 \(R\)은 <strong>회전행렬에 남겨 두려고</strong> 쓰지 않는다</td></tr>
     <tr><td>\(\mathrm{bel}(\mathbf{x}_k)\) · \(\overline{\mathrm{bel}}(\mathbf{x}_k)\)</td><td>믿음(측정 반영 후) · 예측 믿음(반영 전)</td><td>③절</td></tr>
     <tr><td>\(\hat{\mathbf{x}}_k^-,\ P_k^-\) · \(\hat{\mathbf{x}}_k,\ P_k\)</td><td>예측의 평균·공분산 · 갱신 후의 평균·공분산</td><td>\(P\)는 필터 상태의 공분산 (일반 가우시안은 \(\Sigma\))</td></tr>
     <tr><td>\(F_k,\ H_k\)</td><td>\(f\)와 \(h\)의 야코비안</td><td>\(n\times n\) · \(m\times n\)</td></tr>
@@ -132,9 +118,10 @@
     <p class="boxtitle">🆕 교재마다 기호가 다르다 — 대조표</p>
     <div class="tablewrap" style="margin:.3rem 0 0">
     <table>
+    <caption>교재마다 다른 기호 대조</caption>
       <tr><th>무엇</th><th>이 강의</th><th>Thrun 외, <em>Probabilistic Robotics</em></th><th>칼만 필터 일반 교재</th></tr>
-      <tr><td>운동 잡음 공분산</td><td>\(Q\)</td><td>\(R_t\)</td><td>\(Q\)</td></tr>
-      <tr><td>측정 잡음 공분산</td><td>\(W\)</td><td>\(Q_t\)</td><td>\(R\)</td></tr>
+      <tr><td>운동 잡음 공분산</td><td>\(W\)</td><td>\(R_t\)</td><td>\(Q\)</td></tr>
+      <tr><td>측정 잡음 공분산</td><td>\(Q\)</td><td>\(Q_t\)</td><td>\(R\)</td></tr>
       <tr><td>운동 야코비안</td><td>\(F\)</td><td>\(G_t\)</td><td>\(F\)</td></tr>
       <tr><td>정보행렬 · 정보벡터</td><td>\(\Lambda,\ \boldsymbol\eta\)</td><td>\(\Omega,\ \xi\)</td><td>\(Y,\ \mathbf{y}\)</td></tr>
       <tr><td>랜드마크</td><td>\(\mathbf{l}_j\)</td><td>\(m_j\) (지도 \(m\))</td><td>—</td></tr>
@@ -143,6 +130,7 @@
     <p style="margin:.6rem 0 0">
       <em>Probabilistic Robotics</em>는 Sebastian Thrun · Wolfram Burgard · Dieter Fox가 2005년에 낸 로봇 확률 추정 교과서로, 오늘과 8회 내용의 원전이다.
       <strong>그 책은 \(R\)과 \(Q\)를 칼만 필터 교재와 정반대로 쓴다.</strong> 두 책을 같이 보다가 가장 먼저 헷갈리는 자리라서 미리 적어 둔다.
+      이 강의는 잡음과 공분산의 글자 짝(\(\mathbf{w}\to W\), \(\mathbf{q}\to Q\))을 맞추는 쪽을 골랐다. 그래서 <strong>측정 쪽 \(Q\)는 Thrun의 책과 같은 글자</strong>이고, 칼만 필터 교재의 \(Q\)(운동)와는 다르다.
     </p>
   </div>
 
@@ -162,6 +150,7 @@
 
   <div class="tablewrap">
   <table>
+    <caption>SLAM에 등장하는 양 네 종류</caption>
     <tr><th style="width:18%">양</th><th style="width:18%">아는가</th><th>EuRoC에서는</th></tr>
     <tr><td>입력 \(\mathbf{u}_k\)</td><td>안다 (잡음 섞인 채로)</td><td>IMU의 가속도·각속도 (10회)</td></tr>
     <tr><td>측정 \(\mathbf{z}_k\)</td><td>안다 (잡음 섞인 채로)</td><td>영상에서 찾은 특징점의 픽셀 좌표 (4·5회)</td></tr>
@@ -177,24 +166,24 @@
   $$
   \begin{aligned}
   \mathbf{x}_k &= f(\mathbf{x}_{k-1},\, \mathbf{u}_k) + \mathbf{w}_k,
-    &\quad \mathbf{w}_k &\sim \mathcal{N}(\mathbf{0},\, Q_k)
+    &\quad \mathbf{w}_k &\sim \mathcal{N}(\mathbf{0},\, W_k)
     &&\text{운동 모델} \\
-  \mathbf{z}_{kj} &= h(\mathbf{x}_k,\, \mathbf{l}_j) + \mathbf{v}_{kj},
-    &\quad \mathbf{v}_{kj} &\sim \mathcal{N}(\mathbf{0},\, W_{kj})
+  \mathbf{z}_{kj} &= h(\mathbf{x}_k,\, \mathbf{l}_j) + \mathbf{q}_{kj},
+    &\quad \mathbf{q}_{kj} &\sim \mathcal{N}(\mathbf{0},\, Q_{kj})
     &&\text{측정 모델}
   \end{aligned}
   $$
 
   <p>
-    잡음 \(\mathbf{w}\)와 \(\mathbf{v}\)가 있기 때문에 이 두 식은 확률분포로 다시 쓸 수 있다.
-    「\(\mathbf{x}_{k-1}\)과 \(\mathbf{u}_k\)를 알면 \(\mathbf{x}_k\)는 \(f(\mathbf{x}_{k-1},\mathbf{u}_k)\) 둘레에 \(Q_k\)만큼 퍼져 있다」는 뜻이다.
+    잡음 \(\mathbf{w}\)와 \(\mathbf{q}\)가 있기 때문에 이 두 식은 확률분포로 다시 쓸 수 있다.
+    「\(\mathbf{x}_{k-1}\)과 \(\mathbf{u}_k\)를 알면 \(\mathbf{x}_k\)는 \(f(\mathbf{x}_{k-1},\mathbf{u}_k)\) 둘레에 \(W_k\)만큼 퍼져 있다」는 뜻이다.
   </p>
 
   $$
   \begin{aligned}
-  p(\mathbf{x}_k \mid \mathbf{x}_{k-1}, \mathbf{u}_k) &= \mathcal{N}\big(\mathbf{x}_k;\ f(\mathbf{x}_{k-1},\mathbf{u}_k),\ Q_k\big)
+  p(\mathbf{x}_k \mid \mathbf{x}_{k-1}, \mathbf{u}_k) &= \mathcal{N}\big(\mathbf{x}_k;\ f(\mathbf{x}_{k-1},\mathbf{u}_k),\ W_k\big)
     &&\text{운동 모델의 확률판} \\
-  p(\mathbf{z}_{kj} \mid \mathbf{x}_k, \mathbf{l}_j) &= \mathcal{N}\big(\mathbf{z}_{kj};\ h(\mathbf{x}_k,\mathbf{l}_j),\ W_{kj}\big)
+  p(\mathbf{z}_{kj} \mid \mathbf{x}_k, \mathbf{l}_j) &= \mathcal{N}\big(\mathbf{z}_{kj};\ h(\mathbf{x}_k,\mathbf{l}_j),\ Q_{kj}\big)
     &&\text{측정 모델의 확률판 — 우도(likelihood)}
   \end{aligned}
   $$
@@ -207,11 +196,11 @@
       <dt>우도 (likelihood)</dt>
       <dd>\(p(\mathbf{z}\mid\mathbf{x})\)를 \(\mathbf{z}\)는 이미 잰 값으로 고정하고 <strong>\(\mathbf{x}\)의 함수로 볼 때</strong> 부르는 이름. 「상태가 이랬다면 지금 측정이 나올 법했나」를 잰다. \(\mathbf{x}\)에 대해 적분해도 1이 되지 않는다 — 확률분포가 아니라 함수다.</dd>
       <dt>그래픽 모델 (graphical model)</dt>
-      <dd>확률변수를 동그라미로, 「무엇이 무엇을 만드나」를 화살표로 그린 그림. 아래 그림처럼 그리면 어느 변수가 어느 변수에 직접 의존하는지가 한눈에 보인다.</dd>
+      <dd>확률변수를 동그라미로, 「무엇이 무엇을 만드나」를 화살표로 그린 그림. <a class="ref" href="#fig-graphical"></a>처럼 그리면 어느 변수가 어느 변수에 직접 의존하는지가 한눈에 보인다.</dd>
     </dl>
   </div>
 
-  <figure>
+  <figure id="fig-graphical">
     <img src="assets/img/07_graphical.png" width="760"
          alt="파란 동그라미 x0, x1, x2, x3이 화살표로 한 줄로 이어져 있다. 각 x_k 위에 회색 동그라미 u_k가 있어 x_k로 화살표가 내려오고, 아래에 회색 동그라미 z_k가 있어 x_k에서 화살표가 내려간다. 맨 아래 초록 동그라미 l1은 z1과 z2로, l2는 z2와 z3으로 화살표를 보낸다">
     <figcaption>SLAM의 그래픽 모델. 회색은 아는 값(입력과 측정), 흰색은 추정할 값(상태와 랜드마크)이다.
@@ -300,7 +289,7 @@
   $$
 
   <p>
-    SLAM에서 쓰는 조건부 독립은 두 개이고, 둘 다 위 그림의 화살표 모양에서 읽힌다. 이 둘을 <strong>마르코프 가정</strong>이라고 부른다.
+    SLAM에서 쓰는 조건부 독립은 두 개이고, 둘 다 <a class="ref" href="#fig-graphical"></a>의 화살표 모양에서 읽힌다. 이 둘을 <strong>마르코프 가정</strong>이라고 부른다.
   </p>
 
   $$
@@ -395,6 +384,7 @@
 
   <div class="box lab-block">
     <p class="boxtitle">베이즈 필터 — 한 스텝</p>
+    <div class="eq" id="eq-bayes-filter">
     $$
     \begin{aligned}
     \overline{\mathrm{bel}}(\mathbf{x}_k) &= \int p(\mathbf{x}_k \mid \mathbf{x}_{k-1},\ \mathbf{u}_k)\ \mathrm{bel}(\mathbf{x}_{k-1})\ d\mathbf{x}_{k-1}
@@ -403,6 +393,7 @@
       &&\text{갱신: 측정과 맞는 곳을 키우고 정규화한다}
     \end{aligned}
     $$
+    </div>
   </div>
 
   <p>
@@ -412,7 +403,7 @@
   <h3 id="grid">3-3 격자 위에서 한 번 돌려 보기</h3>
 
   <p>
-    분포가 어떤 모양이든 상관없이 위 두 줄을 그대로 계산하는 가장 단순한 방법은 상태 공간을 칸으로 나누는 것이다.
+    분포가 어떤 모양이든 상관없이 <a class="ref" href="#eq-bayes-filter"></a>의 두 줄을 그대로 계산하는 가장 단순한 방법은 상태 공간을 칸으로 나누는 것이다.
     적분은 합으로, 밀도는 칸마다의 확률로 바뀐다. 아래 상황에서 한 번 따라가 본다.
   </p>
 
@@ -548,7 +539,7 @@
 
   <h3>4-2 성질 2 — 독립인 가우시안의 합도 가우시안이고, 공분산이 더해진다</h3>
 
-  <p>\(\mathbf{x}\sim\mathcal{N}(\boldsymbol\mu, \Sigma)\)와 \(\mathbf{w}\sim\mathcal{N}(\mathbf{0}, Q)\)가 독립이라고 하자. 합의 평균은 평균의 합이다.</p>
+  <p>\(\mathbf{x}\sim\mathcal{N}(\boldsymbol\mu, \Sigma)\)와 \(\mathbf{w}\sim\mathcal{N}(\mathbf{0}, W)\)가 독립이라고 하자. 합의 평균은 평균의 합이다.</p>
 
   $$
   \mathrm{E}[\mathbf{x}+\mathbf{w}] = \mathrm{E}[\mathbf{x}] + \mathrm{E}[\mathbf{w}] = \boldsymbol\mu + \mathbf{0} = \boldsymbol\mu
@@ -569,7 +560,7 @@
   &= \underbrace{\mathrm{E}[(\mathbf{x}-\boldsymbol\mu)(\mathbf{x}-\boldsymbol\mu)^\top]}_{\Sigma}
   + \underbrace{\mathrm{E}[(\mathbf{x}-\boldsymbol\mu)\mathbf{w}^\top]}_{\text{교차항}}
   + \underbrace{\mathrm{E}[\mathbf{w}(\mathbf{x}-\boldsymbol\mu)^\top]}_{\text{교차항}}
-  + \underbrace{\mathrm{E}[\mathbf{w}\mathbf{w}^\top]}_{Q}
+  + \underbrace{\mathrm{E}[\mathbf{w}\mathbf{w}^\top]}_{W}
     &&\text{항마다 나눈다}
   \end{aligned}
   $$
@@ -583,7 +574,7 @@
     &&\text{독립} \\
   &= (\boldsymbol\mu-\boldsymbol\mu)\,\mathbf{0}^\top = 0
     &&\text{셋째 항도 같은 이유로 0} \\
-  \Longrightarrow\quad \mathrm{Cov}[\mathbf{x}+\mathbf{w}] &= \Sigma + Q
+  \Longrightarrow\quad \mathrm{Cov}[\mathbf{x}+\mathbf{w}] &= \Sigma + W
   \end{aligned}
   $$
 
@@ -597,10 +588,10 @@
   \mathbf{x}+\mathbf{w} = \begin{bmatrix} I & I \end{bmatrix}\begin{bmatrix}\mathbf{x}\\ \mathbf{w}\end{bmatrix},
   \qquad
   \begin{bmatrix} I & I \end{bmatrix}
-  \begin{bmatrix} \Sigma & 0 \\ 0 & Q \end{bmatrix}
+  \begin{bmatrix} \Sigma & 0 \\ 0 & W \end{bmatrix}
   \begin{bmatrix} I \\ I \end{bmatrix}
-  = \begin{bmatrix} \Sigma & Q \end{bmatrix}\begin{bmatrix} I \\ I \end{bmatrix}
-  = \Sigma + Q
+  = \begin{bmatrix} \Sigma & W \end{bmatrix}\begin{bmatrix} I \\ I \end{bmatrix}
+  = \Sigma + W
   $$
 
   <h3>4-3 성질 3 — 일부만 보려면 그 블록만 떼면 된다</h3>
@@ -710,8 +701,8 @@
 
   <ol>
     <li>운동 모델이 선형: \(\mathbf{x}_k = F_k\mathbf{x}_{k-1} + B_k\mathbf{u}_k + \mathbf{w}_k\)</li>
-    <li>측정 모델이 선형: \(\mathbf{z}_k = H_k\mathbf{x}_k + \mathbf{v}_k\)</li>
-    <li>잡음 \(\mathbf{w}_k\sim\mathcal{N}(\mathbf{0},Q_k)\), \(\mathbf{v}_k\sim\mathcal{N}(\mathbf{0},W_k)\)가 서로 독립이고, 처음 믿음 \(\mathrm{bel}(\mathbf{x}_0)\)도 가우시안</li>
+    <li>측정 모델이 선형: \(\mathbf{z}_k = H_k\mathbf{x}_k + \mathbf{q}_k\)</li>
+    <li>잡음 \(\mathbf{w}_k\sim\mathcal{N}(\mathbf{0},W_k)\), \(\mathbf{q}_k\sim\mathcal{N}(\mathbf{0},Q_k)\)가 서로 독립이고, 처음 믿음 \(\mathrm{bel}(\mathbf{x}_0)\)도 가우시안</li>
   </ol>
 
   <p>
@@ -732,8 +723,8 @@
   &\sim \mathcal{N}\big(F_k\hat{\mathbf{x}}_{k-1} + B_k\mathbf{u}_k,\ \ F_kP_{k-1}F_k^\top\big)
     &&\text{성질 1 — }A = F_k,\ \mathbf{b} = B_k\mathbf{u}_k \\
   \mathbf{x}_k = \big(F_k\mathbf{x}_{k-1} + B_k\mathbf{u}_k\big) + \mathbf{w}_k
-  &\sim \mathcal{N}\big(F_k\hat{\mathbf{x}}_{k-1} + B_k\mathbf{u}_k,\ \ F_kP_{k-1}F_k^\top + Q_k\big)
-    &&\text{성질 2 — 평균은 그대로, 공분산에 }Q_k
+  &\sim \mathcal{N}\big(F_k\hat{\mathbf{x}}_{k-1} + B_k\mathbf{u}_k,\ \ F_kP_{k-1}F_k^\top + W_k\big)
+    &&\text{성질 2 — 평균은 그대로, 공분산에 }W_k
   \end{aligned}
   $$
 
@@ -743,7 +734,7 @@
   \begin{aligned}
   \hat{\mathbf{x}}_k^- &= F_k\hat{\mathbf{x}}_{k-1} + B_k\mathbf{u}_k
     &&\text{평균을 운동 모델대로 옮긴다 (성질 1)} \\
-  P_k^- &= F_kP_{k-1}F_k^\top + Q_k
+  P_k^- &= F_kP_{k-1}F_k^\top + W_k
     &&\text{불확실도를 옮기고 (성질 1), 운동 잡음만큼 키운다 (성질 2)}
   \end{aligned}
   $$
@@ -752,7 +743,7 @@
 
   <p>
     갱신은 베이즈 필터의 둘째 줄 \(\mathrm{bel}(\mathbf{x}) = \eta\,p(\mathbf{z}\mid\mathbf{x})\,\overline{\mathrm{bel}}(\mathbf{x})\)이다. 아래첨자 \(k\)는 잠시 뗀다.
-    곱하는 두 분포가 모두 가우시안이다 — 예측 믿음은 방금 구했고, 측정 모델은 「\(\mathbf{x}\)이면 \(\mathbf{z}\)는 \(H\mathbf{x}\) 둘레에 \(W\)만큼 퍼진다」다.
+    곱하는 두 분포가 모두 가우시안이다 — 예측 믿음은 방금 구했고, 측정 모델은 「\(\mathbf{x}\)이면 \(\mathbf{z}\)는 \(H\mathbf{x}\) 둘레에 \(Q\)만큼 퍼진다」다.
     정규화 상수는 \(\mathbf{x}\)와 무관하므로 \(\propto\)로 떼어 두고 지수만 본다.
   </p>
 
@@ -760,7 +751,7 @@
   \begin{aligned}
   \overline{\mathrm{bel}}(\mathbf{x}) &= \mathcal{N}(\mathbf{x};\ \hat{\mathbf{x}}^-,\ P^-) \ \propto\ \exp\!\Big(-\tfrac12\,(\mathbf{x}-\hat{\mathbf{x}}^-)^\top (P^-)^{-1} (\mathbf{x}-\hat{\mathbf{x}}^-)\Big)
     &&\text{예측 믿음} \\
-  p(\mathbf{z}\mid\mathbf{x}) &= \mathcal{N}(\mathbf{z};\ H\mathbf{x},\ W) \ \propto\ \exp\!\Big(-\tfrac12\,(\mathbf{z}-H\mathbf{x})^\top W^{-1} (\mathbf{z}-H\mathbf{x})\Big)
+  p(\mathbf{z}\mid\mathbf{x}) &= \mathcal{N}(\mathbf{z};\ H\mathbf{x},\ Q) \ \propto\ \exp\!\Big(-\tfrac12\,(\mathbf{z}-H\mathbf{x})^\top Q^{-1} (\mathbf{z}-H\mathbf{x})\Big)
     &&\text{측정 우도 — }\mathbf{z}\text{는 이미 잰 값}
   \end{aligned}
   $$
@@ -772,7 +763,7 @@
   \mathrm{bel}(\mathbf{x}) &\propto \exp\!\big(-J(\mathbf{x})\big), \\
   J(\mathbf{x}) &= \tfrac12\,(\mathbf{x}-\hat{\mathbf{x}}^-)^\top (P^-)^{-1} (\mathbf{x}-\hat{\mathbf{x}}^-)
     &&\text{예측에서 멀어진 벌점} \\
-  &\quad + \tfrac12\,(\mathbf{z}-H\mathbf{x})^\top W^{-1} (\mathbf{z}-H\mathbf{x})
+  &\quad + \tfrac12\,(\mathbf{z}-H\mathbf{x})^\top Q^{-1} (\mathbf{z}-H\mathbf{x})
     &&\text{측정과 어긋난 벌점}
   \end{aligned}
   $$
@@ -781,7 +772,7 @@
     \(J\)는 \(\mathbf{x}\)의 이차식이다. 그러니 성질 4에 따라 \(\mathrm{bel}\)은 가우시안이고,
     <strong>평균은 \(J\)를 최소로 하는 점, 공분산은 \(J\)의 헤시안의 역</strong>이다.
     분포가 가장 높은 점을 MAP(maximum a posteriori, 사후분포의 최댓값)라고 부르는데, 가우시안에서는 MAP와 평균이 같은 점이다.
-    즉 <strong>칼만 갱신은 가중 최소제곱 문제</strong>다 — 예측과 측정 사이에서, 각자 믿을 만한 만큼 무게(\((P^-)^{-1}\), \(W^{-1}\))를 주어 타협점을 찾는다.
+    즉 <strong>칼만 갱신은 가중 최소제곱 문제</strong>다 — 예측과 측정 사이에서, 각자 믿을 만한 만큼 무게(\((P^-)^{-1}\), \(Q^{-1}\))를 주어 타협점을 찾는다.
   </p>
 
   <p>
@@ -803,12 +794,12 @@
   $$
   \begin{aligned}
   \nabla J(\mathbf{x})
-  &= (P^-)^{-1}(\mathbf{x}-\hat{\mathbf{x}}^-) - H^\top W^{-1}(\mathbf{z}-H\mathbf{x})
+  &= (P^-)^{-1}(\mathbf{x}-\hat{\mathbf{x}}^-) - H^\top Q^{-1}(\mathbf{z}-H\mathbf{x})
     &&\text{첫 벌점에 첫 공식, 둘째 벌점에 둘째 공식} \\
-  &= (P^-)^{-1}\mathbf{x} - (P^-)^{-1}\hat{\mathbf{x}}^- - H^\top W^{-1}\mathbf{z} + H^\top W^{-1}H\mathbf{x}
+  &= (P^-)^{-1}\mathbf{x} - (P^-)^{-1}\hat{\mathbf{x}}^- - H^\top Q^{-1}\mathbf{z} + H^\top Q^{-1}H\mathbf{x}
     &&\text{괄호를 푼다} \\
-  &= \underbrace{\big((P^-)^{-1} + H^\top W^{-1}H\big)}_{\Lambda}\,\mathbf{x}
-   - \underbrace{\big((P^-)^{-1}\hat{\mathbf{x}}^- + H^\top W^{-1}\mathbf{z}\big)}_{\boldsymbol\eta}
+  &= \underbrace{\big((P^-)^{-1} + H^\top Q^{-1}H\big)}_{\Lambda}\,\mathbf{x}
+   - \underbrace{\big((P^-)^{-1}\hat{\mathbf{x}}^- + H^\top Q^{-1}\mathbf{z}\big)}_{\boldsymbol\eta}
     &&\mathbf{x}\text{가 붙은 항과 안 붙은 항으로 모은다}
   \end{aligned}
   $$
@@ -821,12 +812,12 @@
   $$
   \Lambda\,\hat{\mathbf{x}} = \boldsymbol\eta,
   \qquad
-  P = \Lambda^{-1} = \big((P^-)^{-1} + H^\top W^{-1}H\big)^{-1}
+  P = \Lambda^{-1} = \big((P^-)^{-1} + H^\top Q^{-1}H\big)^{-1}
   \qquad\big(\nabla^2 J = \Lambda\big)
   $$
 
   <div class="interp">
-    <strong>갱신된 정보 = 예측의 정보 \((P^-)^{-1}\) + 측정의 정보 \(H^\top W^{-1}H\).</strong>
+    <strong>갱신된 정보 = 예측의 정보 \((P^-)^{-1}\) + 측정의 정보 \(H^\top Q^{-1}H\).</strong>
     측정을 하나 받을 때마다 정보가 <strong>더해지기만</strong> 한다 — 측정이 불확실도를 키우는 일은 없다.
     이 식은 이미 쓸 수 있는 알고리즘이다. 8회의 최적화는 이 꼴을 궤적 전체에 대해 그대로 쓴다.
   </div>
@@ -837,76 +828,76 @@
   </p>
 
   <p>
-    무엇을 하려는지는 <strong>스칼라로 먼저 보면</strong> 분명하다. \(H = 1\)이고 \(P^-\), \(W\)가 숫자이면
-    정보 형식의 답은 분수 안에 분수가 든 꼴이다. 분자·분모에 \(P^-W\)를 곱해 정리하면 이렇게 된다.
+    무엇을 하려는지는 <strong>스칼라로 먼저 보면</strong> 분명하다. \(H = 1\)이고 \(P^-\), \(Q\)가 숫자이면
+    정보 형식의 답은 분수 안에 분수가 든 꼴이다. 분자·분모에 \(P^-Q\)를 곱해 정리하면 이렇게 된다.
   </p>
 
   $$
   \begin{aligned}
-  P &= \frac{1}{\dfrac{1}{P^-} + \dfrac{1}{W}} = \frac{P^-W}{P^- + W}
-    &&\text{분자·분모에 }P^-W \\
-  \hat x &= P\,\Big(\frac{\hat x^-}{P^-} + \frac{z}{W}\Big) = \frac{W\hat x^- + P^-z}{P^- + W}
+  P &= \frac{1}{\dfrac{1}{P^-} + \dfrac{1}{Q}} = \frac{P^-Q}{P^- + Q}
+    &&\text{분자·분모에 }P^-Q \\
+  \hat x &= P\,\Big(\frac{\hat x^-}{P^-} + \frac{z}{Q}\Big) = \frac{Q\hat x^- + P^-z}{P^- + Q}
     &&\hat x = \eta/\Lambda = P\eta \\
-  &= \frac{(P^- + W)\,\hat x^- + P^-(z - \hat x^-)}{P^- + W}
-    &&W\hat x^- = (P^-+W)\hat x^- - P^-\hat x^- \\
-  &= \hat x^- + \underbrace{\frac{P^-}{P^- + W}}_{K}\,(z - \hat x^-)
+  &= \frac{(P^- + Q)\,\hat x^- + P^-(z - \hat x^-)}{P^- + Q}
+    &&Q\hat x^- = (P^-+Q)\hat x^- - P^-\hat x^- \\
+  &= \hat x^- + \underbrace{\frac{P^-}{P^- + Q}}_{K}\,(z - \hat x^-)
     &&\text{「예측 + 고침」} \\
-  P &= \frac{P^-W}{P^- + W} = \Big(1 - \frac{P^-}{P^- + W}\Big)P^- = (1 - K)\,P^-
-    &&\frac{W}{P^-+W} = 1 - \frac{P^-}{P^-+W}
+  P &= \frac{P^-Q}{P^- + Q} = \Big(1 - \frac{P^-}{P^- + Q}\Big)P^- = (1 - K)\,P^-
+    &&\frac{Q}{P^-+Q} = 1 - \frac{P^-}{P^-+Q}
   \end{aligned}
   $$
 
   <p>
-    스칼라에서는 「정보의 합」 \(1/P^- + 1/W\)을 뒤집는 대신 「불확실도의 합」 \(P^- + W\) 하나로 나누게 됐다.
-    행렬에서도 똑같은 일을 한다. 나눗셈이 역행렬이 되어 곱하는 순서를 지켜야 할 뿐이다. 스칼라의 세 결과 — 「예측 + 고침」 꼴, \(K = P^-/(P^-+W)\), \(P = (1-K)P^-\) — 를 하나씩 행렬로 옮긴다.
-    스칼라의 분모 \(P^- + W\)에 해당하는 행렬은 앞으로 계속 나오므로 미리 한 글자로 줄여 둔다.
+    스칼라에서는 「정보의 합」 \(1/P^- + 1/Q\)을 뒤집는 대신 「불확실도의 합」 \(P^- + Q\) 하나로 나누게 됐다.
+    행렬에서도 똑같은 일을 한다. 나눗셈이 역행렬이 되어 곱하는 순서를 지켜야 할 뿐이다. 스칼라의 세 결과 — 「예측 + 고침」 꼴, \(K = P^-/(P^-+Q)\), \(P = (1-K)P^-\) — 를 하나씩 행렬로 옮긴다.
+    스칼라의 분모 \(P^- + Q\)에 해당하는 행렬은 앞으로 계속 나오므로 미리 한 글자로 줄여 둔다.
   </p>
 
   $$
-  S = HP^-H^\top + W
-  \qquad\big(H = 1\text{이면 } S = P^- + W\big)
+  S = HP^-H^\top + Q
+  \qquad\big(H = 1\text{이면 } S = P^- + Q\big)
   $$
 
   <p>\(S\)는 측정 크기 \(m\times m\)다. 이것을 뒤집는 것이 \(n\times n\)인 \(\Lambda\)를 뒤집는 것보다 훨씬 싸다.</p>
 
-  <p><strong>(1) 평균을 「예측 + 고침」 꼴로.</strong> 스칼라의 셋째 줄처럼 \(\boldsymbol\eta\) 안의 \(\hat{\mathbf{x}}^-\) 항을 \(\Lambda\hat{\mathbf{x}}^-\)로 만든다. \(H^\top W^{-1}H\hat{\mathbf{x}}^-\)를 더하고 뺀다.</p>
+  <p><strong>(1) 평균을 「예측 + 고침」 꼴로.</strong> 스칼라의 셋째 줄처럼 \(\boldsymbol\eta\) 안의 \(\hat{\mathbf{x}}^-\) 항을 \(\Lambda\hat{\mathbf{x}}^-\)로 만든다. \(H^\top Q^{-1}H\hat{\mathbf{x}}^-\)를 더하고 뺀다.</p>
 
   $$
   \begin{aligned}
-  \boldsymbol\eta &= (P^-)^{-1}\hat{\mathbf{x}}^- + H^\top W^{-1}\mathbf{z} \\
-  &= \big((P^-)^{-1} + H^\top W^{-1}H\big)\hat{\mathbf{x}}^- - H^\top W^{-1}H\hat{\mathbf{x}}^- + H^\top W^{-1}\mathbf{z}
-    &&H^\top W^{-1}H\hat{\mathbf{x}}^-\text{를 더하고 뺀다} \\
-  &= \Lambda\hat{\mathbf{x}}^- + H^\top W^{-1}\big(\mathbf{z} - H\hat{\mathbf{x}}^-\big)
-    &&\Lambda\text{와 }H^\top W^{-1}\text{로 묶는다} \\
-  \hat{\mathbf{x}} = \Lambda^{-1}\boldsymbol\eta &= \hat{\mathbf{x}}^- + \underbrace{\Lambda^{-1}H^\top W^{-1}}_{K}\,\big(\mathbf{z} - H\hat{\mathbf{x}}^-\big)
+  \boldsymbol\eta &= (P^-)^{-1}\hat{\mathbf{x}}^- + H^\top Q^{-1}\mathbf{z} \\
+  &= \big((P^-)^{-1} + H^\top Q^{-1}H\big)\hat{\mathbf{x}}^- - H^\top Q^{-1}H\hat{\mathbf{x}}^- + H^\top Q^{-1}\mathbf{z}
+    &&H^\top Q^{-1}H\hat{\mathbf{x}}^-\text{를 더하고 뺀다} \\
+  &= \Lambda\hat{\mathbf{x}}^- + H^\top Q^{-1}\big(\mathbf{z} - H\hat{\mathbf{x}}^-\big)
+    &&\Lambda\text{와 }H^\top Q^{-1}\text{로 묶는다} \\
+  \hat{\mathbf{x}} = \Lambda^{-1}\boldsymbol\eta &= \hat{\mathbf{x}}^- + \underbrace{\Lambda^{-1}H^\top Q^{-1}}_{K}\,\big(\mathbf{z} - H\hat{\mathbf{x}}^-\big)
     &&\text{양변 왼쪽에 }\Lambda^{-1}
   \end{aligned}
   $$
 
   <p>
     꼴은 「예측 + \(K\) × (잰 값 − 예측한 측정)」이 됐다. 그런데 \(K\) 안에 아직 \(\Lambda^{-1}\)이 남아 있다.
-    스칼라로 줄이면 \(K = \dfrac{1/W}{1/P^- + 1/W}\) — 분수 속 분수 그대로다. 이것을 정리하는 것이 다음 단계다.
+    스칼라로 줄이면 \(K = \dfrac{1/Q}{1/P^- + 1/Q}\) — 분수 속 분수 그대로다. 이것을 정리하는 것이 다음 단계다.
   </p>
 
   <p>
-    <strong>(2) \(K\)에서 \(\Lambda^{-1}\)을 없앤다.</strong> 바라는 답은 스칼라의 \(P^-/(P^-+W)\), 행렬로 쓰면 \(P^-H^\top S^{-1}\)이다.
+    <strong>(2) \(K\)에서 \(\Lambda^{-1}\)을 없앤다.</strong> 바라는 답은 스칼라의 \(P^-/(P^-+Q)\), 행렬로 쓰면 \(P^-H^\top S^{-1}\)이다.
     답의 오른쪽 끝에 \(S^{-1}\)이 있어야 하므로, <strong>\(K\)의 오른쪽 끝에 \(I = SS^{-1}\)을 끼워 넣고</strong> 시작한다.
     \(I\)를 곱했으니 값은 그대로다. 그다음 \(S\)를 펴서 정리하면 맨 왼쪽 \(\Lambda^{-1}\) 바로 옆에 \(\Lambda\)가 만들어지고, 둘이 지워진다.
   </p>
 
   $$
   \begin{aligned}
-  K &= \Lambda^{-1}H^\top W^{-1}
+  K &= \Lambda^{-1}H^\top Q^{-1}
     &&\text{(1)에서 얻은 }K \\
-  &= \Lambda^{-1}H^\top W^{-1}\,S\,S^{-1}
+  &= \Lambda^{-1}H^\top Q^{-1}\,S\,S^{-1}
     &&\text{오른쪽 끝에 }I = SS^{-1} \\
-  &= \Lambda^{-1}H^\top W^{-1}\big(HP^-H^\top + W\big)\,S^{-1}
+  &= \Lambda^{-1}H^\top Q^{-1}\big(HP^-H^\top + Q\big)\,S^{-1}
     &&\text{가운데 }S\text{를 편다} \\
-  &= \Lambda^{-1}\big(H^\top + H^\top W^{-1}HP^-H^\top\big)\,S^{-1}
-    &&\text{분배 — }W^{-1}W = I \\
-  &= \Lambda^{-1}\big((P^-)^{-1}P^-H^\top + H^\top W^{-1}H\,P^-H^\top\big)\,S^{-1}
+  &= \Lambda^{-1}\big(H^\top + H^\top Q^{-1}HP^-H^\top\big)\,S^{-1}
+    &&\text{분배 — }Q^{-1}Q = I \\
+  &= \Lambda^{-1}\big((P^-)^{-1}P^-H^\top + H^\top Q^{-1}H\,P^-H^\top\big)\,S^{-1}
     &&H^\top = (P^-)^{-1}P^-H^\top \\
-  &= \Lambda^{-1}\underbrace{\big((P^-)^{-1} + H^\top W^{-1}H\big)}_{\Lambda}\,P^-H^\top S^{-1}
+  &= \Lambda^{-1}\underbrace{\big((P^-)^{-1} + H^\top Q^{-1}H\big)}_{\Lambda}\,P^-H^\top S^{-1}
     &&\text{두 항의 오른쪽 }P^-H^\top\text{로 묶는다} \\
   &= P^-H^\top S^{-1}
     &&\Lambda^{-1}\Lambda = I
@@ -916,13 +907,13 @@
   <p>스칼라(\(H = 1\))로 같은 줄을 따라가면 이렇다. 등호 하나가 위의 줄 하나와 짝이다.</p>
 
   $$
-  K = \frac{1/W}{\Lambda}
-    = \frac{1/W}{\Lambda}\cdot\frac{S}{S}
-    = \frac{(P^- + W)/W}{\Lambda S}
-    = \frac{1 + P^-/W}{\Lambda S}
-    = \frac{P^-\big(1/P^- + 1/W\big)}{\Lambda S}
+  K = \frac{1/Q}{\Lambda}
+    = \frac{1/Q}{\Lambda}\cdot\frac{S}{S}
+    = \frac{(P^- + Q)/Q}{\Lambda S}
+    = \frac{1 + P^-/Q}{\Lambda S}
+    = \frac{P^-\big(1/P^- + 1/Q\big)}{\Lambda S}
     = \frac{P^-\Lambda}{\Lambda S}
-    = \frac{P^-}{P^- + W}
+    = \frac{P^-}{P^- + Q}
   $$
 
   <p>
@@ -931,12 +922,12 @@
   </p>
 
   $$
-  K = \Lambda^{-1}H^\top W^{-1} = P^-H^\top S^{-1} = P^-H^\top\big(HP^-H^\top + W\big)^{-1}
+  K = \Lambda^{-1}H^\top Q^{-1} = P^-H^\top S^{-1} = P^-H^\top\big(HP^-H^\top + Q\big)^{-1}
   $$
 
   <p>
-    스칼라로 줄이면(\(H = 1\)) \(K = P^-/(P^- + W)\) — 위 스칼라 유도의 \(K\) 그대로다.
-    뒤집는 것은 이제 \(n\times n\)인 \(\Lambda\)가 아니라 \(m\times m\)인 \(HP^-H^\top + W\) 하나다.
+    스칼라로 줄이면(\(H = 1\)) \(K = P^-/(P^- + Q)\) — 위 스칼라 유도의 \(K\) 그대로다.
+    뒤집는 것은 이제 \(n\times n\)인 \(\Lambda\)가 아니라 \(m\times m\)인 \(HP^-H^\top + Q\) 하나다.
   </p>
 
   <p>
@@ -950,12 +941,12 @@
     &&\text{정보 형식의 답} \\
   &= \Lambda^{-1}(P^-)^{-1}P^-
     &&\text{오른쪽 끝에 }I = (P^-)^{-1}P^- \\
-  &= \Lambda^{-1}\big(\Lambda - H^\top W^{-1}H\big)\,P^-
+  &= \Lambda^{-1}\big(\Lambda - H^\top Q^{-1}H\big)\,P^-
     &&\Lambda\text{의 정의를 }(P^-)^{-1}\text{에 대해 푼 것} \\
-  &= \big(\Lambda^{-1}\Lambda - \Lambda^{-1}H^\top W^{-1}H\big)\,P^-
+  &= \big(\Lambda^{-1}\Lambda - \Lambda^{-1}H^\top Q^{-1}H\big)\,P^-
     &&\text{분배} \\
   &= (I - KH)\,P^-
-    &&\Lambda^{-1}\Lambda = I,\ \ \Lambda^{-1}H^\top W^{-1} = K\ \text{((1)의 }K\text{)}
+    &&\Lambda^{-1}\Lambda = I,\ \ \Lambda^{-1}H^\top Q^{-1} = K\ \text{((1)의 }K\text{)}
   \end{aligned}
   $$
 
@@ -964,8 +955,8 @@
   $$
   P = \frac{1}{\Lambda}
     = \frac{1}{\Lambda}\cdot\frac{1}{P^-}\cdot P^-
-    = \frac{1}{\Lambda}\Big(\Lambda - \frac1W\Big)P^-
-    = \Big(1 - \frac{1/W}{\Lambda}\Big)P^-
+    = \frac{1}{\Lambda}\Big(\Lambda - \frac1Q\Big)P^-
+    = \Big(1 - \frac{1/Q}{\Lambda}\Big)P^-
     = (1 - K)\,P^-
   $$
 
@@ -977,7 +968,7 @@
   \begin{aligned}
   \mathbf{y} &= \mathbf{z} - H\hat{\mathbf{x}}^-
     &&\textbf{혁신 (innovation)}\text{: 잰 값과 예측한 측정의 차} \\
-  S &= HP^-H^\top + W
+  S &= HP^-H^\top + Q
     &&\textbf{혁신 공분산}\text{: 혁신이 얼마나 클 수 있나 = 예측의 불확실도 + 측정 잡음} \\
   K &= P^-H^\top S^{-1}
     &&\textbf{칼만 이득}\text{: 혁신을 상태의 고침으로 바꾸는 비율}
@@ -1001,11 +992,11 @@
     \begin{aligned}
     \hat{\mathbf{x}}_k^- &= F_k\hat{\mathbf{x}}_{k-1} + B_k\mathbf{u}_k
       &&\text{예측 평균} \\
-    P_k^- &= F_kP_{k-1}F_k^\top + Q_k
+    P_k^- &= F_kP_{k-1}F_k^\top + W_k
       &&\text{예측 공분산} \\[4pt]
     \mathbf{y}_k &= \mathbf{z}_k - H_k\hat{\mathbf{x}}_k^-
       &&\text{혁신} \\
-    S_k &= H_kP_k^-H_k^\top + W_k
+    S_k &= H_kP_k^-H_k^\top + Q_k
       &&\text{혁신 공분산} \\
     K_k &= P_k^-H_k^\top S_k^{-1}
       &&\text{칼만 이득} \\
@@ -1023,9 +1014,10 @@
 
   <div class="tablewrap">
   <table>
+    <caption>칼만 필터 일곱 줄의 뜻</caption>
     <tr><th style="width:18%">줄</th><th>무엇을 하나</th><th style="width:42%">읽는 법</th></tr>
     <tr><td>\(\hat{\mathbf{x}}^-\)</td><td>운동 모델로 평균을 옮긴다</td><td>측정을 보기 전에 「아마 여기쯤」</td></tr>
-    <tr><td>\(P^-\)</td><td>불확실도를 옮기고 \(Q\)만큼 키운다</td><td>예측만 계속하면 \(P\)는 <strong>커지기만</strong> 한다</td></tr>
+    <tr><td>\(P^-\)</td><td>불확실도를 옮기고 \(W\)만큼 키운다</td><td>예측만 계속하면 \(P\)는 <strong>커지기만</strong> 한다</td></tr>
     <tr><td>\(\mathbf{y}\)</td><td>잰 값 − 예측한 측정</td><td>「놀라움」. 0이면 고칠 것이 없다</td></tr>
     <tr><td>\(S\)</td><td>\(\mathbf{y}\)가 얼마나 클 수 있나</td><td>\(\mathbf{y}\)가 \(S\)에 비해 지나치게 크면 측정을 의심한다 (아래 쓰는 법)</td></tr>
     <tr><td>\(K\)</td><td>\(\mathbf{y}\)를 상태의 고침으로 바꾸는 비율</td><td>「내 예측의 불확실도」 ÷ 「전체 불확실도」</td></tr>
@@ -1044,8 +1036,8 @@
 
   <ul>
     <li>1차원 복도의 로봇. 지금 위치 추정은 \(\hat x = 2.0\) m, 분산 \(P = 0.04\) m² (표준편차 0.2 m).</li>
-    <li>「1 m 가라」고 했다: \(u = 1.0\) m, 운동 잡음 분산 \(Q = 0.01\) m² (0.1 m).</li>
-    <li>벽까지의 거리로 위치를 재는 센서가 \(z = 3.15\) m를 읽었다. 측정 잡음 분산 \(W = 0.02\) m² (0.141 m). \(F = B = H = 1\)이다.</li>
+    <li>「1 m 가라」고 했다: \(u = 1.0\) m, 운동 잡음 분산 \(W = 0.01\) m² (0.1 m).</li>
+    <li>벽까지의 거리로 위치를 재는 센서가 \(z = 3.15\) m를 읽었다. 측정 잡음 분산 \(Q = 0.02\) m² (0.141 m). \(F = B = H = 1\)이다.</li>
   </ul>
 
   <figure>
@@ -1088,9 +1080,9 @@
   </p>
 
   <p>
-    유도에서 본 대로 스칼라일 때 칼만 이득은 \(K = P^-/(P^-+W)\)이고, 이 예에서는 \(0.05/(0.05+0.02)\)였다.
-    \(W\to0\)(완벽한 센서)이면 \(K\to1\)이라 측정을 그대로 받고, \(W\to\infty\)(쓸모없는 센서)이면 \(K\to0\)이라 예측을 지킨다.
-    갱신 분산 \(P = P^-W/(P^-+W)\)는 \(P^-\)와 \(W\) <strong>둘 중 어느 것보다도 작다</strong> — 두 정보를 합쳤으니 당연하다.
+    유도에서 본 대로 스칼라일 때 칼만 이득은 \(K = P^-/(P^-+Q)\)이고, 이 예에서는 \(0.05/(0.05+0.02)\)였다.
+    \(Q\to0\)(완벽한 센서)이면 \(K\to1\)이라 측정을 그대로 받고, \(Q\to\infty\)(쓸모없는 센서)이면 \(K\to0\)이라 예측을 지킨다.
+    갱신 분산 \(P = P^-Q/(P^-+Q)\)는 \(P^-\)와 \(Q\) <strong>둘 중 어느 것보다도 작다</strong> — 두 정보를 합쳤으니 당연하다.
   </p>
 
   <h3 id="kf-use">5-5 쓰는 법 — 무엇을 정하고, 돌리면 어떻게 되나</h3>
@@ -1101,23 +1093,24 @@
 
   <div class="tablewrap">
   <table>
+    <caption>칼만 필터를 쓸 때 사람이 정할 것</caption>
     <tr><th style="width:22%">정할 것</th><th style="width:18%">복도 예에서</th><th>어떻게 정하나 · 잘못 정하면</th></tr>
     <tr><td>상태 \(\mathbf{x}\)</td><td>위치 하나</td><td>마르코프 가정 M1·M2가 성립하도록 필요한 것을 다 넣는다(②절). 빠뜨리면 모형이 어긋난 만큼 혁신이 한쪽으로 쏠린다</td></tr>
     <tr><td>운동 모델 \(F, B\)</td><td>\(1, 1\)</td><td>물리 법칙이나 기구학에서 온다</td></tr>
     <tr><td>측정 모델 \(H\)</td><td>\(1\)</td><td>센서가 상태의 무엇을 보는지</td></tr>
-    <tr><td>측정 잡음 \(W\)</td><td>0.02 m²</td><td>센서 사양서, 또는 가만히 둔 센서 출력의 분산으로 잰다 — 비교적 정하기 쉽다</td></tr>
-    <tr><td>운동 잡음 \(Q\)</td><td>0.01 m²</td><td>「운동 모델이 한 스텝에 얼마나 틀릴 수 있나」. 잴 수 없는 경우가 많아 <strong>조정(튜닝)의 주 대상</strong>이다</td></tr>
+    <tr><td>측정 잡음 \(Q\)</td><td>0.02 m²</td><td>센서 사양서, 또는 가만히 둔 센서 출력의 분산으로 잰다 — 비교적 정하기 쉽다</td></tr>
+    <tr><td>운동 잡음 \(W\)</td><td>0.01 m²</td><td>「운동 모델이 한 스텝에 얼마나 틀릴 수 있나」. 잴 수 없는 경우가 많아 <strong>조정(튜닝)의 주 대상</strong>이다</td></tr>
     <tr><td>처음 \(\hat{\mathbf{x}}_0,\ P_0\)</td><td>2.0 m, 0.04 m²</td><td>모르면 \(P_0\)를 넉넉히 크게. 너무 작게 잡으면 처음 측정들을 무시한다</td></tr>
   </table>
   </div>
 
   <p>
-    정한 대로 30 스텝을 돌려 보았다(<code>src/filter_numbers.py</code> [5]). 로봇은 매 스텝 1 m 가라는 명령을 받고 실제로는 \(Q\)만큼 흔들리며 간다.
+    정한 대로 30 스텝을 돌려 보았다(<code>src/filter_numbers.py</code> [5]). 로봇은 매 스텝 1 m 가라는 명령을 받고 실제로는 \(W\)만큼 흔들리며 간다.
     측정은 매 스텝 오지만 <strong>11~16번 스텝에는 오지 않고</strong>, <strong>23번 스텝의 측정은 엉뚱하다</strong>(다른 벽을 잡아 1 m를 더 읽었다).
-    아래 그림은 추정 오차와, 필터가 스스로 믿는 \(\pm1\sigma\) 띠를 함께 그린 것이다.
+    <a class="ref" href="#fig-kf-run"></a>에 추정 오차와, 필터가 스스로 믿는 \(\pm1\sigma\) 띠를 함께 그렸다.
   </p>
 
-  <figure>
+  <figure id="fig-kf-run">
     <img src="assets/img/07_kf_run.png" width="760"
          alt="위 그림: 가로축 스텝 1~30. 파란 선(추정 오차)이 0 근처에서 움직이고, 파란 띠(±1σ)가 처음에 약간 넓다가 ±0.1 m로 자리 잡는다. 회색으로 칠한 11~16 스텝에서 띠가 ±0.26 m까지 넓어졌다가 17 스텝에서 다시 좁아진다. 주황 점(측정 오차)은 띠보다 넓게 흩어져 있다. 23 스텝에 빨간 X(0.85 m 위)가 있고 'NIS 19.8 > 3.84'라고 적혀 있다. 아래 그림: 칼만 이득이 0.71에서 시작해 0.5로 내려가고, 11~16과 23 스텝은 비어 있으며, 17 스텝에서 0.8로 뛰었다가 다시 0.5로 돌아간다">
     <figcaption>(가) 측정이 꾸준히 오면 띠가 일정한 폭으로 자리 잡는다. 측정이 끊긴 구간(회색)에서는 예측만 해서 띠가 넓어지고, 측정이 돌아오자마자 좁아진다.
@@ -1129,24 +1122,25 @@
   </p>
 
   $$
-  K = \frac{P^-}{P^- + W},
+  K = \frac{P^-}{P^- + Q},
   \qquad
-  P^- = \underbrace{P_{k-1}}_{\text{지난 갱신이 남긴 불확실도}} + \underbrace{Q}_{\text{이번 스텝의 운동 잡음}}
+  P^- = \underbrace{P_{k-1}}_{\text{지난 갱신이 남긴 불확실도}} + \underbrace{W}_{\text{이번 스텝의 운동 잡음}}
   $$
 
   <p>
-    \(P^-\)는 지난 갱신이 남긴 불확실도에 이번 운동이 \(Q\)를 보탠 것이다. 그 \(P_{k-1}\)도 한 스텝 전의 \(P^-\)에서 나왔으니,
-    거슬러 올라가면 <strong>\(P^-\)는 \(Q\)가 스텝마다 쌓이고 측정이 그때마다 깎아 낸 결과</strong>다.
-    그러니 이득은 「\(Q\)가 쌓아 온 예측의 불확실도 \(P^-\)」와 「측정 한 번의 불확실도 \(W\)」 사이의 비율로 정해진다.
-    \(P^-\)가 \(W\)보다 크면 \(K\)가 1에 가까워져 측정 쪽으로, 작으면 0에 가까워져 예측 쪽으로 간다.
-    \(P\)와 \(K\)의 식에는 잰 값 \(\mathbf{z}\)가 없으므로, 모델과 \(Q, W\)만 정해지면 이 흐름은 측정과 상관없이 미리 정해진다.
+    \(P^-\)는 지난 갱신이 남긴 불확실도에 이번 운동이 \(W\)를 보탠 것이다. 그 \(P_{k-1}\)도 한 스텝 전의 \(P^-\)에서 나왔으니,
+    거슬러 올라가면 <strong>\(P^-\)는 \(W\)가 스텝마다 쌓이고 측정이 그때마다 깎아 낸 결과</strong>다.
+    그러니 이득은 「\(W\)가 쌓아 온 예측의 불확실도 \(P^-\)」와 「측정 한 번의 불확실도 \(Q\)」 사이의 비율로 정해진다.
+    \(P^-\)가 \(Q\)보다 크면 \(K\)가 1에 가까워져 측정 쪽으로, 작으면 0에 가까워져 예측 쪽으로 간다.
+    \(P\)와 \(K\)의 식에는 잰 값 \(\mathbf{z}\)가 없으므로, 모델과 \(W, Q\)만 정해지면 이 흐름은 측정과 상관없이 미리 정해진다.
   </p>
 
   <p>그림 (나)의 처음 몇 스텝을 이 식으로 따라가면 이렇다(<code>src/filter_numbers.py</code> [5]). 처음 \(P_0 = 0.04\)가 커서 측정을 많이 받고, 그 뒤로 0.50에 다가간다.</p>
 
   <div class="tablewrap">
   <table>
-    <tr><th>스텝</th><th>\(P^- = P_{k-1} + Q\)</th><th>\(K = P^-/(P^- + W)\)</th><th>\(P = (1-K)\,P^-\)</th></tr>
+    <caption>복도 예의 처음 몇 스텝 — \(P^-\) · \(K\) · \(P\)</caption>
+    <tr><th>스텝</th><th>\(P^- = P_{k-1} + W\)</th><th>\(K = P^-/(P^- + Q)\)</th><th>\(P = (1-K)\,P^-\)</th></tr>
     <tr><td>1</td><td>0.04 + 0.01 = 0.0500</td><td>0.0500 / 0.0700 = 0.71</td><td>0.0143</td></tr>
     <tr><td>2</td><td>0.0143 + 0.01 = 0.0243</td><td>0.0243 / 0.0443 = 0.55</td><td>0.0110</td></tr>
     <tr><td>3</td><td>0.0110 + 0.01 = 0.0210</td><td>0.0210 / 0.0410 = 0.51</td><td>0.0102</td></tr>
@@ -1154,19 +1148,19 @@
   </div>
 
   <p>
-    어디서 멈출까? 매 스텝 예측이 \(Q\)를 <strong>더하고</strong>, 갱신이 \(P^- - P = KP^-\)를 <strong>깎는다</strong>.
+    어디서 멈출까? 매 스텝 예측이 \(W\)를 <strong>더하고</strong>, 갱신이 \(P^- - P = KP^-\)를 <strong>깎는다</strong>.
     둘이 같아지면 \(P^-\)가 더 이상 바뀌지 않는다. 이 자리의 이득을 정상상태 이득 \(K_\infty\)라고 한다.
   </p>
 
   $$
   \begin{aligned}
-  K P^- &= Q
+  K P^- &= W
     &&\text{깎는 양 = 더하는 양} \\
-  \frac{(P^-)^2}{P^- + W} &= Q
-    &&K = \tfrac{P^-}{P^-+W}\text{를 넣는다} \\
-  (P^-)^2 - QP^- - QW &= 0
-    &&\text{양변에 }P^-+W \\
-  P^- &= \tfrac12\Big(Q + \sqrt{Q^2 + 4QW}\Big)
+  \frac{(P^-)^2}{P^- + Q} &= W
+    &&K = \tfrac{P^-}{P^-+Q}\text{를 넣는다} \\
+  (P^-)^2 - WP^- - WQ &= 0
+    &&\text{양변에 }P^-+Q \\
+  P^- &= \tfrac12\Big(W + \sqrt{W^2 + 4WQ}\Big)
     &&\text{양의 근} \\
   &= \tfrac12\Big(0.01 + \sqrt{0.0001 + 0.0008}\Big) = 0.02 \\
   K_\infty &= 0.02/(0.02 + 0.02) = 0.5 \\
@@ -1176,14 +1170,15 @@
   $$
 
   <p>
-    확인해 보면 \(K_\infty P^- = 0.5\times0.02 = 0.01 = Q\)다. 이 정상상태에서 \(P^-\)와 \(W\)의 비를 정하는 것이 \(Q\)와 \(W\)의 비다.
-    셋째 줄을 \(W^2\)으로 나누면 \(r = P^-/W\)에 대한 식 \(r^2 - (Q/W)\,r - Q/W = 0\)이 되어, \(r\)는 \(Q/W\)만으로 정해지고 \(K_\infty = r/(1+r)\)도 그렇다.
-    아래 표는 \(W = 0.02\)를 두고 \(Q\)만 바꿔 본 것이다.
+    확인해 보면 \(K_\infty P^- = 0.5\times0.02 = 0.01 = W\)다. 이 정상상태에서 \(P^-\)와 \(Q\)의 비를 정하는 것이 \(W\)와 \(Q\)의 비다.
+    셋째 줄을 \(Q^2\)으로 나누면 \(r = P^-/Q\)에 대한 식 \(r^2 - (W/Q)\,r - W/Q = 0\)이 되어, \(r\)는 \(W/Q\)만으로 정해지고 \(K_\infty = r/(1+r)\)도 그렇다.
+    <a class="ref" href="#tab-ss-gain"></a>에서는 \(Q = 0.02\)를 두고 \(W\)만 바꿔 봤다.
   </p>
 
   <div class="tablewrap">
-  <table>
-    <tr><th>\(Q\) (m²)</th><th>\(Q/W\)</th><th>정상상태 이득 \(K_\infty\)</th><th>필터의 성격</th></tr>
+  <table id="tab-ss-gain">
+    <caption>\(Q = 0.02\)에서 \(W\)에 따른 정상상태 이득</caption>
+    <tr><th>\(W\) (m²)</th><th>\(W/Q\)</th><th>정상상태 이득 \(K_\infty\)</th><th>필터의 성격</th></tr>
     <tr><td>0.0025</td><td>0.125</td><td>0.297</td><td>운동 모델을 믿는다 — 매끄럽지만 실제 움직임이 바뀌면 늦게 따라간다</td></tr>
     <tr><td>0.01</td><td>0.5</td><td>0.500</td><td>지금 예</td></tr>
     <tr><td>0.04</td><td>2</td><td>0.732</td><td>측정을 믿는다 — 빨리 따라가지만 측정 잡음을 그대로 받는다</td></tr>
@@ -1191,15 +1186,15 @@
   </div>
 
   <p>
-    \(Q\)와 \(W\)를 둘 다 2배로 키우면 쌓이는 \(P^-\)도 2배가 되어 \(P^-/W\)가 그대로이고, \(K_\infty\)는 0.5 그대로다. <strong>이득을 정하는 것은 두 값의 크기가 아니라 비</strong>다.
-    그래서 튜닝은 보통 \(W\)를 센서에서 재 놓고 \(Q\)를 움직이며 한다. 크기 자체는 \(P\) — 필터가 말하는 불확실도 — 를 정하므로, 비만 맞고 크기가 틀리면 추정은 괜찮은데 \(P\)가 거짓말을 한다(아래 NEES).
+    \(W\)와 \(Q\)를 둘 다 2배로 키우면 쌓이는 \(P^-\)도 2배가 되어 \(P^-/Q\)가 그대로이고, \(K_\infty\)는 0.5 그대로다. <strong>이득을 정하는 것은 두 값의 크기가 아니라 비</strong>다.
+    그래서 튜닝은 보통 \(Q\)를 센서에서 재 놓고 \(W\)를 움직이며 한다. 크기 자체는 \(P\) — 필터가 말하는 불확실도 — 를 정하므로, 비만 맞고 크기가 틀리면 추정은 괜찮은데 \(P\)가 거짓말을 한다(아래 NEES).
   </p>
 
   <p><strong>(2) 측정이 안 오면 예측만 한다.</strong>
-    갱신 다섯 줄을 건너뛰고 \(\hat{\mathbf{x}} = \hat{\mathbf{x}}^-\), \(P = P^-\)로 둔다. 11~16번 스텝에서 \(P\)는 스텝마다 \(Q\)씩 커져 0.01에서 0.07로(표준편차 0.100 → 0.265 m) 넓어졌다.
+    갱신 다섯 줄을 건너뛰고 \(\hat{\mathbf{x}} = \hat{\mathbf{x}}^-\), \(P = P^-\)로 둔다. 11~16번 스텝에서 \(P\)는 스텝마다 \(W\)씩 커져 0.01에서 0.07로(표준편차 0.100 → 0.265 m) 넓어졌다.
     17번 스텝에 측정이 돌아오자 \(P^-\)가 컸던 만큼 이득이 0.8로 커져 측정을 크게 받아들이고, \(P\)는 0.016으로 바로 줄었다.
     실제 시스템에서는 이것이 예외가 아니라 일상이다. EuRoC는 IMU가 200 Hz, 카메라가 20 Hz라서 <strong>예측 열 번에 갱신 한 번</strong>이 기본 박자다.
-    측정이 여러 개 한꺼번에 오면 \(\mathbf{z}\), \(H\)를 세로로 쌓고 \(W\)를 블록 대각으로 놓아 한 번에 갱신하거나, 측정 잡음이 서로 독립이면 하나씩 차례로 갱신해도 같은 답이 나온다.
+    측정이 여러 개 한꺼번에 오면 \(\mathbf{z}\), \(H\)를 세로로 쌓고 \(Q\)를 블록 대각으로 놓아 한 번에 갱신하거나, 측정 잡음이 서로 독립이면 하나씩 차례로 갱신해도 같은 답이 나온다.
   </p>
 
   <p><strong>(3) 이상한 측정은 혁신으로 거른다.</strong>
@@ -1262,7 +1257,7 @@
   </p>
 
   $$
-  P = (I-KH)\,P^-\,(I-KH)^\top + KWK^\top
+  P = (I-KH)\,P^-\,(I-KH)^\top + KQK^\top
   \qquad \textbf{Joseph 형}
   $$
 
@@ -1281,8 +1276,8 @@
   <p>
     <strong>어디서 나오나 — 갱신 뒤 오차의 공분산을 직접 계산한다.</strong>
     참 상태를 \(\mathbf{x}\)라 하고, 갱신 전 오차를 \(\mathbf{e}^- = \mathbf{x} - \hat{\mathbf{x}}^-\), 갱신 뒤 오차를 \(\mathbf{e} = \mathbf{x} - \hat{\mathbf{x}}\)로 둔다.
-    \(\mathbf{e}^-\)의 공분산이 \(P^-\)이고(그것이 \(P^-\)의 뜻이다), 측정 \(\mathbf{z} = H\mathbf{x} + \mathbf{v}\)의 잡음 \(\mathbf{v}\)는 \(\mathbf{e}^-\)와 독립이다.
-    갱신식 \(\hat{\mathbf{x}} = \hat{\mathbf{x}}^- + K(\mathbf{z} - H\hat{\mathbf{x}}^-)\)를 넣어 \(\mathbf{e}\)를 \(\mathbf{e}^-\)와 \(\mathbf{v}\)로 쓴다.
+    \(\mathbf{e}^-\)의 공분산이 \(P^-\)이고(그것이 \(P^-\)의 뜻이다), 측정 \(\mathbf{z} = H\mathbf{x} + \mathbf{q}\)의 잡음 \(\mathbf{q}\)는 \(\mathbf{e}^-\)와 독립이다.
+    갱신식 \(\hat{\mathbf{x}} = \hat{\mathbf{x}}^- + K(\mathbf{z} - H\hat{\mathbf{x}}^-)\)를 넣어 \(\mathbf{e}\)를 \(\mathbf{e}^-\)와 \(\mathbf{q}\)로 쓴다.
     <strong>여기서 \(K\)는 아무 행렬이어도 된다</strong> — 최적이라는 사실을 쓰지 않는다.
   </p>
 
@@ -1290,23 +1285,23 @@
   \begin{aligned}
   \mathbf{e} &= \mathbf{x} - \hat{\mathbf{x}}^- - K\big(\mathbf{z} - H\hat{\mathbf{x}}^-\big)
     &&\text{갱신식을 넣는다} \\
-  &= \mathbf{x} - \hat{\mathbf{x}}^- - K\big(H\mathbf{x} + \mathbf{v} - H\hat{\mathbf{x}}^-\big)
-    &&\mathbf{z} = H\mathbf{x} + \mathbf{v} \\
-  &= (\mathbf{x} - \hat{\mathbf{x}}^-) - KH(\mathbf{x} - \hat{\mathbf{x}}^-) - K\mathbf{v}
+  &= \mathbf{x} - \hat{\mathbf{x}}^- - K\big(H\mathbf{x} + \mathbf{q} - H\hat{\mathbf{x}}^-\big)
+    &&\mathbf{z} = H\mathbf{x} + \mathbf{q} \\
+  &= (\mathbf{x} - \hat{\mathbf{x}}^-) - KH(\mathbf{x} - \hat{\mathbf{x}}^-) - K\mathbf{q}
     &&\text{괄호를 풀고 }\mathbf{x} - \hat{\mathbf{x}}^-\text{끼리 모은다} \\
-  &= (I - KH)\,\mathbf{e}^- - K\mathbf{v}
+  &= (I - KH)\,\mathbf{e}^- - K\mathbf{q}
   \end{aligned}
   $$
 
-  <p>\(\mathbf{e}\)는 독립인 두 가우시안 \(\mathbf{e}^-\), \(\mathbf{v}\)에 각각 행렬을 곱해 더한 것이다. 성질 1과 2를 그대로 쓴다.</p>
+  <p>\(\mathbf{e}\)는 독립인 두 가우시안 \(\mathbf{e}^-\), \(\mathbf{q}\)에 각각 행렬을 곱해 더한 것이다. 성질 1과 2를 그대로 쓴다.</p>
 
   $$
   \begin{aligned}
   \mathrm{Cov}[\mathbf{e}]
   &= \underbrace{(I-KH)\,P^-\,(I-KH)^\top}_{\text{성질 1 — }A = I-KH}
-   + \underbrace{(-K)\,W\,(-K)^\top}_{\text{성질 1 — }A = -K}
+   + \underbrace{(-K)\,Q\,(-K)^\top}_{\text{성질 1 — }A = -K}
     &&\text{성질 2 — 독립이라 더한다} \\
-  &= (I-KH)\,P^-\,(I-KH)^\top + KWK^\top
+  &= (I-KH)\,P^-\,(I-KH)^\top + KQK^\top
     &&\text{부호 둘이 상쇄}
   \end{aligned}
   $$
@@ -1321,12 +1316,12 @@
 
   $$
   \begin{aligned}
-  &(I-KH)\,P^-\,(I-KH)^\top + KWK^\top \\
-  &= (I-KH)P^- - (I-KH)P^-H^\top K^\top + KWK^\top
+  &(I-KH)\,P^-\,(I-KH)^\top + KQK^\top \\
+  &= (I-KH)P^- - (I-KH)P^-H^\top K^\top + KQK^\top
     &&(I-KH)^\top = I - H^\top K^\top\text{로 편다} \\
-  &= (I-KH)P^- - P^-H^\top K^\top + KHP^-H^\top K^\top + KWK^\top
+  &= (I-KH)P^- - P^-H^\top K^\top + KHP^-H^\top K^\top + KQK^\top
     &&\text{둘째 항을 편다} \\
-  &= (I-KH)P^- - P^-H^\top K^\top + K\,\underbrace{(HP^-H^\top + W)}_{S}\,K^\top
+  &= (I-KH)P^- - P^-H^\top K^\top + K\,\underbrace{(HP^-H^\top + Q)}_{S}\,K^\top
     &&\text{뒤 두 항을 }K(\cdots)K^\top\text{로 묶는다} \\
   &= (I-KH)P^- - \big(P^-H^\top - KS\big)K^\top
     &&\text{뒤 두 항을 }(\cdots)K^\top\text{로 묶는다}
@@ -1341,7 +1336,7 @@
   <p>
     <strong>그럼 왜 긴 쪽을 쓰나 — 컴퓨터가 계산한 \(K\)는 정확히 최적이 아니다.</strong>
     반올림 오차 때문에 계산된 \(K\)는 최적에서 조금 벗어나 있고, 그 순간 줄임 꼴은 더 이상 실제 오차의 공분산이 아니다.
-    얼마나 다른지 보려고 앞의 숫자 예(\(P^- = 0.05\), \(W = 0.02\), 최적 \(K = 0.7143\))에 \(K\)를 일부러 최적보다 5 % 큰 0.75로 넣어 본다 (<code>src/filter_numbers.py</code> [7]).
+    얼마나 다른지 보려고 앞의 숫자 예(\(P^- = 0.05\), \(Q = 0.02\), 최적 \(K = 0.7143\))에 \(K\)를 일부러 최적보다 5 % 큰 0.75로 넣어 본다 (<code>src/filter_numbers.py</code> [7]).
   </p>
 
   $$
@@ -1356,13 +1351,13 @@
     최적이 아닌 \(K\)로 갱신했으니 실제 분산은 최적일 때(0.01429)보다 커야 한다. Joseph 형은 그것을 그대로 말한다(0.01437).
     줄임 꼴은 <strong>최적 필터보다도 작은 분산</strong>(0.01250)을 말한다. 있을 수 없는 값이고, 필터가 실제보다 자기를 더 믿는 쪽(과신)으로 틀린다.
     게다가 \(K\)가 5 % 틀렸을 때 Joseph 형은 0.6 %밖에 안 움직이는데 줄임 꼴은 12.5 % 움직인다.
-    스칼라 Joseph 형을 \(K\)로 미분하면 \(-2(1-K)P^- + 2KW\)이고 이것이 0인 점이 바로 최적 \(K = P^-/(P^-+W)\)라서, 최적 근처에서 \(K\)의 작은 오차에 거의 둔감하다.
+    스칼라 Joseph 형을 \(K\)로 미분하면 \(-2(1-K)P^- + 2KQ\)이고 이것이 0인 점이 바로 최적 \(K = P^-/(P^-+Q)\)라서, 최적 근처에서 \(K\)의 작은 오차에 거의 둔감하다.
   </p>
 
   <p>
     행렬에서는 문제가 하나 더 있다. \(P^- - KHP^-\)는 수학적으로 대칭이지만 \(K\), \(H\), \(P^-\)를 차례로 곱하는 계산에서는 대칭이 보장되지 않고,
     측정이 아주 정확해 \(P\)가 작아질 때 비슷한 크기의 행렬을 빼다 보면 대각에 음수(음의 분산)가 생길 수도 있다.
-    Joseph 형은 「양의 준정부호 행렬을 같은 행렬로 앞뒤에서 끼운 것」(\(AP^-A^\top\), \(KWK^\top\)) 둘의 합이라, 어떤 \(K\)를 넣어도 대칭이고 고윳값이 음수가 되지 않는다.
+    Joseph 형은 「양의 준정부호 행렬을 같은 행렬로 앞뒤에서 끼운 것」(\(AP^-A^\top\), \(KQK^\top\)) 둘의 합이라, 어떤 \(K\)를 넣어도 대칭이고 고윳값이 음수가 되지 않는다.
   </p>
 
   <div class="interp">
@@ -1379,31 +1374,65 @@
     EKF의 답은 단순하다 — <strong>지금 추정값 근처에서만 선형이라고 치자.</strong>
   </p>
 
-  <p>비선형 모형을 지금 추정값 둘레에서 1차 테일러 전개한다. 운동 모델은 지난 갱신값 \(\hat{\mathbf{x}}_{k-1}\)에서, 측정 모델은 예측값 \(\hat{\mathbf{x}}_k^-\)에서 편다.</p>
+  <p>
+    먼저 두 함수가 각각 무엇을 만드는지 적어 두자. KF에서 \(F_k\mathbf{x}_{k-1} + B_k\mathbf{u}_k\)와 \(H_k\mathbf{x}_k\)가 하던 일을 이제 비선형 함수 \(f\)와 \(h\)가 맡는다.
+  </p>
 
   $$
   \begin{aligned}
-  f(\mathbf{x}_{k-1},\mathbf{u}_k) &\approx f(\hat{\mathbf{x}}_{k-1},\mathbf{u}_k) + F_k(\mathbf{x}_{k-1} - \hat{\mathbf{x}}_{k-1}),
+  \mathbf{x}_k &= f(\mathbf{x}_{k-1},\mathbf{u}_k) + \mathbf{w}_k
+    &&\text{운동 모델 }f\text{가 지난 상태와 입력으로 다음 상태를 만든다} \\
+  \mathbf{z}_k &= h(\mathbf{x}_k) + \mathbf{q}_k
+    &&\text{측정 모델 }h\text{가 상태로부터 측정을 만든다}
+  \end{aligned}
+  $$
+
+  <p>
+    필터는 참값 \(\mathbf{x}\)를 모르므로 이 함수들에 <strong>지금 가진 추정값</strong>을 넣어 쓴다.
+    \(f\)에 지난 갱신값을 넣으면 예측값이 나오고, \(h\)에 예측값을 넣으면 「예측대로라면 이렇게 보였을 측정」이 나온다.
+  </p>
+
+  $$
+  \begin{aligned}
+  \hat{\mathbf{x}}_k^- &= f(\hat{\mathbf{x}}_{k-1},\mathbf{u}_k)
+    &&\text{운동 모델 }f\text{가 예측값을 만든다 (왜 이것이 평균인지는 바로 아래에서 보인다)} \\
+  h(\hat{\mathbf{x}}_k^-) &
+    &&\text{측정 모델 }h\text{가 예측한 측정을 만든다 — 실제 측정 }\mathbf{z}_k\text{와 비교할 대상}
+  \end{aligned}
+  $$
+
+  <p>비선형 모형을 이 추정값 둘레에서 1차 테일러 전개한다. 운동 모델은 지난 갱신값 \(\hat{\mathbf{x}}_{k-1}\)에서, 측정 모델은 예측값 \(\hat{\mathbf{x}}_k^-\)에서 편다.</p>
+
+  $$
+  \begin{aligned}
+  f(\mathbf{x}_{k-1},\mathbf{u}_k) &\approx \underbrace{f(\hat{\mathbf{x}}_{k-1},\mathbf{u}_k)}_{\text{예측값 }\hat{\mathbf{x}}_k^-} + F_k(\mathbf{x}_{k-1} - \hat{\mathbf{x}}_{k-1}),
   &\qquad F_k &= \left.\frac{\partial f}{\partial \mathbf{x}}\right|_{\hat{\mathbf{x}}_{k-1},\,\mathbf{u}_k} \\
-  h(\mathbf{x}_k) &\approx h(\hat{\mathbf{x}}_k^-) + H_k(\mathbf{x}_k - \hat{\mathbf{x}}_k^-),
+  h(\mathbf{x}_k) &\approx \underbrace{h(\hat{\mathbf{x}}_k^-)}_{\text{예측한 측정}} + H_k(\mathbf{x}_k - \hat{\mathbf{x}}_k^-),
   &\qquad H_k &= \left.\frac{\partial h}{\partial \mathbf{x}}\right|_{\hat{\mathbf{x}}_k^-}
   \end{aligned}
   $$
 
   <p>
     펴 놓은 식은 선형이므로 ⑤절의 유도를 그대로 따라가면 된다. <strong>예측</strong>은 펴 놓은 운동 모델에 성질 1·2를 쓴다.
+    5-1에서처럼 예측 믿음 \(\overline{\mathrm{bel}}(\mathbf{x}_k)\)의 <strong>평균을 \(\hat{\mathbf{x}}_k^-\), 공분산을 \(P_k^-\)</strong>라고 쓴다.
+    아래 \(\mathrm{E}[\cdot]\)와 \(\mathrm{Cov}[\cdot]\)는 모두 그 분포 — 측정을 \(\mathbf{z}_{1:k-1}\)까지 반영하고 입력을 \(\mathbf{u}_{1:k}\)까지 넣은 조건부 분포 — 에 대한 것이다.
   </p>
 
   $$
   \begin{aligned}
   \mathbf{x}_k &\approx \underbrace{f(\hat{\mathbf{x}}_{k-1},\mathbf{u}_k) - F_k\hat{\mathbf{x}}_{k-1}}_{\text{상수 }\mathbf{b}} + F_k\,\mathbf{x}_{k-1} + \mathbf{w}_k
     &&\text{테일러 전개를 }A\mathbf{x}+\mathbf{b}\text{ 꼴로 정리} \\
-  \mathrm{E}[\mathbf{x}_k] &\approx f(\hat{\mathbf{x}}_{k-1},\mathbf{u}_k) - F_k\hat{\mathbf{x}}_{k-1} + F_k\hat{\mathbf{x}}_{k-1} = f(\hat{\mathbf{x}}_{k-1},\mathbf{u}_k)
-    &&\text{성질 1의 평균 — }\mathrm{E}[\mathbf{x}_{k-1}] = \hat{\mathbf{x}}_{k-1} \\
-  \mathrm{Cov}[\mathbf{x}_k] &\approx F_kP_{k-1}F_k^\top + Q_k
-    &&\text{성질 1의 공분산 · 성질 2로 }Q_k
+  \hat{\mathbf{x}}_k^- = \mathrm{E}[\mathbf{x}_k] &\approx f(\hat{\mathbf{x}}_{k-1},\mathbf{u}_k) - F_k\hat{\mathbf{x}}_{k-1} + F_k\hat{\mathbf{x}}_{k-1} = f(\hat{\mathbf{x}}_{k-1},\mathbf{u}_k)
+    &&\text{성질 1의 평균 — }\mathrm{E}[\mathbf{x}_{k-1}] = \hat{\mathbf{x}}_{k-1},\ \mathrm{E}[\mathbf{w}_k] = \mathbf{0} \\
+  P_k^- = \mathrm{Cov}[\mathbf{x}_k] &\approx F_kP_{k-1}F_k^\top + W_k
+    &&\text{성질 1의 공분산 · 성질 2로 }W_k
   \end{aligned}
   $$
+
+  <p>
+    첫 줄의 평균이 바로 위에서 「\(f\)가 만드는 예측값」이라고 적은 \(f(\hat{\mathbf{x}}_{k-1},\mathbf{u}_k)\)다.
+    상수 \(\mathbf{b}\) 안의 \(-F_k\hat{\mathbf{x}}_{k-1}\)과 \(F_k\mathrm{E}[\mathbf{x}_{k-1}]\)이 서로 지워지기 때문이다.
+  </p>
 
   <p>
     <strong>갱신</strong>은 벌점 \(J\)의 측정 항에 펴 놓은 \(h\)를 넣고, 예측에서 얼마나 움직였는지를 \(\boldsymbol\delta = \mathbf{x} - \hat{\mathbf{x}}^-\)로 쓴다.
@@ -1413,11 +1442,11 @@
   \begin{aligned}
   J(\mathbf{x}) &\approx \tfrac12\,(\mathbf{x}-\hat{\mathbf{x}}^-)^\top (P^-)^{-1} (\mathbf{x}-\hat{\mathbf{x}}^-)
     &&\text{예측 벌점은 그대로} \\
-  &\quad + \tfrac12\,\big(\mathbf{z} - h(\hat{\mathbf{x}}^-) - H(\mathbf{x}-\hat{\mathbf{x}}^-)\big)^\top W^{-1} \big(\mathbf{z} - h(\hat{\mathbf{x}}^-) - H(\mathbf{x}-\hat{\mathbf{x}}^-)\big)
+  &\quad + \tfrac12\,\big(\mathbf{z} - h(\hat{\mathbf{x}}^-) - H(\mathbf{x}-\hat{\mathbf{x}}^-)\big)^\top Q^{-1} \big(\mathbf{z} - h(\hat{\mathbf{x}}^-) - H(\mathbf{x}-\hat{\mathbf{x}}^-)\big)
     &&\text{측정 벌점에 편 }h\text{를 넣는다} \\
   &= \tfrac12\,(\boldsymbol\delta - \mathbf{0})^\top (P^-)^{-1} (\boldsymbol\delta - \mathbf{0})
     &&\boldsymbol\delta = \mathbf{x} - \hat{\mathbf{x}}^- \\
-  &\quad + \tfrac12\,(\mathbf{y} - H\boldsymbol\delta)^\top W^{-1} (\mathbf{y} - H\boldsymbol\delta)
+  &\quad + \tfrac12\,(\mathbf{y} - H\boldsymbol\delta)^\top Q^{-1} (\mathbf{y} - H\boldsymbol\delta)
     &&\mathbf{y} = \mathbf{z} - h(\hat{\mathbf{x}}^-)
   \end{aligned}
   $$
@@ -1438,9 +1467,9 @@
   $$
 
   <p>
-    \(K\)와 \(P\)는 \(P^-, H, W\)로만 정해지므로 ⑤절과 같은 식이다.
+    \(K\)와 \(P\)는 \(P^-, H, Q\)로만 정해지므로 ⑤절과 같은 식이다.
     <strong>혁신만 비선형 함수로 계산하고, 나머지는 KF와 같다.</strong>
-    잡음이 덧셈 꼴로 들어가지 않는 경우(\(\mathbf{x}_k = f(\mathbf{x}_{k-1}, \mathbf{u}_k, \mathbf{w}_k)\))에는 잡음에 대한 야코비안 \(L_k = \partial f/\partial\mathbf{w}\)로 \(Q_k\)를 상태 공간에 옮긴다(성질 1).
+    잡음이 덧셈 꼴로 들어가지 않는 경우(\(\mathbf{x}_k = f(\mathbf{x}_{k-1}, \mathbf{u}_k, \mathbf{w}_k)\))에는 잡음에 대한 야코비안 \(L_k = \partial f/\partial\mathbf{w}\)로 \(W_k\)를 상태 공간에 옮긴다(성질 1).
   </p>
 
   <div class="box lab-block">
@@ -1449,11 +1478,11 @@
     \begin{aligned}
     \hat{\mathbf{x}}_k^- &= f(\hat{\mathbf{x}}_{k-1},\ \mathbf{u}_k)
       &&\text{예측 평균 — 비선형 함수 그대로} \\
-    P_k^- &= F_kP_{k-1}F_k^\top + L_kQ_kL_k^\top
+    P_k^- &= F_kP_{k-1}F_k^\top + L_kW_kL_k^\top
       &&\text{예측 공분산 — 야코비안으로 (덧셈 잡음이면 } L_k = I\text{)} \\[4pt]
     \mathbf{y}_k &= \mathbf{z}_k - h(\hat{\mathbf{x}}_k^-)
       &&\text{혁신 — 예측 측정도 비선형 함수 그대로} \\
-    S_k &= H_kP_k^-H_k^\top + W_k
+    S_k &= H_kP_k^-H_k^\top + Q_k
       &&\text{이하 KF와 같다} \\
     K_k &= P_k^-H_k^\top S_k^{-1} \\
     \hat{\mathbf{x}}_k &= \hat{\mathbf{x}}_k^- + K_k\mathbf{y}_k \\
@@ -1464,6 +1493,7 @@
 
   <div class="tablewrap">
   <table>
+    <caption>KF와 EKF가 다른 곳</caption>
     <tr><th style="width:20%">무엇이</th><th>KF에서는</th><th>EKF에서는</th></tr>
     <tr><td>평균의 예측</td><td>\(F\hat{\mathbf{x}} + B\mathbf{u}\)</td><td>\(f(\hat{\mathbf{x}}, \mathbf{u})\) — 펴지 않은 원래 함수 (그쪽이 더 정확하다)</td></tr>
     <tr><td>예측한 측정</td><td>\(H\hat{\mathbf{x}}^-\)</td><td>\(h(\hat{\mathbf{x}}^-)\)</td></tr>
@@ -1496,7 +1526,7 @@
   $$
 
   <p>
-    입력 잡음(속력과 각속도의 잡음)의 공분산을 \(Q_u\)라 하면 상태 공간의 운동 잡음은 \(L Q_u L^\top\)이다.
+    입력 잡음(속력과 각속도의 잡음)의 공분산을 \(W_u\)라 하면 상태 공간의 운동 잡음은 \(L W_u L^\top\)이다.
     \(F\)의 오른쪽 위 두 칸이 <strong>방향의 불확실도가 위치의 불확실도로 번지는 통로</strong>다 —
     방향을 1° 잘못 알고 10 m를 가면 옆으로 17 cm 벗어나는 바로 그 효과다.
   </p>
@@ -1505,21 +1535,21 @@
 
   <p>
     로봇이 랜드마크 \(\mathbf{l} = (l_x, l_y)\)까지의 거리 \(r\)와, 로봇 앞쪽에서 잰 방위 \(\phi\)를 잰다.
-    \(\Delta_x = l_x - p_x\), \(\Delta_y = l_y - p_y\), \(q = \Delta_x^2 + \Delta_y^2\)로 놓는다.
+    \(\Delta_x = l_x - p_x\), \(\Delta_y = l_y - p_y\), \(s = \Delta_x^2 + \Delta_y^2\)로 놓는다.
     상태를 \((p_x, p_y, \theta, l_x, l_y)\)로 두고(⑦절의 EKF-SLAM 꼴) 다섯 변수로 미분한다.
   </p>
 
   $$
-  h = \begin{bmatrix} \sqrt{q} \\ \operatorname{atan2}(\Delta_y, \Delta_x) - \theta \end{bmatrix},
+  h = \begin{bmatrix} \sqrt{s} \\ \operatorname{atan2}(\Delta_y, \Delta_x) - \theta \end{bmatrix},
   \qquad
   H = \begin{bmatrix}
-    -\Delta_x/\sqrt q & -\Delta_y/\sqrt q & 0 & \Delta_x/\sqrt q & \Delta_y/\sqrt q \\
-    \Delta_y/q & -\Delta_x/q & -1 & -\Delta_y/q & \Delta_x/q
+    -\Delta_x/\sqrt s & -\Delta_y/\sqrt s & 0 & \Delta_x/\sqrt s & \Delta_y/\sqrt s \\
+    \Delta_y/s & -\Delta_x/s & -1 & -\Delta_y/s & \Delta_x/s
   \end{bmatrix}
   $$
 
   <p>
-    방위 줄은 \(\partial\,\mathrm{atan2}(\Delta_y,\Delta_x)/\partial\Delta_x = -\Delta_y/q\), \(\partial/\partial\Delta_y = \Delta_x/q\)에서 나오고,
+    방위 줄은 \(\partial\,\mathrm{atan2}(\Delta_y,\Delta_x)/\partial\Delta_x = -\Delta_y/s\), \(\partial/\partial\Delta_y = \Delta_x/s\)에서 나오고,
     \(p\)로 미분할 때는 \(\Delta = l - p\)이라 부호가 한 번 더 뒤집힌다.
     로봇이 원점 \((0, 0, 0)\)에, 랜드마크가 \((3, 1)\)에 있으면 (<code>src/filter_numbers.py</code> [3])
   </p>
@@ -1574,6 +1604,7 @@
 
   <div class="tablewrap">
   <table>
+    <caption>참값과 EKF의 평균·분산</caption>
     <tr><th></th><th>평균 \(y\)</th><th>\(y\) 분산</th><th>\(x\) 분산</th></tr>
     <tr><td>참값 (몬테카를로 100만 개)</td><td>0.9406</td><td>0.0070</td><td>0.1086</td></tr>
     <tr><td>EKF (평균점에서 선형화)</td><td>1.0000</td><td>0.0004</td><td>0.1225</td></tr>
@@ -1636,9 +1667,9 @@
     &&\text{왼쪽 곱 — 위 블록 줄에만 }F_r \\
   &= \begin{bmatrix} F_rP_{rr}F_r^\top & F_rP_{rl} \\ P_{lr}F_r^\top & P_{ll} \end{bmatrix}
     &&\text{오른쪽 곱 — 왼쪽 블록 열에만 }F_r^\top \\
-  P^- &= FPF^\top + \begin{bmatrix} L Q L^\top & 0 \\ 0 & 0 \end{bmatrix}
+  P^- &= FPF^\top + \begin{bmatrix} L W L^\top & 0 \\ 0 & 0 \end{bmatrix}
    = \begin{bmatrix}
-    F_rP_{rr}F_r^\top + L Q L^\top & F_rP_{rl} \\
+    F_rP_{rr}F_r^\top + L W L^\top & F_rP_{rl} \\
     P_{lr}F_r^\top & P_{ll}
   \end{bmatrix}
     &&\text{운동 잡음은 로봇 칸에만}
@@ -1653,23 +1684,23 @@
 
   <p>
     처음 본 랜드마크는 측정을 거꾸로 풀어 위치를 정한다: \(\mathbf{l}_{\text{새}} = g(\mathbf{x}_r, \mathbf{z})\) (예: 거리-방위를 직교좌표로).
-    \(G_r = \partial g/\partial\mathbf{x}_r\), \(G_z = \partial g/\partial\mathbf{z}\)로 지금 추정값 둘레에서 펴면, 새 랜드마크의 오차는 로봇 오차와 측정 잡음의 선형 결합이 된다. 여기서 \(\hat{\mathbf{l}}_{\text{새}} = g(\hat{\mathbf{x}}_r, \mathbf{z})\)이고, 측정 잡음 \(\mathbf{v}\)는 지금까지의 상태 오차와 독립이다.
+    \(G_r = \partial g/\partial\mathbf{x}_r\), \(G_z = \partial g/\partial\mathbf{z}\)로 지금 추정값 둘레에서 펴면, 새 랜드마크의 오차는 로봇 오차와 측정 잡음의 선형 결합이 된다. 여기서 \(\hat{\mathbf{l}}_{\text{새}} = g(\hat{\mathbf{x}}_r, \mathbf{z})\)이고, 측정 잡음 \(\mathbf{q}\)는 지금까지의 상태 오차와 독립이다.
   </p>
 
   $$
   \begin{aligned}
   \mathbf{l}_{\text{새}} - \hat{\mathbf{l}}_{\text{새}}
-  &\approx G_r(\mathbf{x}_r - \hat{\mathbf{x}}_r) + G_z\mathbf{v}
+  &\approx G_r(\mathbf{x}_r - \hat{\mathbf{x}}_r) + G_z\mathbf{q}
     &&\text{1차 테일러} \\
   P_{\text{새},\text{새}}
   &= \mathrm{E}\big[(\mathbf{l}_{\text{새}} - \hat{\mathbf{l}}_{\text{새}})(\mathbf{l}_{\text{새}} - \hat{\mathbf{l}}_{\text{새}})^\top\big] \\
-  &= G_rP_{rr}G_r^\top + G_zWG_z^\top
+  &= G_rP_{rr}G_r^\top + G_zQG_z^\top
     &&\text{성질 1 · 2} \\
   P_{\text{새},\,\cdot}
   &= \mathrm{E}\big[(\mathbf{l}_{\text{새}} - \hat{\mathbf{l}}_{\text{새}})(\mathbf{x} - \hat{\mathbf{x}})^\top\big]
     &&\text{기존 상태 전체와} \\
   &= G_r\,\mathrm{E}\big[(\mathbf{x}_r - \hat{\mathbf{x}}_r)(\mathbf{x} - \hat{\mathbf{x}})^\top\big]
-   + G_z\,\underbrace{\mathrm{E}\big[\mathbf{v}(\mathbf{x} - \hat{\mathbf{x}})^\top\big]}_{0\ (\text{독립})} \\
+   + G_z\,\underbrace{\mathrm{E}\big[\mathbf{q}(\mathbf{x} - \hat{\mathbf{x}})^\top\big]}_{0\ (\text{독립})} \\
   &= G_r\,\big[\,P_{rr}\ \ P_{rl}\,\big]
     &&P\text{의 로봇 줄}
   \end{aligned}
@@ -1728,8 +1759,8 @@
   P^-H^\top &= \begin{bmatrix} -0.030 + 0.010 \\ -0.010 + 0.0125 \\ -0.020 + 0.010 \end{bmatrix}
    = \begin{bmatrix} -0.020 \\ 0.0025 \\ -0.010 \end{bmatrix}
     &&-(x\text{ 열}) + (p_1\text{ 열}) \\
-  S &= H\,(P^-H^\top) + W = (-1)(-0.020) + (1)(0.0025) + (0)(-0.010) + 0.0025 = 0.0225 + 0.0025 = 0.025
-    &&W = 0.05^2 \\
+  S &= H\,(P^-H^\top) + Q = (-1)(-0.020) + (1)(0.0025) + (0)(-0.010) + 0.0025 = 0.0225 + 0.0025 = 0.025
+    &&Q = 0.05^2 \\
   K &= P^-H^\top / S = \begin{bmatrix} -0.020 & 0.0025 & -0.010 \end{bmatrix}^\top / 0.025 = \begin{bmatrix} -0.8 & 0.1 & -0.4 \end{bmatrix}^\top
     &&p_2\text{의 칸이 0이 아니다}
   \end{aligned}
@@ -1748,7 +1779,7 @@
     같은 잡음 한 벌을 세 방법에 똑같이 넣었다.
   </p>
 
-  <figure>
+  <figure id="fig-loop-methods">
     <img src="assets/img/07_loop_methods.png" width="760"
          alt="세 칸의 그림. 각 칸에 회색 정답 원 궤적, 회색 X 정답 표시, 파란 추정 궤적, 초록 추정 표시가 있다. (가)에서는 마지막 자세 하나만 출발점 쪽으로 옮겨지고 표시와 궤적은 그대로다. (나)에서는 마지막 자세와 표시 여덟 개가 함께 옮겨지지만 지나온 궤적은 그대로다. (다)에서는 지나온 궤적 전체가 정답 원 쪽으로 당겨진다">
     <figcaption>(가) 상관을 버리고 로봇만 고치면 표시는 그대로다. (나) EKF-SLAM은 상관을 타고 <strong>표시 여덟 개를 전부</strong> 고친다. 그러나 지나온 궤적은 이미 상태에 없어서 못 고친다.
@@ -1768,7 +1799,7 @@
 
   <div class="interp">
     <strong>이 「얽힘」이 SLAM이 작동하는 이유이자, EKF-SLAM이 무거운 이유다.</strong>
-    상관을 무시하고 블록 대각만 들고 다니면 계산은 가벼워지지만, 위 (가)처럼 루프를 닫아도 지도가 고쳐지지 않는다 — SLAM이 아니게 된다.
+    상관을 무시하고 블록 대각만 들고 다니면 계산은 가벼워지지만, <a class="ref" href="#fig-loop-methods"></a>의 (가)처럼 루프를 닫아도 지도가 고쳐지지 않는다 — SLAM이 아니게 된다.
     상관을 다 들고 다니면 행렬이 꽉 차서 \(O(N^2)\)이 된다. 8회는 이 딜레마를 「정보행렬은 꽉 차지 않는다」로 푼다.
   </div>
 
@@ -1858,7 +1889,7 @@
   $$
   \begin{aligned}
   -\log p(\mathbf{x}_{k-1},\ \mathbf{x}_k \mid \cdots)
-  &= \tfrac12\,(\mathbf{x}_k - F\mathbf{x}_{k-1} - B\mathbf{u}_k)^\top Q^{-1} (\mathbf{x}_k - F\mathbf{x}_{k-1} - B\mathbf{u}_k)
+  &= \tfrac12\,(\mathbf{x}_k - F\mathbf{x}_{k-1} - B\mathbf{u}_k)^\top W^{-1} (\mathbf{x}_k - F\mathbf{x}_{k-1} - B\mathbf{u}_k)
     &&\text{운동이 남긴 벌점 — }-\log p(\mathbf{x}_k\mid\mathbf{x}_{k-1},\mathbf{u}_k) \\
   &\quad + \tfrac12\,(\mathbf{x}_{k-1} - \hat{\mathbf{x}}_{k-1})^\top P_{k-1}^{-1} (\mathbf{x}_{k-1} - \hat{\mathbf{x}}_{k-1})
     &&\text{지난 믿음 — }-\log \mathrm{bel}(\mathbf{x}_{k-1}) \\
@@ -1873,6 +1904,7 @@
 
   <div class="tablewrap">
   <table>
+    <caption>필터가 지운 것과 그래서 못 하는 것</caption>
     <tr><th style="width:34%">지운 것</th><th>그래서 못 하는 것</th><th style="width:14%">본 자리</th></tr>
     <tr><td>지난 상태 \(\mathbf{x}_{0:k-1}\)</td><td>루프를 닫아도 <strong>지나온 궤적을 못 고친다</strong></td><td>7-4 루프 그림 (나)</td></tr>
     <tr><td>지난 측정 (선형화 결과만 남긴다)</td><td><strong>다시 선형화하지 못한다</strong></td><td>7-5의 (2)</td></tr>
@@ -1895,9 +1927,10 @@
 
   <div class="tablewrap">
   <table>
+    <caption>식이 맞는지 손으로 확인하는 방법</caption>
     <tr><th style="width:26%">방법</th><th>오늘 식에 대 보면</th></tr>
-    <tr><td><strong>스칼라로 줄여 본다</strong></td><td>\(H=1\)이면 \(K = P^-/(P^-+W)\), \(P = P^-W/(P^-+W)\). 행렬 식이 이 둘로 줄어들지 않으면 어딘가 틀렸다</td></tr>
-    <tr><td><strong>극한을 넣어 본다</strong></td><td>\(W\to0\): \(K\to H^{-1}\)(측정을 그대로) · \(W\to\infty\): \(K\to0\)(예측을 지킨다) · \(Q=0\): 예측이 불확실도를 키우지 않는다</td></tr>
+    <tr><td><strong>스칼라로 줄여 본다</strong></td><td>\(H=1\)이면 \(K = P^-/(P^-+Q)\), \(P = P^-Q/(P^-+Q)\). 행렬 식이 이 둘로 줄어들지 않으면 어딘가 틀렸다</td></tr>
+    <tr><td><strong>극한을 넣어 본다</strong></td><td>\(Q\to0\): \(K\to H^{-1}\)(측정을 그대로) · \(Q\to\infty\): \(K\to0\)(예측을 지킨다) · \(W=0\): 예측이 불확실도를 키우지 않는다</td></tr>
     <tr><td><strong>두 꼴이 같은 답인가</strong></td><td>정보 형식(\(\Lambda = 70,\ \eta = 217.5\))과 이득 형식이 숫자 예에서 3.1071 · 0.01429로 같았다</td></tr>
     <tr><td><strong>특수한 경우로 돌아가는가</strong></td><td>EKF에 선형 \(f, h\)를 넣으면 KF · Joseph 형에 최적 \(K\)를 넣으면 \((I-KH)P^-\)</td></tr>
     <tr><td><strong>대칭 · 양의 정부호인가</strong></td><td>\(P\), \(S\), \(\Lambda\)는 언제나 대칭이고 고윳값이 양수다. 갱신 후 \(P\)의 대각은 갱신 전보다 커지지 않는다</td></tr>
@@ -1906,6 +1939,23 @@
     <tr><td><strong>통계로 잰다</strong></td><td>NIS의 평균 ≈ \(m\), NEES의 평균 ≈ \(n\). 크면 과신, 작으면 과소신 — ⑤절 30 스텝에서 NIS 평균 0.99</td></tr>
   </table>
   </div>
+
+  <!-- ─────────────────────────── 요약 ─────────────────────────── -->
+  <h2 id="summary">한 장 요약</h2>
+
+  <div class="tablewrap">
+  <table class="summary-table">
+    <caption>이 회차 한 장 요약 — 단계별로 가정한 것과 나온 것</caption>
+    <tr><th style="width:20%">단계</th><th>무엇을 가정하나</th><th>무엇이 나오나</th><th style="width:7%">절</th></tr>
+    <tr><td>베이즈 필터</td><td>마르코프 가정 두 개 (상태는 바로 앞만 기억 · 측정은 지금 상태만 본다)</td>
+      <td>예측 \(\overline{\mathrm{bel}} = \int p(\mathbf{x}_k\mid\mathbf{x}_{k-1},\mathbf{u}_k)\,\mathrm{bel}\) · 갱신 \(\mathrm{bel} = \eta\, p(\mathbf{z}_k\mid\mathbf{x}_k)\,\overline{\mathrm{bel}}\)</td><td>③</td></tr>
+    <tr><td>칼만 필터</td><td>+ 선형 모형 · 가우시안 잡음</td><td>예측은 선형변환, 갱신은 <strong>두 가우시안의 곱 = 가중 최소제곱</strong>. 예측 2줄 + 갱신 5줄</td><td>④⑤</td></tr>
+    <tr><td>EKF</td><td>+ 비선형을 지금 추정값에서 1차로 편다</td><td>KF 식에 야코비안 \(F, H\)를 넣고, 혁신만 비선형 함수로. 평균이 치우치고 공분산이 작아질 수 있다</td><td>⑥</td></tr>
+    <tr><td>EKF-SLAM</td><td>지도를 상태에 넣는다</td><td>상관을 타고 루프가 지도를 고친다 · 대신 \(O(N^2)\)과 일관성 문제</td><td>⑦</td></tr>
+    <tr><td>한 문장</td><td></td><td><strong>필터는 과거를 주변화한다</strong> → 8회는 과거를 지우지 않는다</td><td>⑧</td></tr>
+  </table>
+  </div>
+
 
   <!-- ─────────────────────────── 점검 ─────────────────────────── -->
   <h2 id="check">✅ 오늘의 점검</h2>
@@ -1917,7 +1967,7 @@
     <li><input type="checkbox" id="c5"><label for="c5">칼만 갱신을 「두 가우시안의 곱 → 벌점의 합 \(J\) → 기울기 0」으로 유도하고, 정보 형식을 \(K = P^-H^\top S^{-1}\) 꼴로 바꿀 수 있다</label></li>
     <li><input type="checkbox" id="c6"><label for="c6">칼만 필터의 일곱 줄이 각각 무엇을 하는지, 쓰는 사람이 정해야 하는 것 여섯 가지를 댈 수 있다</label></li>
     <li><input type="checkbox" id="c7"><label for="c7">스칼라 숫자 예(3.0 · 0.05 → 3.1071 · 0.01429)를 두 꼴로 손으로 다시 계산할 수 있다</label></li>
-    <li><input type="checkbox" id="c8"><label for="c8">이득이 「\(Q\)가 쌓은 예측 불확실도 \(P^-\)」와 「측정 불확실도 \(W\)」의 비로 정해지고 정상상태에서는 \(Q/W\)만으로 정해진다는 것과, 측정이 끊기면 \(P\)와 \(K\)가 어떻게 되는지 설명할 수 있다</label></li>
+    <li><input type="checkbox" id="c8"><label for="c8">이득이 「\(W\)가 쌓은 예측 불확실도 \(P^-\)」와 「측정 불확실도 \(Q\)」의 비로 정해지고 정상상태에서는 \(W/Q\)만으로 정해진다는 것과, 측정이 끊기면 \(P\)와 \(K\)가 어떻게 되는지 설명할 수 있다</label></li>
     <li><input type="checkbox" id="c9"><label for="c9">NIS로 이상한 측정을 거르는 법(문턱 3.84 · 5.99)과, NIS · NEES로 필터의 과신을 재는 법을 말할 수 있다</label></li>
     <li><input type="checkbox" id="c10"><label for="c10">EKF가 KF와 다른 곳 세 군데를 대고, 혁신만 비선형 함수로 계산해도 되는 이유를 \(\boldsymbol\delta\)로 보일 수 있다</label></li>
     <li><input type="checkbox" id="c11"><label for="c11">거리-방위 측정의 야코비안을 유도하고, 로봇 칸과 랜드마크 칸이 왜 부호만 다른지 설명할 수 있다</label></li>
@@ -1934,7 +1984,7 @@
     <summary>📚 읽을거리 — Thrun · Burgard · Fox, <em>Probabilistic Robotics</em> 2 · 3 · 10장</summary>
     <p>
       오늘의 ②~⑥절은 이 책 2장(베이즈 필터)과 3장(가우시안 필터 — KF · EKF)을 따라간다. 10장이 EKF-SLAM이다.
-      <strong>\(R\)과 \(Q\)가 이 강의와 반대</strong>라는 것만 기억하고 읽으면 기호가 거의 같다.
+      <strong>운동 잡음 공분산이 \(R_t\)(이 강의의 \(W\))</strong>라는 것만 기억하고 읽으면 기호가 거의 같다 — 측정 잡음 공분산 \(Q_t\)는 이 강의의 \(Q\)와 같은 글자다.
       3장은 칼만 갱신을 결합 가우시안의 조건부로도 유도하는데, 오늘 본 최소제곱 유도와 같은 답이 나온다.
       8회는 같은 책 11장(GraphSLAM)이 출발점이다.
     </p>
@@ -1947,6 +1997,7 @@
     </p>
     <div class="tablewrap">
     <table>
+    <caption>KF의 변형들 — EKF에서 무엇을 바꿨나</caption>
       <tr><th style="width:22%">이름</th><th>EKF에서 무엇을 바꿨나</th></tr>
       <tr><td>IEKF (반복 EKF)</td><td>갱신 뒤의 새 추정점에서 측정 모델을 다시 펴고 갱신을 되풀이한다. ⑤절의 \(J\)를 가우스-뉴턴으로 여러 번 푸는 것과 같다(8회)</td></tr>
       <tr><td>ESKF (오차상태 KF)</td><td>회전처럼 벡터 공간이 아닌 상태를 「공칭값 + 작은 오차」로 나누고 오차만 필터로 다룬다. MSCKF 같은 필터형 시각-관성 시스템의 바탕이다(12회)</td></tr>
@@ -1982,5 +2033,6 @@
 
 </div>
 <script src="../assets/site.js" defer></script>
+<script src="assets/lecture.js" defer></script>
 </body>
 </html>

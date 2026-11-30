@@ -774,7 +774,7 @@ poles =
 
   <p class="readme-first">출력을 읽는 법 — <code>S</code>는 이름 붙은 칸(field) 여러 개를 가진 <strong>구조체</strong>다. 교재의 지표와 짝을 지으면 이렇다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>stepinfo 출력의 칸과 교재 기호</caption>
     <tr><th>칸</th><th>값</th><th>뜻</th><th>교재 기호</th></tr>
     <tr><td><code>RiseTime</code></td><td>0.5463 s</td><td>최종값의 10%에서 90%까지 올라가는 시간</td><td>\(T_r\)</td></tr>
     <tr><td><code>SettlingTime</code></td><td>2.6920 s</td><td>최종값의 ±2% 안에 들어와 다시 나가지 않는 시간</td><td>\(T_s\)</td></tr>
@@ -872,7 +872,7 @@ over_shoot =
 
   <p class="readme-first">두 결과를 나란히 놓는다. 왼쪽은 그래프에서 잰 값, 오른쪽은 공식 값이다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>stepinfo 값과 공식 값</caption>
     <tr><th>지표</th><th><code>stepinfo</code></th><th>공식</th><th>차이가 나는 이유</th></tr>
     <tr><td>최대초과</td><td>16.2929 %</td><td>16.3034 %</td><td>공식은 정확하다. <code>stepinfo</code>는 계산한 시간 점 중 가장 높은 점을 고르므로 진짜 꼭대기를 살짝 비껴 잰다</td></tr>
     <tr><td>첨두시간</td><td>1.1973 s</td><td>1.2092 s</td><td>같은 이유. 꼭대기 근처는 평평해서 시간 점 하나만 어긋나도 시간이 0.01초 단위로 달라진다</td></tr>
@@ -1323,7 +1323,7 @@ grid on</code></pre>
   <h2 id="summary">한 장 요약</h2>
   <p class="readme-first">읽는 법: 오른쪽 열이 교재의 어느 장면인지를 먼저 본다. 함수 이름은 그 장면에서 꺼내 쓰는 도구다.</p>
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>이 회차 한 장 요약</caption>
     <tr><th>함수</th><th>하는 일</th><th>제어공학에서 쓰는 자리</th></tr>
     <tr><td><code>tf(num, den)</code> · <code>s = tf('s')</code></td><td>전달함수 객체를 만든다</td><td>블록선도의 블록 하나</td></tr>
     <tr><td><code>feedback(G, H)</code></td><td>\(G/(1+GH)\)를 약분까지 해서 돌려준다</td><td>폐루프 전달함수</td></tr>
@@ -1394,5 +1394,6 @@ grid on</code></pre>
 </main>
 </div>
 <script src="../assets/site.js" defer></script>
+<script src="assets/lecture.js" defer></script>
 </body>
 </html>

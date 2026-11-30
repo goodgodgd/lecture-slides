@@ -30,7 +30,6 @@
 
 <nav class="toc">
   <div class="toc-title">이 회차 목차</div>
-  <a href="#summary">한 장 요약 — 규약 여섯 줄</a>
   <a href="#point">① 점 · 좌표 · 벡터</a>
   <a href="#point" class="sub">1-1 내적과 외적</a>
   <a href="#frame">② 직교 좌표계</a>
@@ -47,6 +46,7 @@
   <a href="#prompt">🤖 의뢰서</a>
   <a href="#verify">🧪 맞는지 어떻게 아나</a>
   <a href="#draw">🎨 이 회차의 그림</a>
+  <a href="#summary">한 장 요약 — 규약 여섯 줄</a>
   <a href="#check">✅ 오늘의 점검</a>
   <a href="#more">조금 더 알아두면</a>
 </nav>
@@ -80,42 +80,6 @@
     ⑦절에 그대로 복사해 쓸 수 있는 초안이 있다.
   </p>
 
-  <h2 id="summary">한 장 요약 — 규약 여섯 줄 <span class="badge b-lv">학기 내내 본다</span></h2>
-
-  <p class="readme-first">본문을 다 못 읽어도 이 표만 남으면 이 회차는 성공이다.</p>
-
-  <div class="tablewrap">
-  <table class="summary-table">
-    <tr><th style="width:20%">정하는 것</th><th>이 강의의 선택</th><th>다르게 정해도 되나</th></tr>
-    <tr><td><strong>아래첨자 순서</strong></td>
-      <td><span class="mono">T_WB</span> = 「월드에서 본 몸체」. 곱하면 <span class="mono">p_W = T_WB · p_B</span></td>
-      <td>된다. <strong>섞지만 않으면</strong></td></tr>
-    <tr><td><strong>몸체 프레임</strong></td>
-      <td><strong>IMU와 같다.</strong> EuRoC <span class="mono">imu0</span>의 <span class="mono">T_BS</span>가 단위행렬이다</td>
-      <td>이 데이터셋에서는 선택의 여지가 없다</td></tr>
-    <tr><td><strong>카메라 축</strong></td>
-      <td><span class="mono">+z</span> 광축 · <span class="mono">+x</span> 오른쪽 · <span class="mono">+y</span> 아래 (OpenCV 관례)</td>
-      <td>된다. 다만 OpenCV를 쓸 거면 이게 편하다</td></tr>
-    <tr><td><strong>중력</strong></td>
-      <td><span class="mono">g_W = (0, 0, −9.81)</span>, z축이 위</td>
-      <td>EuRoC이 그렇게 생겼다</td></tr>
-    <tr><td><strong>쿼터니언</strong></td>
-      <td><strong>Hamilton</strong> (3회에서 자세히)</td>
-      <td>JPL도 된다. <strong>논문마다 다르다는 걸 알아야 한다</strong></td></tr>
-    <tr><td><strong>시각</strong></td>
-      <td><span class="mono">int64_t</span> 나노초. <span class="mono">double</span> 초로 바꾸지 않는다</td>
-      <td>바꾸면 밀리초가 조용히 어긋난다 — ⑨절</td></tr>
-  </table>
-  </div>
-
-  <div class="interp">
-    <strong>해석:</strong> 오른쪽 열이 「된다」로 채워져 있는 것에 주목한다.
-    <strong>대부분은 옳고 그름의 문제가 아니라 약속의 문제다.</strong>
-    문제가 되는 것은 잘못 고른 것이 아니라 <strong>정하지 않은 채 시작하는 것</strong>이다.
-    정하지 않으면 파일마다 다른 약속이 들어가고, 그것들이 서로를 상쇄해서
-    <strong>겉보기에는 아무 문제가 없어 보인다.</strong>
-  </div>
-
   <h2 id="point">① 점 · 좌표 · 벡터 — 셋이 다르다</h2>
 
   <p>
@@ -123,7 +87,8 @@
   </p>
 
   <div class="tablewrap">
-  <table>
+  <table id="tab-point-vector">
+    <caption>점·좌표·벡터의 뜻과 사는 공간</caption>
     <tr><th style="width:14%">무엇</th><th>뜻</th><th>어디에 사나</th></tr>
     <tr><td><strong>점</strong> (point)</td>
       <td>공간의 한 <strong>위치</strong>. 누가 어디서 보든 그 위치 자체는 하나다</td>
@@ -164,6 +129,7 @@
 
   <div class="tablewrap">
   <table>
+    <caption>내적으로 하는 것</caption>
     <tr><th style="width:26%">내적으로 하는 것</th><th>식</th></tr>
     <tr><td>벡터의 길이</td><td>\(\lVert u \rVert = \sqrt{\langle u,u\rangle}\)</td></tr>
     <tr><td>수직인지 판정</td><td>\(\langle u,v\rangle = 0\)</td></tr>
@@ -184,6 +150,7 @@
 
   <div class="tablewrap">
   <table>
+    <caption>외적의 성질과 쓰임</caption>
     <tr><th style="width:26%">외적의 성질</th><th>식</th><th>어디에 쓰나</th></tr>
     <tr><td>선형성</td><td>\(u \times (\alpha v + \beta w) = \alpha(u\times v) + \beta(u\times w)\)</td><td>행렬로 쓸 수 있는 근거</td></tr>
     <tr><td>두 벡터에 수직</td><td>\(\langle u\times v,\, u\rangle = \langle u\times v,\, v\rangle = 0\)</td><td>세 번째 축을 만든다</td></tr>
@@ -202,7 +169,7 @@
         3회의 로드리게스 공식과 5회의 Essential 행렬이 전부 이 표기로 쓰여 있다.</dd>
       <dt>\(\mathbb{E}^3\) · \(\mathbb{R}^3\)</dt>
       <dd>앞은 <strong>점이 사는 공간</strong>(유클리드 공간), 뒤는 <strong>좌표가 사는 공간</strong>(실수 셋).
-        기호를 나눠 쓰는 이유가 위 표의 첫 두 줄이다.</dd>
+        기호를 나눠 쓰는 이유가 <a class="ref" href="#tab-point-vector"></a>의 첫 두 줄이다.</dd>
     </dl>
   </div>
 
@@ -215,6 +182,7 @@
 
   <div class="tablewrap">
   <table>
+    <caption>기저 벡터가 만족해야 할 두 조건</caption>
     <tr><th style="width:28%">조건</th><th>식</th><th>뜻</th></tr>
     <tr><td><strong>정규직교</strong> (orthonormal)</td>
       <td>\(v_i \cdot v_k = \begin{cases}1 &amp; i = k \\ 0 &amp; i \ne k\end{cases}\)</td>
@@ -329,6 +297,7 @@
 
   <div class="tablewrap">
   <table class="summary-table">
+    <caption>변환 종류에 따라 보존하는 것</caption>
     <tr><th style="width:26%">변환 종류</th><th>보존하는 것</th><th>회전 부분</th><th>이 강의에서</th></tr>
     <tr><td>어파인 변환</td><td>직선을 직선으로</td><td>\(R \in \mathbb{R}^{3\times3}\)</td><td>안 쓴다</td></tr>
     <tr><td>유클리드 변환 \(\mathbf{E}(3)\)</td><td>+ 거리</td><td>\(R \in \mathbf{O}(3)\)</td><td>뒤집기가 섞여 있어 안 쓴다</td></tr>
@@ -456,6 +425,7 @@
 
   <div class="tablewrap">
   <table>
+    <caption>\(\mathbf{SE}(3)\)의 성질</caption>
     <tr><th style="width:22%">\(\mathbf{SE}(3)\)의 성질</th><th>식</th><th>확인</th></tr>
     <tr><td>합성이 곱이다</td><td>\(T_2T_1\)</td><td>4×4 곱 한 번. <strong>몇 번을 이어도 곱만 늘어난다</strong></td></tr>
     <tr><td>역이 존재한다</td><td>\(T^{-1} = \begin{bmatrix} R^\top &amp; -R^\top t \\ \mathbf{0}^\top &amp; 1 \end{bmatrix}\)</td>
@@ -516,6 +486,7 @@ Sophus::SE3d T_BW = T_WB.inverse();</pre>
 
   <div class="tablewrap">
   <table class="summary-table">
+    <caption>점과 방향 벡터가 변환되는 방식</caption>
     <tr><th style="width:24%">무엇</th><th>마지막 칸</th><th>어떻게 변환되나</th><th>이 프로젝트에서의 예</th></tr>
     <tr><td><strong>점</strong> (위치)</td><td>1</td><td>\(R\mathbf{p} + t\)</td><td>랜드마크 좌표, 카메라 위치</td></tr>
     <tr><td><strong>방향 벡터</strong></td><td>0</td><td>\(R\mathbf{v}\) — <strong>이동 없음</strong></td>
@@ -568,6 +539,7 @@ Sophus::SE3d T_BW = T_WB.inverse();</pre>
 
   <div class="tablewrap">
   <table class="summary-table">
+    <caption>\(T\)를 곱하는 동작의 두 가지 해석</caption>
     <tr><th style="width:16%">해석</th><th>무엇을 한다고 보나</th><th>이 강의에서</th></tr>
     <tr><td><strong>passive</strong><br>(좌표 변환)</td>
       <td><strong>점은 가만히 있고 좌표계가 바뀐다.</strong>
@@ -599,6 +571,7 @@ Sophus::SE3d T_BW = T_WB.inverse();</pre>
 
   <div class="tablewrap">
   <table>
+    <caption>\(T_{WB}\)를 부르는 세 가지 이름</caption>
     <tr><th style="width:30%">\(T_{WB}\)를 이렇게 부른다</th><th>같은 뜻</th></tr>
     <tr><td>월드에서 본 몸체의 <strong>자세</strong></td><td>몸체 좌표계의 원점과 축을 월드 좌표로 적은 것</td></tr>
     <tr><td>B에서 W로 가는 <strong>변환</strong></td><td>\(p_W = T_{WB}\,p_B\)</td></tr>
@@ -615,6 +588,7 @@ Sophus::SE3d T_BW = T_WB.inverse();</pre>
 
   <div class="tablewrap">
   <table>
+    <caption><span class="mono">conventions.md</span>를 쓰는 때와 하는 일</caption>
     <tr><th style="width:24%">언제 쓰나</th><th>무엇을 하나</th></tr>
     <tr><td><strong>코드를 의뢰할 때</strong></td>
       <td><strong>매번 함께 첨부한다.</strong> 에이전트는 대화가 바뀌면 지난번 약속을 모른다</td></tr>
@@ -680,6 +654,7 @@ int64_t 나노초. double 초로 바꾸지 않는다.
 
   <div class="tablewrap">
   <table class="summary-table">
+    <caption>EuRoC에서 다루는 좌표계 기호</caption>
     <tr><th style="width:12%">기호</th><th>무엇</th><th>이 데이터셋에서</th><th>이 강의에서 쓰나</th></tr>
     <tr><td><strong>W</strong></td><td>월드</td>
       <td>Vicon 방 좌표계. <strong>z축이 위</strong></td><td><strong>쓴다.</strong> 모든 것의 기준</td></tr>
@@ -783,6 +758,7 @@ int64_t 나노초. double 초로 바꾸지 않는다.
 
   <div class="tablewrap">
   <table class="summary-table">
+    <caption>나노초 시각을 다루는 방법별 최소 간격</caption>
     <tr><th>어떻게 다루나</th><th>표현할 수 있는 가장 작은 간격</th><th>결과</th></tr>
     <tr><td><span class="mono">int64_t</span> 나노초</td><td>1 ns</td><td>정확하다</td></tr>
     <tr><td><span class="mono">double</span> 나노초</td><td>약 256 ns</td><td>IMU 주기 5 ms에 비하면 아직 작다</td></tr>
@@ -815,6 +791,7 @@ double dt = (t1 - t0) * 1e-9;    // 뺄셈은 정수로, 나눗셈에서만 실�
 
   <div class="tablewrap">
   <table>
+    <caption>EuRoC 영상·IMU 시각 간격을 잰 결과</caption>
     <tr><th style="width:36%">잰 것</th><th>결과</th></tr>
     <tr><td>영상 간격</td><td>평균 <strong>50.000 ms</strong> · 최소 50.000 · 최대 50.000</td></tr>
     <tr><td>IMU 간격</td><td>평균 <strong>5.000 ms</strong> · 최소 5.000 · 최대 5.000</td></tr>
@@ -898,6 +875,7 @@ double dt = (t1 - t0) * 1e-9;    // 뺄셈은 정수로, 나눗셈에서만 실�
 
   <div class="tablewrap">
   <table class="summary-table">
+    <caption>오늘 쓰는 항등식 검사와 통과 기준</caption>
     <tr><th style="width:8%">단</th><th>시험</th><th>통과 기준</th><th>여기서 걸리는 것</th></tr>
     <tr><td>1</td><td><span class="mono">RᵀR = I</span></td><td>성분 최대 오차 <span class="mono">&lt; 1e-12</span></td><td>읽기 실수, 정규화 누락</td></tr>
     <tr><td>1</td><td><span class="mono">det R = 1</span></td><td><span class="mono">&lt; 1e-12</span></td><td><strong>뒤집힌 행렬</strong> (③절)</td></tr>
@@ -963,6 +941,44 @@ rr.log("world/points",   rr.Points3D(P_W, radii=0.01))</pre>
     그래서 경로를 잘못 쓰면 그림이 어긋나고, <strong>그 어긋남이 곧 사슬이 틀렸다는 신호</strong>가 된다.
   </div>
 
+  <h2 id="summary">한 장 요약 — 규약 여섯 줄 <span class="badge b-lv">학기 내내 본다</span></h2>
+
+  <p class="readme-first">이 회차에서 정한 규약을 한 장에 모았다. 이 표만 손에 남아도 다음 회차부터 따라가는 데 충분하다.</p>
+
+  <div class="tablewrap">
+  <table class="summary-table">
+    <caption>이 회차에서 정한 규약 여섯 줄</caption>
+    <tr><th style="width:20%">정하는 것</th><th>이 강의의 선택</th><th>다르게 정해도 되나</th></tr>
+    <tr><td><strong>아래첨자 순서</strong></td>
+      <td><span class="mono">T_WB</span> = 「월드에서 본 몸체」. 곱하면 <span class="mono">p_W = T_WB · p_B</span></td>
+      <td>된다. <strong>섞지만 않으면</strong></td></tr>
+    <tr><td><strong>몸체 프레임</strong></td>
+      <td><strong>IMU와 같다.</strong> EuRoC <span class="mono">imu0</span>의 <span class="mono">T_BS</span>가 단위행렬이다</td>
+      <td>이 데이터셋에서는 선택의 여지가 없다</td></tr>
+    <tr><td><strong>카메라 축</strong></td>
+      <td><span class="mono">+z</span> 광축 · <span class="mono">+x</span> 오른쪽 · <span class="mono">+y</span> 아래 (OpenCV 관례)</td>
+      <td>된다. 다만 OpenCV를 쓸 거면 이게 편하다</td></tr>
+    <tr><td><strong>중력</strong></td>
+      <td><span class="mono">g_W = (0, 0, −9.81)</span>, z축이 위</td>
+      <td>EuRoC이 그렇게 생겼다</td></tr>
+    <tr><td><strong>쿼터니언</strong></td>
+      <td><strong>Hamilton</strong> (3회에서 자세히)</td>
+      <td>JPL도 된다. <strong>논문마다 다르다는 걸 알아야 한다</strong></td></tr>
+    <tr><td><strong>시각</strong></td>
+      <td><span class="mono">int64_t</span> 나노초. <span class="mono">double</span> 초로 바꾸지 않는다</td>
+      <td>바꾸면 밀리초가 조용히 어긋난다 — ⑨절</td></tr>
+  </table>
+  </div>
+
+  <div class="interp">
+    <strong>해석:</strong> 오른쪽 열이 「된다」로 채워져 있는 것에 주목한다.
+    <strong>대부분은 옳고 그름의 문제가 아니라 약속의 문제다.</strong>
+    문제가 되는 것은 잘못 고른 것이 아니라 <strong>정하지 않은 채 시작하는 것</strong>이다.
+    정하지 않으면 파일마다 다른 약속이 들어가고, 그것들이 서로를 상쇄해서
+    <strong>겉보기에는 아무 문제가 없어 보인다.</strong>
+  </div>
+
+
   <h2 id="check">✅ 오늘의 점검</h2>
   <ul class="check">
     <li><input type="checkbox" id="c1"><label for="c1">점·좌표·벡터의 차이를 한 문장씩으로 말할 수 있다</label></li>
@@ -1005,6 +1021,7 @@ rr.log("world/points",   rr.Points3D(P_W, radii=0.01))</pre>
     </p>
     <div class="tablewrap">
     <table>
+      <caption>라이브러리마다 다른 카메라 좌표계 관례</caption>
       <tr><th style="width:22%">어디</th><th>관례</th><th>왜</th></tr>
       <tr><td><strong>OpenCV</strong> · 이 강의</td><td>\(+x\) 오른쪽 · \(+y\) <strong>아래</strong> · \(+z\) 앞</td>
         <td>픽셀 좌표 원점이 영상 왼쪽 위라서 \(y\)가 아래를 향한다</td></tr>
@@ -1076,5 +1093,6 @@ rr.log("world/points",   rr.Points3D(P_W, radii=0.01))</pre>
 
 </div>
 <script src="../assets/site.js" defer></script>
+<script src="assets/lecture.js" defer></script>
 </body>
 </html>

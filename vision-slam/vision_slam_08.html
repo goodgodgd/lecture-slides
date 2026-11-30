@@ -30,7 +30,6 @@
 
 <nav class="toc">
   <div class="toc-title">이 회차 목차</div>
-  <a href="#summary">한 장 요약</a>
   <a href="#notation">기호 — 7회에 더하는 것</a>
   <a href="#fullslam">① Full SLAM — 궤적 전체를 추정한다</a>
   <a href="#posterior">② 사후분포의 분해</a>
@@ -55,6 +54,7 @@
   <a href="#marg">⑩ marginalization과 fill-in</a>
   <a href="#bridge">⑪ 필터와 최적화는 어떻게 이어지나</a>
   <a href="#handcheck">✍️ 식이 맞는지 손으로 확인하는 법</a>
+  <a href="#summary">한 장 요약</a>
   <a href="#check">✅ 오늘의 점검</a>
   <a href="#more">조금 더 알아두면</a>
 </nav>
@@ -84,22 +84,6 @@
     7회 ⑤절의 갱신 유도(갱신 = 벌점의 합을 최소로 하는 문제)를 기억해 두자. 오늘 하는 일은 그것을 궤적 전체로 넓히는 것이다.
   </p>
 
-  <!-- ─────────────────────────── 요약 ─────────────────────────── -->
-  <h2 id="summary">한 장 요약</h2>
-
-  <div class="tablewrap">
-  <table class="summary-table">
-    <tr><th style="width:22%">단계</th><th>무엇이 나오나</th><th style="width:7%">절</th></tr>
-    <tr><td>사후분포의 분해</td><td>Full SLAM 사후분포 = 사전 × 운동 조각들 × 측정 조각들의 <strong>곱</strong></td><td>①②</td></tr>
-    <tr><td>\(-\log\)</td><td>곱이 합으로 — <strong>가중 최소제곱</strong> \(\tfrac12\sum_i\lVert\mathbf{e}_i\rVert^2_{\Sigma_i}\). 조각 하나가 팩터 하나</td><td>③</td></tr>
-    <tr><td>선형화</td><td>정규방정식 \(\Lambda\boldsymbol\delta = -\mathbf{b}\). 팩터가 잇는 변수 쌍만 0이 아니다 — <strong>희소</strong></td><td>④</td></tr>
-    <tr><td>반복</td><td>가우스-뉴턴(한 걸음 = 정규방정식 하나) · LM(걸음을 거절하고 줄인다) · manifold 위의 \(\boxplus\)</td><td>⑤⑥</td></tr>
-    <tr><td>세 문제</td><td>GraphSLAM(랜드마크를 소거해 푼다) · 자세그래프(자세만) · 번들조정(카메라와 점, 재투영 잔차)</td><td>⑦⑧⑨</td></tr>
-    <tr><td>지우기</td><td>정보행렬의 Schur 보수 = 가우시안 주변화. 지운 변수의 이웃끼리 <strong>fill-in</strong>이 생긴다</td><td>⑩</td></tr>
-    <tr><td>필터와의 관계</td><td>선형·가우시안이면 KF = 이 문제의 마지막 칸. EKF = 한 번만 펴고 바로 지운 것</td><td>⑪</td></tr>
-  </table>
-  </div>
-
   <!-- ─────────────────────────── 기호 ─────────────────────────── -->
   <h2 id="notation">기호 — 7회에 더하는 것</h2>
 
@@ -107,10 +91,11 @@
 
   <div class="tablewrap">
   <table>
+    <caption>7회에 더하는 기호</caption>
     <tr><th style="width:26%">기호</th><th>뜻</th><th style="width:20%">비고</th></tr>
     <tr><td>\(\mathcal{X} = \{\mathbf{x}_{0:K},\ \mathbf{l}_{1:N}\}\)</td><td>추정할 변수 <strong>전부</strong> — 궤적 전체와 지도</td><td>7회의 \(\mathbf{x}_k\)와 \(\mathbf{l}_j\)</td></tr>
     <tr><td>\(\mathbf{e}_i(\mathcal{X})\)</td><td>팩터 \(i\)의 <strong>잔차</strong> = 예측 − 측정</td><td>4회 재투영 오차와 같은 부호</td></tr>
-    <tr><td>\(\Sigma_i\)</td><td>팩터 \(i\)의 잡음 공분산 — 운동 팩터면 \(Q\), 측정 팩터면 \(W\)</td><td></td></tr>
+    <tr><td>\(\Sigma_i\)</td><td>팩터 \(i\)의 잡음 공분산 — 운동 팩터면 \(W\), 측정 팩터면 \(Q\)</td><td></td></tr>
     <tr><td>\(\lVert\mathbf{e}\rVert^2_{\Sigma} = \mathbf{e}^\top\Sigma^{-1}\mathbf{e}\)</td><td>마할라노비스 제곱 노름</td><td>7회 ④절</td></tr>
     <tr><td>\(\boldsymbol\delta\) · \(\mathcal{X}\boxplus\boldsymbol\delta\)</td><td>한 걸음의 갱신량 · manifold 위의 더하기</td><td>3회</td></tr>
     <tr><td>\(J_i = \partial\mathbf{e}_i/\partial\boldsymbol\delta\)</td><td>잔차의 야코비안</td><td></td></tr>
@@ -224,9 +209,9 @@
   <p>조각들은 7회 ①절의 가우시안이다. 가우시안 하나의 \(-\log\)를 펴 보면</p>
 
   $$
-  -\log \mathcal{N}(\mathbf{z};\ h(\mathcal{X}),\ W)
-  = \tfrac12 \big(h(\mathcal{X}) - \mathbf{z}\big)^\top W^{-1} \big(h(\mathcal{X}) - \mathbf{z}\big)
-    + \underbrace{\tfrac12\log\big((2\pi)^m\det W\big)}_{\mathcal{X}\text{와 무관}}
+  -\log \mathcal{N}(\mathbf{z};\ h(\mathcal{X}),\ Q)
+  = \tfrac12 \big(h(\mathcal{X}) - \mathbf{z}\big)^\top Q^{-1} \big(h(\mathcal{X}) - \mathbf{z}\big)
+    + \underbrace{\tfrac12\log\big((2\pi)^m\det Q\big)}_{\mathcal{X}\text{와 무관}}
   $$
 
   <p>
@@ -240,10 +225,10 @@
   &\Sigma_0 &= P_0
     &&\text{사전 팩터} \\
   \mathbf{e}_k^{\text{운동}} &= \mathbf{x}_k - f(\mathbf{x}_{k-1}, \mathbf{u}_k),
-  &\Sigma &= Q_k
+  &\Sigma &= W_k
     &&\text{운동 팩터} \\
   \mathbf{e}_{kj}^{\text{측정}} &= h(\mathbf{x}_k, \mathbf{l}_j) - \mathbf{z}_{kj},
-  &\Sigma &= W_{kj}
+  &\Sigma &= Q_{kj}
     &&\text{측정 팩터}
   \end{aligned}
   $$
@@ -344,7 +329,7 @@
   <p>
     이 식을 <strong>정규방정식</strong>이라고 한다. 7회에서 정보행렬을 \(\Lambda\)로 썼던 것과 같은 글자를 쓴 데는 이유가 있다.
     \(\Lambda\)는 \(F\)의 2차 미분(헤시안)의 근사이고, 가우시안 MAP 문제에서 헤시안은 <strong>사후분포의 정보행렬</strong>이다
-    (7회 ⑤절 갱신 유도에서 \(J\)의 헤시안이 \((P^-)^{-1} + H^\top W^{-1}H\)였던 것과 같다).
+    (7회 ⑤절 갱신 유도에서 \(J\)의 헤시안이 \((P^-)^{-1} + H^\top Q^{-1}H\)였던 것과 같다).
     그래서 최적점에서의 \(\Lambda^{-1}\)이 추정의 공분산이 된다.
   </p>
 
@@ -392,8 +377,8 @@
   $$
   \big(\mathbf{x}_{k-1},\ \mathbf{x}_k\big):\qquad
   \begin{bmatrix}
-    F_k^\top Q_k^{-1}F_k & -F_k^\top Q_k^{-1} \\
-    -Q_k^{-1}F_k & Q_k^{-1}
+    F_k^\top W_k^{-1}F_k & -F_k^\top W_k^{-1} \\
+    -W_k^{-1}F_k & W_k^{-1}
   \end{bmatrix}
   $$
 
@@ -408,8 +393,8 @@
   $$
   \big(\mathbf{x}_k,\ \mathbf{l}_j\big):\qquad
   \begin{bmatrix}
-    H_x^\top W^{-1}H_x & H_x^\top W^{-1}H_l \\
-    H_l^\top W^{-1}H_x & H_l^\top W^{-1}H_l
+    H_x^\top Q^{-1}H_x & H_x^\top Q^{-1}H_l \\
+    H_l^\top Q^{-1}H_x & H_l^\top Q^{-1}H_l
   \end{bmatrix}
   $$
 
@@ -500,11 +485,12 @@
 
   <div class="tablewrap">
   <table>
+    <caption>이 강의와 Thrun · 교수 노트의 기호 대응</caption>
     <tr><th style="width:30%">무엇</th><th>이 강의 (갱신량 꼴)</th><th>Thrun · 교수 노트 (변수 꼴)</th></tr>
     <tr><td>추정 변수 전체</td><td>\(\mathcal{X}\)</td><td>\(\mathbf{y}_{0:t}\)</td></tr>
     <tr><td>목적함수</td><td>\(F = \tfrac12\sum\lVert\mathbf{e}_i\rVert^2_{\Sigma_i}\)</td><td>\(J_{\text{GraphSLAM}}\)</td></tr>
     <tr><td>선형화 뒤</td><td>\(\Lambda\boldsymbol\delta = -\mathbf{b}\)</td><td>\(\Omega\,\boldsymbol\mu = \xi\)</td></tr>
-    <tr><td>대응</td><td colspan="2">\(\Omega = \Lambda\),&nbsp;&nbsp; \(\xi = \boldsymbol\eta = \Lambda\bar{\mathcal{X}} - \mathbf{b}\),&nbsp;&nbsp; 운동 잡음 \(R_t = Q_k\),&nbsp;&nbsp; 측정 잡음 \(Q_t = W_{kj}\),&nbsp;&nbsp; \(G_t = F_k\)</td></tr>
+    <tr><td>대응</td><td colspan="2">\(\Omega = \Lambda\),&nbsp;&nbsp; \(\xi = \boldsymbol\eta = \Lambda\bar{\mathcal{X}} - \mathbf{b}\),&nbsp;&nbsp; 운동 잡음 \(R_t = W_k\),&nbsp;&nbsp; 측정 잡음 \(Q_t = Q_{kj}\),&nbsp;&nbsp; \(G_t = F_k\)</td></tr>
   </table>
   </div>
 
@@ -578,6 +564,7 @@
 
   <div class="tablewrap">
   <table>
+    <caption>LM의 \(\lambda\)에 따라 달라지는 걸음</caption>
     <tr><th style="width:18%">\(\lambda\)가</th><th>식이 무엇이 되나</th><th style="width:28%">걸음은</th></tr>
     <tr><td>0에 가까우면</td><td>GN 그대로</td><td>답 근처에서 빠르다</td></tr>
     <tr><td>크면</td><td>\(\lambda D\boldsymbol\delta \approx -\mathbf{b}\), 즉 \(\boldsymbol\delta \approx -\tfrac1\lambda D^{-1}\mathbf{b}\) — 변수마다 크기를 맞춘 <strong>기울기의 반대 방향</strong>으로 작게</td><td>느리지만 비용을 늘리지 않는다</td></tr>
@@ -913,7 +900,7 @@
   $$
   \mathbf{e}_{kj} = \pi\big(T_{WC_k}^{-1}\,\mathbf{l}_j\big) - \mathbf{z}_{kj} \in \mathbb{R}^2,
   \qquad
-  \min_{\{T_{WC_k}\},\ \{\mathbf{l}_j\}}\ \tfrac12\sum_{(k,j)}\lVert\mathbf{e}_{kj}\rVert^2_{W}
+  \min_{\{T_{WC_k}\},\ \{\mathbf{l}_j\}}\ \tfrac12\sum_{(k,j)}\lVert\mathbf{e}_{kj}\rVert^2_{Q}
   $$
 
   <p>
@@ -930,6 +917,7 @@
 
   <div class="tablewrap">
   <table>
+    <caption>합성 장면의 관측·잔차·변수 개수</caption>
     <tr><th style="width:26%">무엇</th><th style="width:14%">개수</th><th>어떻게 셌나</th></tr>
     <tr><td>관측 \((k, j)\)</td><td>4,188</td><td>카메라 셋 이상에 보이는 점만 남겼다. 점 하나를 본 카메라 수 최소 3 · 중앙 10</td></tr>
     <tr><td>잔차 성분 \(m\)</td><td>8,376</td><td>관측 하나가 \(u\) · \(v\) 둘</td></tr>
@@ -1023,6 +1011,7 @@
 
   <div class="tablewrap">
   <table>
+    <caption>번들조정 \(\Lambda\) 블록의 크기와 모양</caption>
     <tr><th style="width:14%">블록</th><th style="width:22%">크기</th><th>모양</th></tr>
     <tr><td>\(\Lambda_{cc}\)</td><td>60×60</td><td>카메라마다 6×6. 카메라끼리 직접 잇는 팩터가 없어 <strong>블록 대각</strong></td></tr>
     <tr><td>\(\Lambda_{cp}\)</td><td>60×1500</td><td>카메라 \(k\)가 점 \(j\)를 봤으면 그 6×3 칸이 찬다</td></tr>
@@ -1059,20 +1048,20 @@
 
   <p>
     잔차가 0이 되면 답은 하나로 정해진 것일까? 모든 자세와 모든 점에 <strong>같은 닮음변환</strong>을 걸어 보자.
-    회전 \(Q\), 이동 \(\mathbf{c}\), 배율 \(s > 0\)이다.
+    회전 \(R_\mathrm{g}\), 이동 \(\mathbf{c}\), 배율 \(s > 0\)이다.
   </p>
 
   $$
-  \mathbf{l}' = sQ\mathbf{l} + \mathbf{c},
+  \mathbf{l}' = sR_\mathrm{g}\mathbf{l} + \mathbf{c},
   \qquad
-  R' = QR,
+  R' = R_\mathrm{g}R,
   \qquad
-  \mathbf{t}' = sQ\mathbf{t} + \mathbf{c}
+  \mathbf{t}' = sR_\mathrm{g}\mathbf{t} + \mathbf{c}
   $$
 
   $$
   \mathbf{p}_C' = R'^\top(\mathbf{l}' - \mathbf{t}')
-  = R^\top Q^\top\big(sQ\mathbf{l} + \mathbf{c} - sQ\mathbf{t} - \mathbf{c}\big)
+  = R^\top R_\mathrm{g}^\top\big(sR_\mathrm{g}\mathbf{l} + \mathbf{c} - sR_\mathrm{g}\mathbf{t} - \mathbf{c}\big)
   = s\,R^\top(\mathbf{l} - \mathbf{t}) = s\,\mathbf{p}_C
   $$
 
@@ -1088,6 +1077,7 @@
 
   <div class="tablewrap">
   <table>
+    <caption>무엇을 묶었나에 따른 \(\Lambda\)의 고윳값</caption>
     <tr><th style="width:34%">무엇을 묶었나</th><th style="width:16%">\(10^{-12}\) 밑 고윳값</th><th>그다음 고윳값</th></tr>
     <tr><td>아무것도</td><td>7개</td><td>\(5\times10^{-7}\) — 열 자리 넘게 떨어져 있다</td></tr>
     <tr><td>첫 카메라 자세(6)</td><td>1개</td><td>배율이 남았다</td></tr>
@@ -1102,6 +1092,7 @@
 
   <div class="tablewrap">
   <table>
+    <caption>문제마다 떠 있는 게이지 자유도</caption>
     <tr><th style="width:36%">문제</th><th style="width:14%">게이지</th><th>왜</th></tr>
     <tr><td>2차원 자세그래프</td><td>3</td><td>평면 이동 2 + 회전 1</td></tr>
     <tr><td>3차원 자세그래프 · 스테레오 BA</td><td>6</td><td>이동 3 + 회전 3 (거리를 아니까 배율은 정해진다)</td></tr>
@@ -1180,6 +1171,7 @@
 
   <div class="tablewrap">
   <table>
+    <caption>잔차에 따른 Huber · Cauchy 무게</caption>
     <tr><th>잔차 \(r\) (px)</th><th>0.5</th><th>1</th><th>2</th><th>4</th><th>10</th><th>40</th></tr>
     <tr><td>Huber 무게 (\(\tau = 2\))</td><td>1.000</td><td>1.000</td><td>1.000</td><td>0.500</td><td>0.200</td><td>0.050</td></tr>
     <tr><td>Cauchy 무게 (\(\tau = 2\))</td><td>0.941</td><td>0.800</td><td>0.500</td><td>0.200</td><td>0.038</td><td>0.002</td></tr>
@@ -1194,6 +1186,7 @@
 
   <div class="tablewrap">
   <table>
+    <caption>아웃라이어가 섞였을 때 방법별 오차</caption>
     <tr><th>방법</th><th>회전 최대</th><th>위치 최대</th><th>점 오차 중앙</th><th>점 90 %</th><th>점 최대</th></tr>
     <tr><td>(아웃라이어 없음 — 기준)</td><td>0.094°</td><td>0.59 cm</td><td>2.54 cm</td><td>6.56 cm</td><td>18.1 cm</td></tr>
     <tr><td>최소제곱 그대로</td><td>2.732°</td><td>20.3 cm</td><td>61.9 cm</td><td>96.7 cm</td><td>476 cm</td></tr>
@@ -1230,11 +1223,13 @@
     ⑦절에서 이미 답을 봤다. 지울 변수를 \(\mathbf{m}\), 남길 변수를 \(\mathbf{r}\)로 나누고 정보행렬의 Schur 보수를 취한다.
   </p>
 
+  <div class="eq" id="eq-marg-schur">
   $$
   \Lambda^\ast = \Lambda_{rr} - \Lambda_{rm}\Lambda_{mm}^{-1}\Lambda_{mr},
   \qquad
   \mathbf{b}^\ast = \mathbf{b}_r - \Lambda_{rm}\Lambda_{mm}^{-1}\mathbf{b}_m
   $$
+  </div>
 
   <p>
     공분산 형식에서는 주변화가 「블록을 떼는 것」이었다(7회 ④절 성질 3). 같은 일을 정보 형식에서 하면 이 Schur 보수가 된다. 지운 변수가 남긴 정보는 사라지지 않고 \(\Lambda^\ast\)에 녹아 남은 변수들 위에 얹힌다.
@@ -1280,6 +1275,7 @@
 
   <div class="tablewrap">
   <table>
+    <caption>무엇을 지우느냐에 따라 fill-in이 생기는 곳</caption>
     <tr><th style="width:28%">무엇을 지우나</th><th>fill-in이 생기는 곳</th><th>결과</th></tr>
     <tr><td>지나간 자세 (필터)</td><td>그 자세가 본 <strong>랜드마크끼리</strong></td><td>랜드마크 블록이 꽉 찬다 → \(O(N^2)\) (7회 EKF-SLAM)</td></tr>
     <tr><td>랜드마크 (GraphSLAM · BA의 Schur)</td><td>그 점을 본 <strong>자세끼리</strong></td><td>자세 블록이 찬다 — 자세는 적으니 감당할 만하다 (⑦ · ⑨절)</td></tr>
@@ -1290,7 +1286,7 @@
   <h3>10-1 슬라이딩 윈도우와 FEJ</h3>
 
   <p>
-    VINS-Mono 같은 시스템은 최근 키프레임 열 개 남짓만 변수로 두고(슬라이딩 윈도우), 새 키프레임이 들어오면 가장 오래된 것을 위 식으로 marginalize해 prior 팩터로 만든다.
+    VINS-Mono 같은 시스템은 최근 키프레임 열 개 남짓만 변수로 두고(슬라이딩 윈도우), 새 키프레임이 들어오면 가장 오래된 것을 <a class="ref" href="#eq-marg-schur"></a>에 따라 marginalize해 prior 팩터로 만든다.
     필터(전부 지운다)와 Full SLAM(아무것도 안 지운다)의 <strong>중간</strong>이다. 윈도우 안에서는 몇 번이고 다시 선형화하고, 밖은 prior로 요약한다.
   </p>
 
@@ -1324,6 +1320,7 @@
 
   <div class="tablewrap">
   <table class="summary-table">
+    <caption>KF에서 증분 최적화까지 — 남기는 변수와 선형화</caption>
     <tr><th style="width:22%">방법</th><th>남기는 변수</th><th>선형화</th><th style="width:28%">한 마디로</th></tr>
     <tr><td>KF</td><td>지금 상태</td><td>— (선형)</td><td>일괄 최소제곱의 마지막 칸을 재귀로</td></tr>
     <tr><td>EKF</td><td>지금 상태</td><td>측정마다 한 번, 그 자리에서</td><td>GN을 <strong>한 번만</strong> 하고 바로 지운다</td></tr>
@@ -1345,6 +1342,7 @@
 
   <div class="tablewrap">
   <table>
+    <caption>식이 맞는지 손으로 확인하는 방법</caption>
     <tr><th style="width:28%">방법</th><th>오늘 식에 대 보면</th></tr>
     <tr><td><strong>패턴이 그래프와 같은가</strong></td><td>\(\Lambda\)의 0 아닌 칸 = 팩터가 잇는 변수 쌍. 1차원 예제에서 \((a, b)\) 칸이 0이어야 한다</td></tr>
     <tr><td><strong>대각 = 연결 수</strong></td><td>무게가 같은 선형 예제에서 \(\Lambda\)의 대각은 그 변수에 붙은 팩터 수, 한 줄의 합은 사전 팩터가 없으면 0</td></tr>
@@ -1356,6 +1354,24 @@
     <tr><td><strong>잔차 0에서의 \(J_r^{-1}\)</strong></td><td>자세그래프 야코비안에서 \(\mathbf{e} = \mathbf{0}\)이면 \(J_r^{-1} = I\) — 두 블록이 \(I\)와 \(-\mathrm{Ad}_{T_j^{-1}T_i}\)로 줄어드는가</td></tr>
   </table>
   </div>
+
+  <!-- ─────────────────────────── 요약 ─────────────────────────── -->
+  <h2 id="summary">한 장 요약</h2>
+
+  <div class="tablewrap">
+  <table class="summary-table">
+    <caption>이 회차 한 장 요약 — 단계별로 나온 것</caption>
+    <tr><th style="width:22%">단계</th><th>무엇이 나오나</th><th style="width:7%">절</th></tr>
+    <tr><td>사후분포의 분해</td><td>Full SLAM 사후분포 = 사전 × 운동 조각들 × 측정 조각들의 <strong>곱</strong></td><td>①②</td></tr>
+    <tr><td>\(-\log\)</td><td>곱이 합으로 — <strong>가중 최소제곱</strong> \(\tfrac12\sum_i\lVert\mathbf{e}_i\rVert^2_{\Sigma_i}\). 조각 하나가 팩터 하나</td><td>③</td></tr>
+    <tr><td>선형화</td><td>정규방정식 \(\Lambda\boldsymbol\delta = -\mathbf{b}\). 팩터가 잇는 변수 쌍만 0이 아니다 — <strong>희소</strong></td><td>④</td></tr>
+    <tr><td>반복</td><td>가우스-뉴턴(한 걸음 = 정규방정식 하나) · LM(걸음을 거절하고 줄인다) · manifold 위의 \(\boxplus\)</td><td>⑤⑥</td></tr>
+    <tr><td>세 문제</td><td>GraphSLAM(랜드마크를 소거해 푼다) · 자세그래프(자세만) · 번들조정(카메라와 점, 재투영 잔차)</td><td>⑦⑧⑨</td></tr>
+    <tr><td>지우기</td><td>정보행렬의 Schur 보수 = 가우시안 주변화. 지운 변수의 이웃끼리 <strong>fill-in</strong>이 생긴다</td><td>⑩</td></tr>
+    <tr><td>필터와의 관계</td><td>선형·가우시안이면 KF = 이 문제의 마지막 칸. EKF = 한 번만 펴고 바로 지운 것</td><td>⑪</td></tr>
+  </table>
+  </div>
+
 
   <!-- ─────────────────────────── 점검 ─────────────────────────── -->
   <h2 id="check">✅ 오늘의 점검</h2>
@@ -1415,5 +1431,6 @@
 
 </div>
 <script src="../assets/site.js" defer></script>
+<script src="assets/lecture.js" defer></script>
 </body>
 </html>

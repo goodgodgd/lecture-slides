@@ -182,7 +182,7 @@ plot(x, y1, 'r.', x, y2, 'k--')</code></pre>
   </figure>
 
   <div class="tablewrap">
-  <table>
+  <table><caption>plot 스타일 글자</caption>
     <tr><th>종류</th><th>글자</th><th>뜻</th></tr>
     <tr><td>색</td><td><code>r g b k m c y w</code></td><td>빨강 초록 파랑 <strong>검정(k)</strong> 자홍 청록 노랑 흰색</td></tr>
     <tr><td>선 모양</td><td><code>-  --  :  -.</code></td><td>실선, 파선, 점선, 일점쇄선</td></tr>
@@ -473,7 +473,7 @@ title('log')</code></pre>
     <p>2차 표준 시스템의 전달함수는 제동비 \(\zeta\)와 고유주파수 \(\omega_n\)으로 이렇게 쓴다.</p>
     $$G(s) = \frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}$$
     <p>\(0 &lt; \zeta &lt; 1\)일 때 단위계단 입력(\(U(s) = 1/s\))에 대한 응답은 다음과 같다.</p>
-    $$y(t) = 1 - \frac{e^{-\zeta\omega_n t}}{\sqrt{1-\zeta^2}}\,\sin(\omega_d t + \phi)$$
+    <div class="eq" id="eq-step2">$$y(t) = 1 - \frac{e^{-\zeta\omega_n t}}{\sqrt{1-\zeta^2}}\,\sin(\omega_d t + \phi)$$</div>
     <p>여기서 두 기호는</p>
     $$\omega_d = \omega_n\sqrt{1-\zeta^2} \qquad \text{(감쇠진동주파수)}$$
     $$\phi = \cos^{-1}\zeta$$
@@ -496,7 +496,7 @@ title('log')</code></pre>
     $$y(t) = 1 - e^{-\zeta\omega_n t}\left(\cos\omega_d t + \frac{\zeta}{\sqrt{1-\zeta^2}}\sin\omega_d t\right)$$
     <p>괄호 안을 사인 하나로 합친다. \(\cos\phi = \zeta\), \(\sin\phi = \sqrt{1-\zeta^2}\)로 두면</p>
     $$\cos\omega_d t + \frac{\zeta}{\sqrt{1-\zeta^2}}\sin\omega_d t = \frac{1}{\sqrt{1-\zeta^2}}\left(\sin\phi\cos\omega_d t + \cos\phi\sin\omega_d t\right) = \frac{\sin(\omega_d t + \phi)}{\sqrt{1-\zeta^2}}$$
-    <p>이것을 대입하면 위의 식이 된다.</p>
+    <p>이것을 대입하면 <a class="ref" href="#eq-step2"></a>의 모양이 된다.</p>
   </details>
 
 <!-- mcode 03/b11_step_one -->
@@ -837,7 +837,7 @@ exportgraphics(gcf, 'zeta_compare.png', 'Resolution', 200)</code></pre>
   <h2 id="summary">한 장 요약</h2>
   <p class="readme-first">가운데 열의 동작을 기억하면 된다. 오른쪽 열은 그 함수를 4회 이후 어디서 다시 쓰는지다.</p>
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>이 회차 한 장 요약</caption>
     <tr><th>함수</th><th>하는 일</th><th>제어공학에서 쓰는 자리</th></tr>
     <tr><td><code>plot(x, y, '스타일')</code></td><td>점 (x, y)들을 이어 그린다</td><td>응답 곡선 \(y(t)\), 극점 위치(<code>'x'</code> 표시)</td></tr>
     <tr><td><code>title</code> · <code>xlabel</code> · <code>ylabel</code> · <code>legend</code> · <code>grid</code></td><td>제목·축 이름·범례·눈금선</td><td>입력과 응답을 구별하는 범례, 보고서용 서식</td></tr>
@@ -896,5 +896,6 @@ exportgraphics(gcf, 'zeta_compare.png', 'Resolution', 200)</code></pre>
 </main>
 </div>
 <script src="../assets/site.js" defer></script>
+<script src="assets/lecture.js" defer></script>
 </body>
 </html>

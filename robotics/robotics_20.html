@@ -104,7 +104,7 @@ angular_velocity: 0.0
     17회에서 인터페이스 이름 세 토막이 그대로 C++ 헤더와 타입 이름이 된다고 했다. 오늘 쓸 두 메시지를 그 규칙으로 옮기면 이렇다.
   </p>
   <div class="tablewrap">
-  <table>
+  <table><caption>오늘 쓰는 두 토픽과 C++ 헤더·타입</caption>
     <tr><th>토픽</th><th>인터페이스</th><th>C++ 헤더</th><th>C++ 타입</th><th>turtle_drive에서</th></tr>
     <tr><td><code>/turtle1/cmd_vel</code></td><td><code>geometry_msgs/msg/Twist</code></td><td><code>"geometry_msgs/msg/twist.hpp"</code></td><td><code>geometry_msgs::msg::Twist</code></td><td><strong>보낸다</strong> (v1부터)</td></tr>
     <tr><td><code>/turtle1/pose</code></td><td><code>turtlesim/msg/Pose</code></td><td><code>"turtlesim/msg/pose.hpp"</code></td><td><code>turtlesim::msg::Pose</code></td><td><strong>받는다</strong> (v2부터)</td></tr>
@@ -117,7 +117,7 @@ angular_velocity: 0.0
   </div>
   <p>두 단계에서 무엇이 더해지는지 먼저 한 표로 본다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>v1과 v2에서 더해지는 것</caption>
     <tr><th>단계</th><th>더하는 것</th><th>거북이는</th><th>새 의존성</th></tr>
     <tr><td><strong>v1</strong> (③절)</td><td>발행자 · 타이머 · 무작위 속도</td><td>아무 데로나 돌아다니다 <strong>벽에 부딪힌다</strong></td><td><code>geometry_msgs</code></td></tr>
     <tr><td><strong>v2</strong> (⑤절)</td><td>구독자 · 범위 판정 · 중앙 쪽으로 돌아서기</td><td><strong>1 ~ 10 안에서</strong> 돌아다니고, 벗어나면 중앙 쪽으로 돌아선다</td><td><code>turtlesim</code></td></tr>
@@ -146,7 +146,7 @@ cmd_pub_-&gt;publish(cmd);</code></pre>
     생성자 안의 지역 변수에 두면 생성자가 끝나는 순간 발행자가 사라지고, 토픽에서도 빠진다.
   </p>
   <div class="tablewrap">
-  <table>
+  <table><caption>create_publisher의 세 칸</caption>
     <tr><th>칸</th><th>모양</th><th>무엇을 보나</th></tr>
     <tr><td>메시지 타입</td><td><code>&lt;geometry_msgs::msg::Twist&gt;</code></td><td><code>ros2 topic list -t</code>의 타입과 같은가 (①절 표)</td></tr>
     <tr><td>토픽 이름</td><td><code>"/turtle1/cmd_vel"</code></td><td><code>ros2 topic list</code>에 있는 이름과 <strong>한 글자도 안 틀리게</strong> 같은가</td></tr>
@@ -200,7 +200,7 @@ int main(int argc, char ** argv)
   return 0;
 }</code></pre>
   <div class="tablewrap">
-  <table>
+  <table><caption>주기를 지키는 두 방식 — 반복문과 타이머</caption>
     <tr><th></th><th><code>while</code> + <code>sleep_for</code></th><th><code>create_wall_timer</code> + <code>spin</code></th></tr>
     <tr><td>주기는 누가 지키나</td><td>내 반복문</td><td><code>spin</code></td></tr>
     <tr><td>그동안 구독 콜백은</td><td><strong>안 불린다</strong> (반복문 안에서 따로 불러 주지 않는 한)</td><td>사이사이에 불린다</td></tr>
@@ -518,7 +518,7 @@ average rate: 2.000
 average rate: 2.000
 	min: 0.500s max: 0.500s std dev: 0.00004s window: 6</code></pre>
   <div class="tablewrap">
-  <table>
+  <table><caption>내 노드의 발행을 확인하는 명령</caption>
     <tr><th>명령</th><th>보이는 것</th><th>코드의 어느 줄과 맞춰 보나</th></tr>
     <tr><td><code>node list</code></td><td><code>/turtle_drive</code></td><td><code>: Node("turtle_drive")</code></td></tr>
     <tr><td><code>echo --once</code></td><td><code>linear.x: 1.08…</code>, <code>angular.z: 0.25…</code>, 나머지 0</td><td><code>cmd.linear.x = …</code> · <code>cmd.angular.z = …</code>. 노드 터미널의 <code>linear.x = 1.08, angular.z = 0.25</code> 줄과 같은 메시지다</td></tr>
@@ -584,10 +584,10 @@ QoS profile:
   [this](turtlesim::msg::Pose::ConstSharedPtr msg) { on_pose(msg); });</code></pre>
   <p>
     그럼 콜백은 메시지를 <strong>어떤 모양으로</strong> 받을까? rclcpp는 몇 가지 모양을 다 받아 준다. 그래서 받은 코드마다 모양이 다르다.
-    12회에서 「읽기만 할 인자는 <code>const &amp;</code>로 받는다」를 배웠고, 11회에서 <code>shared_ptr</code>를 배웠다. 그 둘로 아래 표를 읽을 수 있다.
+    12회에서 「읽기만 할 인자는 <code>const &amp;</code>로 받는다」를 배웠고, 11회에서 <code>shared_ptr</code>를 배웠다. 그 둘로 <a class="ref" href="#tab-cb-arg"></a>에 나온 모양을 읽을 수 있다.
   </p>
   <div class="tablewrap">
-  <table>
+  <table id="tab-cb-arg"><caption>콜백 인자의 모양 셋</caption>
     <tr><th>콜백 인자의 모양</th><th>콜백마다 메시지 복사</th><th>받은 메시지를 고칠 수 있나</th><th>멤버에 들고 있으려면</th></tr>
     <tr><td><code>turtlesim::msg::Pose msg</code> (값 전달)</td><td><strong>한 번</strong> (12회의 값 전달)</td><td>사본은 고칠 수 있다</td><td>사본을 한 번 더 복사</td></tr>
     <tr><td><code>const turtlesim::msg::Pose &amp; msg</code></td><td>없다</td><td>없다</td><td>복사해야 한다 — 콜백이 끝나면 참조가 가리키던 것을 쓸 수 없다</td></tr>
@@ -617,7 +617,7 @@ QoS profile:
     cos φ = (<strong>a</strong> · <strong>b</strong>) / (|<strong>a</strong>| |<strong>b</strong>|)를 계산해 cos를 거꾸로 풀면(arccos) 각 φ가 나온다.
   </p>
   <div class="tablewrap">
-  <table>
+  <table><caption>두 벡터의 성분과 길이</caption>
     <tr><th>벡터</th><th>성분</th><th>길이</th></tr>
     <tr><td>바라보는 방향 <strong>h</strong></td><td>(cos θ, sin θ) — <code>Pose</code>의 <code>theta</code>로 만든다</td><td>1</td></tr>
     <tr><td>중앙으로 가는 방향 <strong>d</strong></td><td>(5.5 − x, 5.5 − y) — 중앙 좌표에서 거북이 좌표를 뺀다</td><td>√(d<sub>x</sub>² + d<sub>y</sub>²)</td></tr>
@@ -625,7 +625,7 @@ QoS profile:
   </div>
   <p>예를 들어 거북이가 오른쪽 벽 가까이 (10.5, 5.5)에 있으면 <strong>d</strong> = (−5, 0), 곧 중앙은 왼쪽에 있다. 바라보는 방향만 바꿔 가며 각을 구해 보면 이렇다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>바라보는 방향에 따른 중앙과의 각</caption>
     <tr><th>바라보는 방향</th><th>θ</th><th><strong>h</strong></th><th>cos φ = <strong>d</strong> · <strong>h</strong> / |<strong>d</strong>|</th><th>중앙과의 각 φ</th></tr>
     <tr><td>오른쪽 (벽 쪽)</td><td>0</td><td>(1, 0)</td><td>−5 / 5 = −1</td><td><strong>180°</strong> — 등지고 있다</td></tr>
     <tr><td>위쪽</td><td>π/2</td><td>(0, 1)</td><td>0 / 5 = 0</td><td><strong>90°</strong></td></tr>
@@ -994,7 +994,7 @@ ament_package()</code></pre></div>
 <!-- /fullcode -->
 <!-- /fullcode -->
   <div class="tablewrap">
-  <table>
+  <table><caption>판단을 어느 콜백에서 하나</caption>
     <tr><th>모양</th><th>쓸 때</th><th>안 쓸 때</th></tr>
     <tr><td>구독 콜백은 받아 두기만, 판단은 타이머 콜백에서</td><td><strong>기본값.</strong> 받는 박자(62.5 Hz)와 보내는 박자(2 Hz)가 다를 때</td><td>메시지가 올 때마다 꼭 한 번씩 반응해야 할 때(받은 것을 그대로 다른 토픽으로 넘기는 노드 등)는 구독 콜백에서 바로 보낸다</td></tr>
     <tr><td>숫자를 기본 멤버 초기화자로 모은다</td><td>속도·여유처럼 바꿔 볼 값 — 한자리에 있어야 찾는다</td><td>바꿀 일이 없는 값. 그래도 이름은 붙인다(<code>map_size_</code>, <code>center_</code>)</td></tr>
@@ -1045,7 +1045,7 @@ path: src/turtle_drive
     아래 일곱 줄은 <strong>모두 빌드를 막지 않는다.</strong> 그래서 빌드 성공은 이 중 어느 것도 보증하지 않는다.
   </p>
   <div class="tablewrap">
-  <table>
+  <table><caption>받은 노드 코드에서 보는 일곱 줄</caption>
     <tr><th></th><th>검사할 것</th><th>이렇게 오는 경우가 많다</th><th>오늘 어디서</th></tr>
     <tr><td>1</td><td><strong>콜백이 불리는 자리(<code>spin</code>)가 있나</strong></td><td><code>main</code>이 <code>while (rclcpp::ok())</code> + <code>sleep_for</code>로 돌고 <code>spin</code>이 없다. 구독 콜백이 한 번도 안 불려 자세가 처음 값 (0, 0)에 머문다</td><td>③</td></tr>
     <tr><td>2</td><td>주기마다 할 일이 타이머인가</td><td><code>while</code> 반복이 <code>sleep_for</code>로 주기를 직접 센다</td><td>③</td></tr>
@@ -1220,7 +1220,7 @@ ament_package()</code></pre></div>
 
   <h3>할 일</h3>
   <div class="tablewrap">
-  <table>
+  <table id="tab-ex-fix"><caption>연습문제에서 고칠 것</caption>
     <tr><th>고칠 것</th><th>오늘 어디서 했나</th><th>확인하는 법</th></tr>
     <tr><td><code>rclcpp::Node</code>를 상속한 클래스, 구독자와 마지막 자세는 멤버로 (전역 변수 없이)</td><td>⑤ · ⑥ 검사 4</td><td>파일에 전역 변수가 없다</td></tr>
     <tr><td><code>while</code> + <code>spin_some</code> + <code>sleep_for</code> 대신 타이머 500 ms와 <code>spin</code></td><td>③ · ⑥ 검사 1·2</td><td><code>main</code>이 <code>init → make_shared → spin → shutdown</code> 네 줄이다. 로그 줄의 시각 간격이 0.5초다</td></tr>
@@ -1235,7 +1235,7 @@ ament_package()</code></pre></div>
     ~/ros_ws/src/turtle_watch 패키지를 고쳐 줘. 고치기 전에 아래 기준마다 지금 코드의 어느 줄이 어긋나는지 표로 먼저 보여 줘. 기준: rclcpp::Node 를 상속한 클래스, 구독자·마지막 자세는 멤버(전역 변수 금지), while·spin_some·sleep_for 대신 create_wall_timer(500ms, …) 와 rclcpp::spin, 구독 콜백 인자는 turtlesim::msg::Pose::ConstSharedPtr 로 받아 멤버에 저장만, 자세를 아직 못 받았으면 아무것도 찍지 않음, 큐 깊이 10, 창 크기 11.0889 는 이름 붙은 멤버로, std::cout 대신 RCLCPP_INFO, turtlesim 의존성은 package.xml 과 CMakeLists.txt 양쪽에. 빌드는 ~/ros_ws 에서 colcon build --packages-select turtle_watch 로 해 줘.
   </div>
   <p>
-    정답은 하나가 아니다. <strong>위 표의 「확인하는 법」이 전부 통과하면</strong> 된 것이다.
+    정답은 하나가 아니다. <strong><a class="ref" href="#tab-ex-fix"></a>의 「확인하는 법」이 전부 통과하면</strong> 된 것이다.
     특히 셋째 줄은 직접 해 봐야 안다 — <code>wall_watch</code>를 먼저 띄우고 몇 초 뒤에 turtlesim을 띄워, 그 사이에 엉뚱한 거리가 찍히지 않는지 본다.
     원본은 그 사이에 아무것도 안 찍지만(<code>g_received</code>), 고친 코드에서 그것을 빠뜨리기 쉽다.
   </p>
@@ -1244,7 +1244,7 @@ ament_package()</code></pre></div>
   <h2 id="summary">한 장 요약</h2>
   <p class="readme-first">무엇을 먼저 볼지: <strong>오른쪽 열</strong>이 받은 노드 코드를 검사할 때 보는 기준이다. 가운데 열은 그것이 코드에서 어떻게 생겼는지다.</p>
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>이 회차 한 장 요약</caption>
     <tr><th>용어</th><th>코드에서 이렇게 보인다</th><th>이것만 알면 된다</th></tr>
     <tr><td>발행자(publisher)</td><td><code>create_publisher&lt;geometry_msgs::msg::Twist&gt;("/turtle1/cmd_vel", 10)</code></td><td>토픽 이름과 메시지 타입을 정해 만들고, <code>publish(msg)</code>로 보낸다. 노드의 <strong>멤버</strong>로 들고 있는다</td></tr>
     <tr><td>타이머(timer)</td><td><code>create_wall_timer(500ms, [this]() { on_timer(); })</code></td><td>「주기마다 할 일」은 <code>while</code> + <code>sleep</code>이 아니라 타이머로 적는다</td></tr>
@@ -1264,7 +1264,7 @@ ament_package()</code></pre></div>
   <!-- ── 프롬프트 모음 ── -->
   <h2 id="prompts">🤖 오늘 나온 프롬프트 모음 <span class="badge b-green">🟢 맡긴다</span></h2>
   <div class="tablewrap">
-  <table>
+  <table><caption>오늘 나온 프롬프트</caption>
     <tr><th>이럴 때</th><th>이렇게 말한다</th></tr>
     <tr><td>노드를 처음 받을 때</td><td>"rclcpp::Node 를 상속한 클래스로 만들어 줘. 발행자·구독자·타이머는 멤버로, 주기 일은 create_wall_timer 로, 구독 콜백 인자는 메시지타입::ConstSharedPtr 로, main 은 init → make_shared → spin → shutdown 으로. 토픽 이름과 타입은 ros2 topic list -t 로 먼저 확인해 줘."</td></tr>
     <tr><td>내 노드의 발행을 확인할 때</td><td>"ros2 topic hz, echo --once, info -v 를 차례로 돌려서 원문을 붙여 줘. 요약하지 말고 average rate, 값, Publisher 쪽 Node name 만 굵게."</td></tr>
@@ -1362,5 +1362,6 @@ timer_ = this-&gt;create_wall_timer(500ms, std::bind(&amp;TurtleDrive::on_timer,
 </div>
 
 <script src="../assets/site.js" defer></script>
+<script src="assets/lecture.js" defer></script>
 </body>
 </html>

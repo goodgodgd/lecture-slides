@@ -126,7 +126,7 @@
     <figcaption>오늘의 장치. 전압 \(e_a\)를 걸면 전류 \(i_a\)가 흐르고, 모터가 토크 \(T_m\)을 내서 축과 원판을 \(\omega\)로 돌린다. 1초에 브레이크가 원판을 누른다(\(T_L\)).</figcaption>
   </figure>
   <div class="tablewrap">
-  <table>
+  <table><caption>모터와 원판의 값</caption>
     <tr><th>무엇</th><th>값</th><th>코드의 변수</th></tr>
     <tr><td>전기자 저항 · 인덕턴스</td><td>2 Ω · 2 mH</td><td><code>Ra</code> · <code>La</code></td></tr>
     <tr><td>토크 상수 = 역기전력 상수</td><td>0.1 N·m/A = 0.1 V/(rad/s)</td><td><code>Km</code></td></tr>
@@ -403,7 +403,7 @@ PI : 최종 400 rpm,  처음 전압 10.64 V,  최종 전압 5.03 V</code></pre>
     10회처럼 부품을 이어 모터를 만든다. 쓰는 블록은 모두 <strong>Foundation Library</strong> 안에 있다.
   </p>
   <div class="tablewrap">
-  <table>
+  <table><caption>모터와 원판을 이루는 블록</caption>
     <tr><th>블록 (Library Browser 위치)</th><th>②의 식에서</th></tr>
     <tr><td><strong>Controlled Voltage Source</strong> (Electrical › Electrical Sources)</td><td>입력 신호만큼의 전압 \(e_a\)</td></tr>
     <tr><td><strong>Resistor</strong> · <strong>Inductor</strong> (Electrical › Electrical Elements)</td><td>\(R_a i_a\) · \(L_a\,di_a/dt\)</td></tr>
@@ -590,10 +590,10 @@ fprintf('두 곡선의 가장 큰 차이 %.2f rpm\n', max(abs(rpm_ssc - w_lin*to
   <ol>
     <li><code>motor_speed</code>를 연 채로 SIMULATION 탭의 <strong>Save › Save As</strong>로 <code>motor_speed_3d.slx</code>라는 이름으로 저장한다. ⑥~⑦의 모델은 그대로 남는다.</li>
     <li><code>DC Motor + Disc</code> 서브시스템에 들어가 <code>Jm (rotor)</code>와 <code>JL (disc)</code> 블록을 지운다(블록을 고르고 Delete). 끊긴 선 조각도 지운다.</li>
-    <li>아래 표의 블록을 놓고 그림처럼 잇는다.</li>
+    <li><a class="ref" href="#tab-mb"></a>의 블록을 놓고 <a class="ref" href="#fig-sub3d"></a>처럼 잇는다.</li>
   </ol>
   <div class="tablewrap">
-  <table>
+  <table id="tab-mb"><caption>Multibody 원판에 쓰는 블록</caption>
     <tr><th>블록 (Library Browser 위치)</th><th>하는 일</th></tr>
     <tr><td><strong>World Frame</strong> (Simscape › Multibody › Frames and Transforms)</td><td>움직이지 않는 바닥의 좌표계. Multibody 모델은 모두 여기서 출발한다</td></tr>
     <tr><td><strong>Rigid Transform</strong> × 2 (Frames and Transforms)</td><td>좌표계를 정해진 만큼 옮긴다 — 바닥에서 축 끝까지, 원판 중심에서 가장자리까지</td></tr>
@@ -604,7 +604,7 @@ fprintf('두 곡선의 가장 큰 차이 %.2f rpm\n', max(abs(rpm_ssc - w_lin*to
     <tr><td><strong>Rotational Multibody Interface</strong> (Simscape › Foundation Library › Mechanical › Multibody Interfaces)</td><td>지금까지 쓴 축(초록 선)과 Multibody 관절을 잇는다</td></tr>
   </table>
   </div>
-  <figure>
+  <figure id="fig-sub3d">
     <a href="assets/img/11_motor_sub3d.png"><img src="assets/img/11_motor_sub3d.png" alt="Multibody로 바꾼 서브시스템의 오른쪽 위 부분. World에서 Motor Body와 Shaft End로 회색 선이 가고, Shaft End가 Revolute Joint의 B로, Joint의 F에서 Rotor (Jm), Disc, Mark Offset으로 회색 선이 갈라진다. Mark Offset 뒤에 Mark가 있다. 아래의 Multibody Interface는 t와 w 신호선으로 Joint와 이어지고, R은 초록 축 선에, C는 Ref MB에 붙어 있다"></a>
     <figcaption><code>motor_speed_3d</code>의 서브시스템에서 바뀐 부분. 회색 선은 Multibody의 <strong>프레임 연결</strong>이다.</figcaption>
   </figure>
@@ -612,9 +612,9 @@ fprintf('두 곡선의 가장 큰 차이 %.2f rpm\n', max(abs(rpm_ssc - w_lin*to
     <li><span class="mk">1</span><strong>World</strong>(World Frame) — 바닥. 모터 몸체와 축 끝이 여기에 붙는다.</li>
     <li><span class="mk">2</span><strong>Motor Body</strong>(Cylindrical Solid) — 반지름 2 cm, 길이 5 cm의 짙은 회색 원통. 바닥에 붙어 움직이지 않으니 <strong>그림에만</strong> 쓰인다.</li>
     <li><span class="mk">3</span><strong>Shaft End</strong>(Rigid Transform) — Translation을 Standard Axis +Z, 0.035 m로. 바닥 좌표계를 3.5 cm 위로 옮긴 자리가 축 끝이다.</li>
-    <li><span class="mk">4</span><strong>Revolute Joint</strong> — B(base)는 축 끝, F(follower)는 도는 쪽. F가 B에 대해 z축 둘레로 돈다. 설정은 아래 그림.</li>
+    <li><span class="mk">4</span><strong>Revolute Joint</strong> — B(base)는 축 끝, F(follower)는 도는 쪽. F가 B에 대해 z축 둘레로 돈다. 설정은 <a class="ref" href="#fig-dlg-joint"></a>에 있다.</li>
     <li><span class="mk">5</span><strong>Rotor (Jm)</strong>(Inertia) — Inertia Type을 Custom으로, Moments of Inertia에 <code>[Jm Jm Jm]</code>. 도는 축이 z이므로 세 번째 값만 결과에 쓰인다. 질량 칸(0.1 kg)은 축 위에 있어 회전에 영향이 없다.</li>
-    <li><span class="mk">6</span><strong>Disc</strong>(Cylindrical Solid) — 원판. 반지름 <code>r_disc</code>, 두께 0.01 m, 질량 <code>m_disc</code>. 설정은 아래 그림.</li>
+    <li><span class="mk">6</span><strong>Disc</strong>(Cylindrical Solid) — 원판. 반지름 <code>r_disc</code>, 두께 0.01 m, 질량 <code>m_disc</code>. 설정은 <a class="ref" href="#fig-dlg-disc"></a>에 있다.</li>
     <li><span class="mk">7</span><strong>Mark Offset</strong> · <strong>Mark</strong> — 고른 원판은 돌아도 돈 것이 보이지 않는다. 원판 중심에서 <code>[0.8*r_disc 0 0.006]</code> m 옮긴 자리(가장자리 쪽, 윗면 바로 위)에 빨간 점을 찍었다.</li>
     <li><span class="mk">8</span><strong>Multibody Interface</strong> — 관절이 잰 각속도를 <strong>w</strong>로 받고, 축에 걸린 토크를 <strong>t</strong>로 관절에 넘긴다. <strong>R은 축(초록 선)에, C는 바닥(Ref MB)에</strong> 붙인다. 지운 Jm · JL이 붙어 있던 자리에 이 블록 하나가 대신 붙는 셈이다.</li>
   </ol>
@@ -630,12 +630,12 @@ fprintf('두 곡선의 가장 큰 차이 %.2f rpm\n', max(abs(rpm_ssc - w_lin*to
       <dd>Multibody 모델을 Run하면 저절로 열리는 3D 창. 예전 버전에서는 Mechanics Explorer라고 불렀다. 시뮬레이션이 끝난 뒤에도 결과를 다시 재생할 수 있다.</dd>
     </dl>
   </div>
-  <figure class="dlg">
+  <figure class="dlg" id="fig-dlg-joint">
     <img src="assets/img/11_dlg_joint.png" alt="Block Parameters: Revolute Joint 창. Actuation 아래 Torque가 Provided by Input, Motion이 Automatically Computed. Sensing 아래 Velocity에 체크">
     <figcaption>Revolute Joint. <span class="mk">1</span> Actuation › Torque를 <strong>Provided by Input</strong>으로 — 관절 왼쪽에 토크 입력 t가 생긴다
       <span class="mk">2</span> Sensing › <strong>Velocity</strong>에 체크 — 오른쪽에 각속도 출력 w가 생긴다.</figcaption>
   </figure>
-  <figure>
+  <figure id="fig-dlg-disc">
     <img src="assets/img/11_dlg_disc.png" width="680" alt="Block Parameters: Disc 창. 왼쪽 설정 칸에 Geometry의 Radius r_disc(흐린 0.05), Length 0.01. Inertia의 Type Calculate from Geometry, Based On Mass, Mass m_disc(흐린 1). 오른쪽에 납작한 원판 모양 미리보기">
     <figcaption>Disc. 오른쪽에 모양이 바로 그려진다. <span class="mk">1</span> 모양 — 반지름 <code>r_disc</code>, 두께 0.01 m
       <span class="mk">2</span> Inertia › Type을 <strong>Calculate from Geometry</strong>, Based on을 <strong>Mass</strong>로 하고 질량 <code>m_disc</code>. 관성 칸이 따로 없다 — 모양과 질량에서 구한다.</figcaption>
@@ -763,7 +763,7 @@ m_disc = 1;  JL = 0.5*m_disc*r_disc^2;         % 원래 값으로 되돌린다</
   <h2 id="summary">한 장 요약</h2>
   <p class="readme-first">위에서 아래로 읽으면 오늘 거쳐 온 순서다 — 식 → 설계 → 조립 → 검증.</p>
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>이 회차 한 장 요약 — 식에서 검증까지</caption>
     <tr><th>단계</th><th>쓰는 것</th><th>결과</th></tr>
     <tr><td>① 상황 정하기</td><td>12 V 모터 · 1 kg 원판 · 목표 400 rpm · 1초에 브레이크</td><td>무엇을 재고 무엇을 맞출지</td></tr>
     <tr><td>② 모델링</td><td>KVL · 토크 평형 · \(v_b = K\omega\) · \(T_m = K i_a\)</td><td>\(\Omega/E_a = \dfrac{K}{(L_a s + R_a)(Js + D) + K^2}\) → 1차 \(\dfrac{b}{s+a}\)</td></tr>
@@ -808,5 +808,6 @@ m_disc = 1;  JL = 0.5*m_disc*r_disc^2;         % 원래 값으로 되돌린다</
 </main>
 </div>
 <script src="../assets/site.js" defer></script>
+<script src="assets/lecture.js" defer></script>
 </body>
 </html>

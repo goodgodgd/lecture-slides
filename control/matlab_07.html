@@ -87,7 +87,7 @@
     이 시스템에 제어기를 붙여 아래 두 사양을 만족시키는 것이 목표다.
   </p>
   <div class="tablewrap">
-  <table>
+  <table><caption>개루프 전달함수와 사양</caption>
     <tr><th>무엇</th><th>값</th><th>코드의 변수</th></tr>
     <tr><td>개루프 전달함수 \(G(s)H(s)\)</td><td>\(\dfrac{1}{(s+3)(s+5)(s+10)}\)</td><td><code>otf</code> (open-loop transfer function)</td></tr>
     <tr><td>최대초과(%OS)</td><td>20% 이하</td><td><code>os = 0.20</code></td></tr>
@@ -768,7 +768,7 @@ difference =
   <h2 id="summary">한 장 요약</h2>
   <p class="readme-first">왼쪽은 오늘 쓴 함수, 오른쪽은 그 함수가 설계 절차의 어느 단계인지다. 위에서 아래로 읽으면 설계 순서가 된다.</p>
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>이 회차 한 장 요약</caption>
     <tr><th>함수·코드</th><th>하는 일</th><th>설계 절차에서 쓰는 자리</th></tr>
     <tr><td><code>draw_overshoot_line</code> · <code>draw_peak_time_line</code> · <code>draw_settling_time_line</code></td><td>사양을 s 평면의 경계선으로 그리고 ζ·ω<sub>d</sub>·σ를 돌려준다 (6회에서 만든 함수)</td><td>(1) 목표 극점 정하기</td></tr>
     <tr><td><code>angle(evalfr(G, s0))</code></td><td>복소수 s<sub>0</sub>에서 G의 위상</td><td>(2) 비례 제어로 되는지 판정 (각도 조건)</td></tr>
@@ -863,5 +863,6 @@ S_auto =
 </main>
 </div>
 <script src="../assets/site.js" defer></script>
+<script src="assets/lecture.js" defer></script>
 </body>
 </html>

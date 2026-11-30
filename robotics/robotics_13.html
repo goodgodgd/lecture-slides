@@ -118,7 +118,7 @@
       <strong>360개짜리 라이다 배열을 정렬해 중앙값을 얻는 일</strong>을 1만 번 시켰다.
     </p>
     <div class="tablewrap">
-    <table>
+    <table><caption>라이다 360개 정렬 1만 번에 걸린 시간</caption>
       <tr><th>무엇으로</th><th>걸린 시간</th><th>비</th></tr>
       <tr><td>직접 짠 선택 정렬</td><td>364.9 ms</td><td>1배</td></tr>
       <tr><td><code>std::sort</code></td><td>20.8 ms</td><td><strong>17.6배 빠름</strong></td></tr>
@@ -293,7 +293,7 @@ int main()
   <h3>1-3 무엇이 문제인가</h3>
   <p>이 코드는 <strong>컴파일되고, 실행되고, 대체로 맞는 값을 낸다.</strong> 그래서 문제를 알아채기 어렵다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>직접 짠 최솟값 루프에서 걸리는 자리</caption>
     <tr><th>자리</th><th>무엇이 걸리나</th></tr>
     <tr><td><code>999.0f</code></td><td><strong>왜 999인가?</strong> 근거 없는 값이다. 라이다 최대 거리가 8 m인데 999가 나오면 그건 "못 찾았다"는 뜻인지 "999 m"인지 알 수 없다</td></tr>
     <tr><td><code>i &lt; raw.size()</code></td><td>인덱스를 직접 다루면 <strong>범위 실수가 들어갈 자리</strong>가 생긴다. <code>&lt;=</code>로 한 글자만 틀려도 배열 밖을 읽는다</td></tr>
@@ -421,7 +421,7 @@ int main()
 
   <h3>1-7 쓸 때 / 안 쓸 때</h3>
   <div class="tablewrap">
-  <table>
+  <table><caption>최솟값 찾기 — 쓸 때와 안 쓸 때</caption>
     <tr><th>이걸 쓴다</th><th>언제</th></tr>
     <tr><td><code>min_element</code></td><td><strong>기본값.</strong> 가장 작은 <em>값</em>이 필요할 때</td></tr>
     <tr><td><code>min_element</code> + <code>std::distance</code></td><td>가장 작은 값의 <strong>인덱스</strong>도 필요할 때 — 우리 프로젝트가 여기 해당한다</td></tr>
@@ -685,7 +685,7 @@ int main()
 <!-- /fullcode -->
 
   <div class="tablewrap">
-  <table>
+  <table><caption>이 코드에서 눈여겨볼 것</caption>
     <tr><th>이 코드에서 눈여겨볼 것</th><th>왜</th></tr>
     <tr><td><code>reserve</code></td><td>몇 개 들어올지 알면 미리 자리를 잡는다. 안 하면 담는 동안 여러 번 다시 자리를 옮긴다</td></tr>
     <tr><td><code>std::isfinite(r)</code></td><td>이것이 없으면 아래 함정에 그대로 걸린다</td></tr>
@@ -843,7 +843,7 @@ int main()
 
   <p class="readme-first">무엇을 먼저 볼지: <strong>마지막 두 줄</strong>이다. 같은 6개를 놓고 묻는 말이 다르면 답이 다르다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>출력 줄마다 어디를 보나</caption>
     <tr><th>출력 줄</th><th>어디를 보나</th></tr>
     <tr><td><code>find_if … = 0.42</code></td><td>조건에 맞는 <strong>첫 번째</strong>다. 여기서는 0.5보다 작은 것이 0.42 하나뿐이지만, 여럿이면 <strong>앞에 있는 것</strong>이 나온다</td></tr>
     <tr><td><code>all_of … 아니다</code></td><td>0.42는 1 m보다 크지 않다. <strong>하나만 어겨도 <code>all_of</code>는 거짓이다</strong></td></tr>
@@ -1107,7 +1107,7 @@ int main()
 
   <p class="readme-first">무엇을 먼저 볼지: <strong>세 번째 줄</strong>이다. 정렬을 아예 안 했는데 답은 같다.</p>
   <div class="tablewrap">
-  <table>
+  <table><caption>정렬 방법마다 차이가 나는 까닭</caption>
     <tr><th>무엇</th><th>왜 이렇게 차이가 나나</th></tr>
     <tr><td>직접 짠 선택 정렬</td><td>AI에게 "정렬을 직접 짜 줘"라고 하면 흔히 나오는 모양이다. 값 개수의 <strong>제곱</strong>에 비례해 느려진다</td></tr>
     <tr><td><code>std::sort</code></td><td>입력 모양에 따라 방법을 바꿔 가며 정렬한다. 사람이 급하게 짤 수 있는 코드가 아니다</td></tr>
@@ -1714,7 +1714,7 @@ int main()
   <h2 id="summary">한 장 요약 — 학기가 끝나도 이 표만 남으면 된다</h2>
   <p class="readme-first">무엇을 먼저 볼지: <strong>가운데 「이 for문이 보이면」 열</strong>만 읽어도 판단이 선다. 왼쪽 이름은 외우지 않아도 된다.</p>
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>이 회차 한 장 요약</caption>
     <tr><th>이걸 쓴다</th><th>이 for문이 보이면 바꾼다</th><th>수준</th></tr>
     <tr><td><code>std::min_element</code> / <code>max_element</code></td><td>가장 작은(큰) 것을 찾는 루프</td><td><span class="badge b-lv">[요구]</span></td></tr>
     <tr><td><code>std::count_if</code></td><td>조건에 맞는 것의 개수를 세는 루프</td><td><span class="badge b-lv">[요구]</span></td></tr>
@@ -1736,7 +1736,7 @@ int main()
   <!-- ── 프롬프트 모음 ── -->
   <h2 id="prompts">🤖 오늘 나온 프롬프트 모음 <span class="badge b-green">🟢 맡긴다</span></h2>
   <div class="tablewrap">
-  <table>
+  <table><caption>오늘 나온 프롬프트 모음</caption>
     <tr><th>이럴 때</th><th>이렇게 말한다</th></tr>
     <tr><td>루프가 보일 때</td><td>"이 for문을 표준 알고리즘으로 바꿀 수 있으면 바꿔 줘. 못 바꾸면 왜 못 바꾸는지 알려 줘."</td></tr>
     <tr><td>숫자가 박혀 있을 때</td><td>"코드에 박힌 숫자를 메시지 필드나 파라미터로 빼 줘."</td></tr>
@@ -1770,7 +1770,7 @@ int main()
     <summary>오늘 안 나온 알고리즘 중 이 과목에서 쓸 만한 것 다섯 개</summary>
     <p>전부 <code>&lt;algorithm&gt;</code>에 있고, 쓰는 모양은 오늘 것과 같다.</p>
     <div class="tablewrap">
-    <table>
+    <table><caption>이 과목에서 쓸 만한 알고리즘 다섯 개</caption>
       <tr><th>이름</th><th>무엇을 하나</th><th>어디에 쓰나</th></tr>
       <tr><td><code>std::clamp(v, lo, hi)</code></td><td>값을 <code>lo</code>~<code>hi</code> 사이로 눌러 준다</td><td>속도 명령이 한계를 넘지 않게 할 때. 26회에서 쓴다</td></tr>
       <tr><td><code>std::minmax_element</code></td><td>최소와 최대를 <strong>한 번에</strong> 찾는다</td><td>두 번 돌 일을 한 번에</td></tr>
@@ -1836,5 +1836,6 @@ const auto it = std::min_element(ranges.begin(), ranges.begin() + 30);</code></p
 </div>
 
 <script src="../assets/site.js" defer></script>
+<script src="assets/lecture.js" defer></script>
 </body>
 </html>

@@ -126,12 +126,12 @@ axis([-10 2 -6 6])</code></pre>
     극점까지의 거리는 \(\sqrt{\sigma^2 + \omega_d^2} = \omega_n\)이고, 음의 실수축과 이루는 각 \(\theta\)는 \(\cos\theta = \sigma/\omega_n = \zeta\)를 만족한다.
     부족제동(\(0<\zeta<1\))일 때 단위계단응답을 역라플라스 변환하면 다음과 같다(4회).
   </p>
-  $$
+  <div class="eq" id="eq-yt">$$
   y(t) = 1 - e^{-\sigma t}\left(\cos\omega_d t + \frac{\sigma}{\omega_d}\sin\omega_d t\right)
-  $$
+  $$</div>
 
   <h3 id="s2-tp">2-1 첨두시간 \(T_p\)</h3>
-  <p>최댓값은 기울기가 0인 곳에 있다. 위 식을 미분해 정리하면 \(\cos\) 항이 지워지고 \(\sin\) 하나만 남는다.</p>
+  <p>최댓값은 기울기가 0인 곳에 있다. <a class="ref" href="#eq-yt"></a>의 \(y(t)\)를 미분해 정리하면 \(\cos\) 항이 지워지고 \(\sin\) 하나만 남는다.</p>
   $$
   \dot y(t) = e^{-\sigma t}\,\frac{\sigma^2 + \omega_d^2}{\omega_d}\,\sin\omega_d t = e^{-\sigma t}\,\frac{\omega_n^2}{\omega_d}\,\sin\omega_d t
   $$
@@ -500,7 +500,7 @@ fprintf('그 사이가 끊기지 않았나: %d\n', all(pass(Kfine &gt;= min(K_ok
   </div>
 
   <div class="tablewrap">
-  <table>
+  <table><caption>사양을 만족하는 K의 범위 — 두 방법</caption>
     <tr><th></th><th>\(K_{\min}\)</th><th>\(K_{\max}\)</th><th>무엇이 끝을 정했나</th></tr>
     <tr><td>우세극점 근사 (⑤절)</td><td>8.66</td><td>36.68</td><td>\(\omega_d\) 경계 · \(\zeta\) 경계</td></tr>
     <tr><td><strong>실제 계단응답</strong></td><td><strong>5.75</strong></td><td><strong>14.50</strong></td><td>실제 첨두시간 · 실제 최대초과</td></tr>
@@ -588,7 +588,7 @@ K = 36.68 | 셋째 극점 -3.762 | %OS 예측 19.98 / 실제 29.85 | Tp 예측 0
   <h2 id="summary">한 장 요약</h2>
   <p class="readme-first">가운데 열의 식 셋이 사양을 극점 위치로 바꾸는 전부다.</p>
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>이 회차 한 장 요약</caption>
     <tr><th>사양</th><th>극점 조건</th><th>s 평면의 경계</th><th>그리는 함수</th></tr>
     <tr><td>첨두시간 \(T_p \le 1.5\) s</td><td>\(\omega_d \ge \pi / T_p = 2.0944\)</td><td>수평선 \(\mathrm{Im}\,s = \pm\omega_d\) 바깥</td><td><code>draw_peak_time_line</code></td></tr>
     <tr><td>최대초과 %OS \(\le 20\%\)</td><td>\(\zeta \ge 0.4559\)</td><td>음의 실수축에서 \(\theta = 62.87^\circ\) 인 두 직선 안쪽</td><td><code>draw_overshoot_line</code></td></tr>
@@ -629,5 +629,6 @@ K = 36.68 | 셋째 극점 -3.762 | %OS 예측 19.98 / 실제 29.85 | Tp 예측 0
 </main>
 </div>
 <script src="../assets/site.js" defer></script>
+<script src="assets/lecture.js" defer></script>
 </body>
 </html>

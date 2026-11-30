@@ -30,7 +30,6 @@
 
 <nav class="toc">
   <div class="toc-title">이 회차 목차</div>
-  <a href="#summary">한 장 요약 — 알 수 있는 것과 없는 것</a>
   <a href="#constraint">① 대응점 하나가 주는 제약</a>
   <a href="#constraint" class="sub">1-1 에피폴라 제약을 유도한다</a>
   <a href="#EF">② E와 F의 성질</a>
@@ -48,6 +47,7 @@
   <a href="#prompt">🤖 의뢰서 — 두 시점 재구성</a>
   <a href="#verify">🧪 맞는지 어떻게 아나 — 사다리 3단</a>
   <a href="#draw">🎨 이 회차의 그림</a>
+  <a href="#summary">한 장 요약 — 알 수 있는 것과 없는 것</a>
   <a href="#check">✅ 오늘의 점검</a>
   <a href="#more">조금 더 알아두면</a>
 </nav>
@@ -78,36 +78,6 @@
     그리고 그 하나가 이 강의에 IMU가 들어오는 이유다.
   </p>
 
-  <h2 id="summary">한 장 요약 — 영상 두 장으로 알 수 있는 것과 없는 것 <span class="badge b-lv">학기 내내 본다</span></h2>
-
-  <div class="tablewrap">
-  <table class="summary-table">
-    <tr><th style="width:30%">무엇</th><th>알 수 있나</th><th>왜</th></tr>
-    <tr><td>두 카메라의 <strong>상대 회전</strong> \(R\)</td><td><strong>안다</strong></td>
-      <td>대응점 다섯 쌍이면 결정된다 (③절)</td></tr>
-    <tr><td>두 카메라의 <strong>이동 방향</strong> \(\mathbf{t}/\lVert\mathbf{t}\rVert\)</td><td><strong>안다</strong></td>
-      <td>같이 나온다</td></tr>
-    <tr><td>두 카메라 사이 <strong>거리</strong> \(\lVert\mathbf{t}\rVert\)</td><td><strong class="mono">모른다</strong></td>
-      <td>⑤절. <strong>영상만으로는 원리적으로 불가능하다</strong></td></tr>
-    <tr><td>3차원 점의 <strong>모양</strong> (점들의 상대 배치)</td><td><strong>안다</strong></td>
-      <td>⑥절 삼각측량</td></tr>
-    <tr><td>3차원 점까지의 <strong>실제 거리</strong></td><td><strong class="mono">모른다</strong></td>
-      <td>위와 같은 이유. <strong>모양은 맞고 배율만 모른다</strong></td></tr>
-    <tr><td>모양이 <strong>얼마나 정확한가</strong></td><td>계산할 수 있다</td>
-      <td>⑦절. <strong>기선이 짧으면 크게 흔들린다</strong></td></tr>
-    <tr><td><strong>제자리에서 돌기만 했을 때</strong></td><td><strong class="mono">아무것도 못 한다</strong></td>
-      <td>⑧절. 삼각측량이 원리적으로 불가능하다</td></tr>
-  </table>
-  </div>
-
-  <div class="interp">
-    <strong>해석:</strong> 「모른다」가 세 줄인데 <strong>위의 둘은 같은 하나</strong>다.
-    거리를 모르니 점까지의 거리도 모른다. <strong>배율 하나가 통째로 빠져 있는 상태</strong>이고,
-    이것을 스케일 모호성이라고 한다.
-    마지막 줄은 성격이 다르다 — <strong>배율이 아니라 아예 풀 수 없는 상황</strong>이고,
-    실제 데이터에서 실제로 자주 생긴다.
-  </div>
-
   <h2 id="constraint">① 대응점 하나가 주는 제약</h2>
 
   <p>
@@ -116,7 +86,7 @@
     <strong>그 광선 위의 후보들이 두 번째 영상에서 어디에 찍힐지</strong>는 계산할 수 있다.
   </p>
 
-  <figure>
+  <figure id="fig-epipolar">
     <img src="assets/img/05_epipolar.png"
          alt="두 카메라가 기선으로 이어져 있고, 첫 카메라에서 나온 하나의 광선 위에 여러 깊이 후보가 놓여 있다. 각 후보가 두 번째 카메라의 이미지 평면 위 한 직선에 찍히는 모습이 그려져 있다">
     <figcaption>깊이 후보들이 두 번째 영상에서 <strong>한 직선 위에</strong> 찍힌다.
@@ -241,7 +211,7 @@
         반대로 묶으면 영상 1에서의 에피폴라 선이 나온다 — \(\boldsymbol\ell_1 = E^\top\mathbf{x}_2\).
         <br><br>
         <strong>그럼 3차원 직선은 어디 갔나.</strong> 영상 1의 픽셀 하나가 정하는 3차원 광선은
-        위 그림에 그려진 그것이고, \(\boldsymbol\ell_2\)는 <strong>그 광선을 영상 2에 투영한 결과</strong>다.
+        <a class="ref" href="#fig-epipolar"></a>에 그려진 그것이고, \(\boldsymbol\ell_2\)는 <strong>그 광선을 영상 2에 투영한 결과</strong>다.
         3차원 직선은 애초에 숫자 셋으로 적을 수 없다 — <strong>자유도가 4</strong>다.
         <strong>여기서는 「대응점이 있을 수 있는 자리」를 2차원에서 1차원으로 줄이는 데 썼다.</strong></dd>
       <dt>에피폴 (epipole) \(\mathbf{e}_1, \mathbf{e}_2\) — <strong>3×1 동차좌표 점</strong></dt>
@@ -271,7 +241,7 @@
   <h2 id="EF">② E와 F의 성질 — 자유도 5가 오늘의 핵심 숫자</h2>
 
   <div class="tablewrap">
-  <table class="summary-table">
+  <table id="tab-ef-props" class="summary-table"><caption>\(E\)와 \(F\)의 성질</caption>
     <tr><th style="width:22%">성질</th><th>\(E\) (정규화 좌표)</th><th>\(F\) (픽셀 좌표)</th></tr>
     <tr><td>크기</td><td>3×3</td><td>3×3</td></tr>
     <tr><td><strong>자유도</strong></td><td><strong>5</strong> — 회전 3 + 이동 방향 2</td><td><strong>7</strong> — 내부 파라미터를 모르므로 둘 더</td></tr>
@@ -285,7 +255,7 @@
   <h3>2-1 왜 특이값 둘이 같고 하나가 0인가 — \(E\)의 정의에서 바로 나온다</h3>
 
   <p>
-    위 표의 「랭크 2」와 「특이값 \((\sigma, \sigma, 0)\)」은 외워 둘 사실이 아니다.
+    <a class="ref" href="#tab-ef-props"></a>의 「랭크 2」와 「특이값 \((\sigma, \sigma, 0)\)」은 외워 둘 사실이 아니다.
     \(E = [\mathbf{t}]_\times R\)에 <strong>\(EE^\top\)을 계산해 보면 셋 다 떨어져 나온다.</strong>
     \(R\)이 직교행렬이라 \(RR^\top = I\)로 <strong>회전이 통째로 사라지는 것</strong>이 출발점이다.
   </p>
@@ -729,13 +699,13 @@ x2ᵀ E x1      = -1.735e-18                   ← 정답 대응점에서 0이�
   $$
 
   <p>
-    <strong>\(s\)가 지수에 들어 있다</strong>는 것이 아래 표의 전부다.
+    <strong>\(s\)가 지수에 들어 있다</strong>는 것이 <a class="ref" href="#tab-ransac-iter"></a>의 전부다.
     표는 \(p = 99\,\%\)로 놓고 계산한 값이다
     (<span class="mono">vision-slam/src/epipolar_numbers.py</span>).
   </p>
 
   <div class="tablewrap">
-  <table class="summary-table">
+  <table id="tab-ransac-iter" class="summary-table"><caption>인라이어 비율에 따른 RANSAC 반복 횟수</caption>
     <tr><th>인라이어 비율</th><th>5점 (\(s=5\))</th><th>8점 (\(s=8\))</th><th>배수</th></tr>
     <tr><td>80 %</td><td>12회</td><td>25회</td><td>2.2배</td></tr>
     <tr><td>60 %</td><td>57회</td><td>272회</td><td>4.8배</td></tr>
@@ -917,7 +887,7 @@ x2ᵀ E x1      = -1.735e-18                   ← 정답 대응점에서 0이�
       \(\mathbf{t} = -\mathbf{u}_3\)인 두 조합은 부호가 한 번 더 뒤집혀 결과가 서로 바뀐다.
     </p>
     <div class="tablewrap">
-    <table class="summary-table">
+    <table class="summary-table"><caption>\(\mathbf{t}\)와 \(R\)의 조합별로 나오는 \(\pm E\)</caption>
       <tr><th style="width:24%">\(\mathbf{t}\)</th><th>\(R = UW^\top V^\top\)</th><th>\(R = UWV^\top\)</th></tr>
       <tr><td>\(+\mathbf{u}_3\)</td><td>\([\mathbf{t}]_\times R = +E\)</td><td>\(-E\)</td></tr>
       <tr><td>\(-\mathbf{u}_3\)</td><td>\(-E\)</td><td>\(+E\)</td></tr>
@@ -1248,7 +1218,7 @@ x2ᵀ E x1      = -1.735e-18                   ← 정답 대응점에서 0이�
   </div>
 
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>중점법과 DLT 비교</caption>
     <tr><th style="width:18%"></th><th>중점법</th><th>DLT</th></tr>
     <tr><td>무엇을 최소화</td><td>3차원에서 두 직선까지의 거리</td><td>대수적 오차 (기하적 의미가 약하다)</td></tr>
     <tr><td>영상 개수</td><td><strong>둘</strong>일 때 간단하다</td><td><strong>셋 이상으로 바로 늘어난다</strong> — 행이 늘 뿐</td></tr>
@@ -1409,7 +1379,7 @@ x2ᵀ E x1      = -1.735e-18                   ← 정답 대응점에서 0이�
   </p>
 
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>깊이와 기선에 따른 깊이 오차 \(\sigma_Z\)</caption>
     <tr><th>깊이 \(Z\)</th><th>기선 5 cm</th><th>10 cm</th><th>20 cm</th><th>40 cm</th></tr>
     <tr><td>2 m</td><td>0.17 m</td><td>0.09 m</td><td>0.04 m</td><td>0.02 m</td></tr>
     <tr><td><strong>3 m</strong></td><td><strong>0.39 m</strong></td><td>0.20 m</td><td><strong>0.10 m</strong></td><td>0.05 m</td></tr>
@@ -1438,7 +1408,7 @@ x2ᵀ E x1      = -1.735e-18                   ← 정답 대응점에서 0이�
   </figure>
 
   <p>
-    아래 표에는 <strong>시차 각도</strong>를 같이 적었다.
+    <a class="ref" href="#tab-parallax-angle"></a>에는 <strong>시차 각도</strong>를 같이 적었다.
     기선 \(B\)의 두 끝에서 깊이 \(Z\)의 점을 볼 때 <strong>두 광선이 벌어지는 각</strong>이고,
     이등변삼각형을 반으로 자른 직각삼각형에서 바로 나온다 — 밑변이 \(B/2\), 높이가 \(Z\)다.
   </p>
@@ -1455,7 +1425,7 @@ x2ᵀ E x1      = -1.735e-18                   ← 정답 대응점에서 0이�
     ⑥절에서 \(M^\top M\)이 특이해진다고 한 자리가 숫자로는 이렇게 보인다.
   </p>
   <div class="tablewrap">
-  <table class="summary-table">
+  <table id="tab-parallax-angle" class="summary-table"><caption>기선별 시차 각도와 깊이 오차 (깊이 3 m)</caption>
     <tr><th>기선</th><th>시차 각도 (깊이 3 m)</th><th>\(\sigma_Z\)</th><th>그때까지 걸리는 시간</th></tr>
     <tr><td><strong>2 cm</strong> (연속 두 프레임)</td><td><strong>0.38°</strong></td><td><strong>0.98 m</strong></td><td>0.05초</td></tr>
     <tr><td>5 cm</td><td>0.95°</td><td>0.39 m</td><td>0.12초</td></tr>
@@ -1482,7 +1452,7 @@ x2ᵀ E x1      = -1.735e-18                   ← 정답 대응점에서 0이�
     <p class="boxtitle">임계값은 사람이 정한다 🔴</p>
     <p style="margin:0">
       「시차가 얼마 이상이면 만든다」의 <strong>그 값을 정하는 것이 사람이 하는 일</strong>이다.
-      위 표를 보고 <strong>「이 프로젝트에서 받아들일 수 있는 깊이 오차」</strong>를 먼저 정하면
+      <a class="ref" href="#tab-parallax-angle"></a>에서 <strong>「이 프로젝트에서 받아들일 수 있는 깊이 오차」</strong>를 먼저 정하면
       임계값이 거기서 따라 나온다. 예를 들어 <strong>0.1 m를 기준으로 잡으면 시차 3.8°</strong>다.
       <strong>설계문서에 「임계값 3.8°, 근거는 깊이 3 m에서 σ_Z = 0.1 m」라고 적는 것</strong>이
       이 강의가 요구하는 형태다. 숫자만 적고 근거가 없으면 절반이다.
@@ -1497,7 +1467,7 @@ x2ᵀ E x1      = -1.735e-18                   ← 정답 대응점에서 0이�
   </p>
 
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>두 가지 퇴화 상황과 알아보는 법</caption>
     <tr><th style="width:20%">상황</th><th>무엇이 깨지나</th><th>어떻게 알아보나</th><th>어떻게 하나</th></tr>
     <tr><td><strong>제자리 회전</strong><br>(기선 ≈ 0)</td>
       <td>\(\mathbf{t} \to 0\)이라 \(E = [\mathbf{t}]_\times R \to 0\).
@@ -1732,7 +1702,7 @@ x2ᵀ E x1      = -1.735e-18                   ← 정답 대응점에서 0이�
   </p>
 
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>사다리 3단까지의 시험과 통과 기준</caption>
     <tr><th style="width:8%">단</th><th>시험</th><th>통과 기준</th><th>여기서 걸리는 것</th></tr>
     <tr><td>1</td><td>\(\mathbf{x}_2^\top E \mathbf{x}_1 = 0\)이 정답 대응점에서 성립하는가</td>
       <td><span class="mono">&lt; 1e-12</span></td><td>\(E\)의 정의, 좌표계 방향</td></tr>
@@ -1775,6 +1745,37 @@ x2ᵀ E x1      = -1.735e-18                   ← 정답 대응점에서 0이�
     맞으면 「기선이 짧으면 깊이가 흔들린다」가 <strong>식과 그림 양쪽에서 확인된 것</strong>이다.
     학기 중에 삼각측량이 이상할 때 <strong>제일 먼저 여는 그림</strong>이 된다.
   </p>
+
+  <h2 id="summary">한 장 요약 — 영상 두 장으로 알 수 있는 것과 없는 것 <span class="badge b-lv">학기 내내 본다</span></h2>
+
+  <div class="tablewrap">
+  <table class="summary-table"><caption>영상 두 장으로 알 수 있는 것과 없는 것</caption>
+    <tr><th style="width:30%">무엇</th><th>알 수 있나</th><th>왜</th></tr>
+    <tr><td>두 카메라의 <strong>상대 회전</strong> \(R\)</td><td><strong>안다</strong></td>
+      <td>대응점 다섯 쌍이면 결정된다 (③절)</td></tr>
+    <tr><td>두 카메라의 <strong>이동 방향</strong> \(\mathbf{t}/\lVert\mathbf{t}\rVert\)</td><td><strong>안다</strong></td>
+      <td>같이 나온다</td></tr>
+    <tr><td>두 카메라 사이 <strong>거리</strong> \(\lVert\mathbf{t}\rVert\)</td><td><strong class="mono">모른다</strong></td>
+      <td>⑤절. <strong>영상만으로는 원리적으로 불가능하다</strong></td></tr>
+    <tr><td>3차원 점의 <strong>모양</strong> (점들의 상대 배치)</td><td><strong>안다</strong></td>
+      <td>⑥절 삼각측량</td></tr>
+    <tr><td>3차원 점까지의 <strong>실제 거리</strong></td><td><strong class="mono">모른다</strong></td>
+      <td>위와 같은 이유. <strong>모양은 맞고 배율만 모른다</strong></td></tr>
+    <tr><td>모양이 <strong>얼마나 정확한가</strong></td><td>계산할 수 있다</td>
+      <td>⑦절. <strong>기선이 짧으면 크게 흔들린다</strong></td></tr>
+    <tr><td><strong>제자리에서 돌기만 했을 때</strong></td><td><strong class="mono">아무것도 못 한다</strong></td>
+      <td>⑧절. 삼각측량이 원리적으로 불가능하다</td></tr>
+  </table>
+  </div>
+
+  <div class="interp">
+    <strong>해석:</strong> 「모른다」가 세 줄인데 <strong>위의 둘은 같은 하나</strong>다.
+    거리를 모르니 점까지의 거리도 모른다. <strong>배율 하나가 통째로 빠져 있는 상태</strong>이고,
+    이것을 스케일 모호성이라고 한다.
+    마지막 줄은 성격이 다르다 — <strong>배율이 아니라 아예 풀 수 없는 상황</strong>이고,
+    실제 데이터에서 실제로 자주 생긴다.
+  </div>
+
 
   <h2 id="check">✅ 오늘의 점검</h2>
   <ul class="check">
@@ -1843,7 +1844,7 @@ x2ᵀ E x1      = -1.735e-18                   ← 정답 대응점에서 0이�
       다섯 회차 동안 만든 것을 세어 보면 이렇다.
     </p>
     <div class="tablewrap">
-    <table>
+    <table><caption>1부 다섯 회차에서 손에 남은 것</caption>
       <tr><th>회</th><th>손에 남은 것</th><th>어느 시험을 통과했나</th></tr>
       <tr><td>1~2</td><td>데이터셋 로더, <span class="mono">conventions.md</span></td><td>1단 항등식</td></tr>
       <tr><td>3</td><td>회전 유틸과 <strong>수치 야코비안 대조 도구</strong></td><td>2단</td></tr>
@@ -1876,5 +1877,6 @@ x2ᵀ E x1      = -1.735e-18                   ← 정답 대응점에서 0이�
 
 </div>
 <script src="../assets/site.js" defer></script>
+<script src="assets/lecture.js" defer></script>
 </body>
 </html>

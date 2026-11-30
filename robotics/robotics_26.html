@@ -90,10 +90,10 @@
        →  가장 큰 틈  이웃한 두 점 사이가 가장 크게 벌어진 곳의 가운데      (③절)
        →  /cmd_vel    그 가운데 쪽으로 돈다                               (④절)</code></pre>
   <p>
-    아래 그림이 그 과정이다. 기말 프로젝트의 트랙처럼 콘을 20cm 간격으로 세우고 두 줄 사이를 40cm로 둔 S자 트랙에서, 로봇이 첫 번째 왼쪽 굽이에 들어선 자리다. 콘의 지름은 10cm로 잡았다.
+    <a class="ref" href="#fig-gap"></a>에 그 과정을 그렸다. 기말 프로젝트의 트랙처럼 콘을 20cm 간격으로 세우고 두 줄 사이를 40cm로 둔 S자 트랙에서, 로봇이 첫 번째 왼쪽 굽이에 들어선 자리다. 콘의 지름은 10cm로 잡았다.
     콘의 자리를 정해 두고 그 자리의 라이다가 볼 점을 계산해서 그렸다. <strong>위쪽이 로봇의 앞(x)</strong>, 왼쪽이 로봇의 왼쪽(y)이다. 주황 콘이 왼쪽 줄, 파란 콘이 오른쪽 줄이다.
   </p>
-  <figure>
+  <figure id="fig-gap">
     <img src="assets/img/26_gap.png" width="620"
          alt="왼쪽으로 굽는 길에서 로봇 둘레에 주황 콘(왼쪽 줄)과 파란 콘(오른쪽 줄)이 있고, 로봇 앞쪽에 반지름 50cm의 파란 점선 반원이 있다. 반원 안의 점만 검은 점으로 남았다. 같은 줄 콘 사이에 13·19·22cm짜리 주황 점선 틈이, 왼쪽 콘과 오른쪽 줄의 앞 콘 사이에 31cm짜리 빨간 실선 틈이 있고, 빨간 틈의 가운데에 별이 있으며 로봇에서 별로 화살표가 나 있다. 틀어진 각 +14도">
     <figcaption>점 109개 가운데 앞쪽 반·50cm 안의 40개만 남겼다(검은 점). 이웃한 두 점이 10cm보다 벌어진 틈은 넷 — 같은 줄 콘 사이의 13·19·22cm와 두 줄 사이의 31cm다.
@@ -176,7 +176,7 @@
     틈은 두 가지 가운데 하나를 보고 있다.
   </p>
   <div class="tablewrap">
-  <table>
+  <table><caption>틈이 보는 것 두 가지</caption>
     <tr><th>틈이 보는 것</th><th>양 끝의 두 점</th><th>그림에서</th></tr>
     <tr><td><strong>같은 줄의 콘 사이</strong></td><td>한 줄에서 이웃한 두 콘</td><td>13cm · 19cm · 22cm</td></tr>
     <tr><td><strong>앞으로 열린 길</strong></td><td>오른쪽 줄의 콘과 왼쪽 줄의 콘</td><td>왼쪽 콘과 오른쪽 줄의 앞 콘 사이의 31cm</td></tr>
@@ -431,7 +431,7 @@ int main(int argc, char ** argv)
     이 코드가 여러분의 트랙에서 바로 잘 달릴까? 그렇지 않을 가능성이 크다. 콘의 크기, 간격, 길 폭, 바닥, 로봇의 속도가 다 다르기 때문이다. 손댈 자리는 숫자 네 개와 규칙이다.
   </p>
   <div class="tablewrap">
-  <table>
+  <table><caption>실험하며 맞출 숫자 네 개</caption>
     <tr><th>숫자</th><th>처음 값</th><th>무엇에 맞추나</th><th>틀렸을 때 보이는 것</th></tr>
     <tr><td><code>look_distance_</code></td><td>0.50 m</td><td>길 폭과 콘 간격 (아래)</td><td>짧으면 콘이 안 보이는 순간이 생겨 곧장 가 버리고, 길면 굽은 길 너머의 콘이나 트랙 밖 물체가 끼어든다</td></tr>
     <tr><td><code>min_gap_</code></td><td>0.10 m</td><td>한 콘 위의 점 간격(1.5cm)보다 넓게</td><td>너무 작으면 콘 하나에 틈이 생기고, 30cm 가까이 크면 길도 틈으로 못 찾는다. 같은 줄의 콘 사이(10cm 안팎)가 틈으로 잡히든 안 잡히든 가장 큰 틈은 대체로 길이다</td></tr>
@@ -537,7 +537,7 @@ $ ros2 bag record -o ~/bags/run1 --topics /scan /cmd_vel</code></pre>
 $ ros2 bag play ~/bags/run1 --topics /scan --rate 0.5</code></pre>
   </div>
   <div class="tablewrap">
-  <table>
+  <table><caption>ros2 bag play 옵션</caption>
     <tr><th>옵션</th><th>무엇을 하나</th><th>왜</th></tr>
     <tr><td><code>--topics /scan</code></td><td>담긴 토픽 가운데 <code>/scan</code>만 다시 발행한다</td><td>그날의 <code>/cmd_vel</code>까지 다시 내보내면 지금 노드가 보내는 명령과 섞인다. 보고 싶은 것은 <strong>지금 코드의 판단</strong>이다</td></tr>
     <tr><td><code>--rate 0.5</code></td><td>절반 빠르기로 다시 발행한다</td><td>스캔마다 한 줄이면 1초에 10줄이 지나간다. 느리게 하면 읽을 수 있다</td></tr>
@@ -554,7 +554,7 @@ $ ros2 bag play ~/bags/run1 --topics /scan --rate 0.5</code></pre>
     문제의 순간에 로그는 무엇을 말하고 있을까? 증상은 대체로 두 가지로 모인다 — <strong>돌아야 할 때 안 돌았다</strong>, <strong>곧장 가야 할 때 돌았다.</strong>
   </p>
   <div class="tablewrap">
-  <table>
+  <table><caption>증상과 로그로 원인 찾기</caption>
     <tr><th>증상</th><th>그 순간의 로그</th><th>의심할 곳</th></tr>
     <tr><td rowspan="3">돌아야 할 때<br>안 돌았다</td><td>「틈이 없다」</td><td>50cm 안에 콘이 하나뿐이거나 없었다 — <code>look_distance_</code> (⑤절)</td></tr>
     <tr><td>틈은 찾았는데 틀어진 각이 작다</td><td>엉뚱한 틈이 가장 컸다 — 트랙 밖의 물체, 다음 굽이의 콘. rviz2로 그 장의 점을 본다</td></tr>
@@ -648,5 +648,6 @@ $ ros2 bag play ~/bags/run1 --topics /scan --rate 0.5</code></pre>
 </div>
 
 <script src="../assets/site.js" defer></script>
+<script src="assets/lecture.js" defer></script>
 </body>
 </html>

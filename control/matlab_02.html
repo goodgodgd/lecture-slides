@@ -845,7 +845,7 @@ ans =
   </p>
 
   <div class="tablewrap">
-  <table>
+  <table><caption>행렬 연산과 원소별 연산</caption>
     <tr><th>연산</th><th>행렬 연산 (선형대수)</th><th>원소별 연산 (점이 붙는다)</th></tr>
     <tr><td>곱</td><td><code>A * B</code> — A의 열 수 = B의 행 수여야 한다</td><td><code>A .* B</code> — 크기가 같아야 한다</td></tr>
     <tr><td>나눗셈</td><td><code>A / B</code> = \(AB^{-1}\), <code>A \ B</code> = \(A^{-1}B\)</td><td><code>A ./ B</code></td></tr>
@@ -1243,7 +1243,7 @@ fprintf('작은 값은 %e 로, 이름은 %s 로\n', 0.000123, 'MATLAB')</code></
 <!-- /mcode -->
 
   <div class="tablewrap">
-  <table>
+  <table><caption>fprintf 서식</caption>
     <tr><th>서식</th><th>뜻</th><th>위 출력에서</th></tr>
     <tr><td><code>%.4f</code></td><td>소수점 아래 4자리 실수</td><td><code>-1.0000</code>, <code>2.0000</code></td></tr>
     <tr><td><code>%d</code></td><td>정수</td><td><code>2</code></td></tr>
@@ -1396,7 +1396,7 @@ fprintf('2*zeta*wn = %.4f (계수 2.3), wn^2 = %.4f (계수 5.4)\n', 2*zeta*wn, 
   <h2 id="summary">한 장 요약</h2>
   <p class="readme-first">가운데 열은 문법, 오른쪽 열은 그 문법을 4회 이후 어디서 다시 만나는지다.</p>
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>이 회차 한 장 요약</caption>
     <tr><th>문법 · 함수</th><th>하는 일</th><th>제어공학에서 쓰는 자리</th></tr>
     <tr><td><code>+ - * / \ ^</code></td><td>산술 연산. 행렬에 쓰면 <strong>행렬 연산</strong></td><td>전달함수끼리 곱하기(직렬 연결), 연립방정식 풀기</td></tr>
     <tr><td><code>.*  ./  .^</code></td><td><strong>원소별 연산</strong></td><td>시간 벡터 <code>t</code>로 응답 식 \(y(t)\)를 계산할 때</td></tr>
@@ -1457,5 +1457,6 @@ fprintf('2*zeta*wn = %.4f (계수 2.3), wn^2 = %.4f (계수 5.4)\n', 2*zeta*wn, 
 </main>
 </div>
 <script src="../assets/site.js" defer></script>
+<script src="assets/lecture.js" defer></script>
 </body>
 </html>

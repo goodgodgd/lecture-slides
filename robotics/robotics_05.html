@@ -98,7 +98,7 @@
   </p>
 
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>커밋과 갈래의 크기</caption>
     <tr><th></th><th>크기</th><th>무엇을 담나</th><th>끝났다는 기준</th></tr>
     <tr><td><strong>커밋</strong></td><td>작다 (몇 줄 ~ 파일 몇 개)</td>
         <td>한 가지 변경 — 함수 하나, 오타 하나</td>
@@ -453,7 +453,7 @@ $ git log --oneline --graph --all
   <p class="readme-first">무엇을 먼저 볼지: <strong>맨 왼쪽 열</strong>이다. 상황이 정해지면 나머지는 따라온다.</p>
 
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>상황별로 고르는 방법</caption>
     <tr><th>이런 상황이면</th><th>이걸 쓴다</th><th>왜</th></tr>
     <tr>
       <td><code>main</code>이 안 움직였다</td>
@@ -795,7 +795,7 @@ To https://github.com/내계정/sch-robotics.git
   </p>
 
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>PR을 만드는 순서</caption>
     <tr><th>순서</th><th>무엇을 하나</th><th>내가 확인하는 것 ✅</th></tr>
     <tr><td>(1)</td><td>갈래를 서버에 올린다 — <code>git push -u origin feature/greet</code></td><td><code>[new branch]</code> 줄이 나왔나</td></tr>
     <tr><td>(2)</td><td>GitHub 저장소 화면을 새로 고친다</td><td><strong>노란 띠에 방금 올린 갈래 이름</strong>과 <code>Compare &amp; pull request</code> 단추가 보이나</td></tr>
@@ -822,7 +822,7 @@ To https://github.com/내계정/sch-robotics.git
   </p>
 
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>PR 설명 다섯 줄</caption>
     <tr><th>줄</th><th>무엇을 쓰나</th><th>예</th></tr>
     <tr><td><strong>무엇을</strong></td><td>이 갈래가 한 일 한 줄</td><td>인사말을 만드는 <code>greet</code> 함수를 따로 뺐다</td></tr>
     <tr><td><strong>왜</strong></td><td>그렇게 한 이유</td><td>인사말 모양을 여러 곳에서 쓰게 될 것 같아서</td></tr>
@@ -955,7 +955,7 @@ $ git branch
   <p class="readme-first">무엇을 먼저 볼지: <strong>맨 아래 두 줄</strong>이다. 나머지 다섯은 손에 붙으면 끝이지만 그 둘은 매번 새로 판단한다.</p>
 
   <div class="tablewrap">
-  <table class="summary-table">
+  <table class="summary-table"><caption>이 회차 한 장 요약</caption>
     <tr><th>내가 하고 싶은 것</th><th>그때 이걸 친다</th><th>수준</th></tr>
     <tr><td>지금 어느 갈래에 서 있나 / 갈래가 뭐가 있나</td><td><code>git branch</code></td><td><span class="badge b-lv">[요구]</span></td></tr>
     <tr><td>새 갈래를 만들고 <strong>그리로 옮긴다</strong></td><td><code>git switch -c 이름</code></td><td><span class="badge b-lv">[요구]</span></td></tr>
@@ -1066,7 +1066,7 @@ $ git merge origin/main                # 보고 나서 합친다</code></pre>
       틀린 것은 아니지만 <strong>기록이 지저분해진다.</strong> git에게 알려 주면서 옮기는 명령이 따로 있다.
     </p>
     <div class="tablewrap">
-    <table>
+    <table><caption>git으로 파일을 옮기는 명령</caption>
       <tr><th>이럴 때</th><th>이걸 친다</th><th>리눅스 명령과 다른 점</th></tr>
       <tr><td>이름을 바꾼다</td><td><code>git mv 옛이름 새이름</code></td><td>바꾸고 <strong><code>add</code>까지 해 준다</strong></td></tr>
       <tr><td>파일을 지운다</td><td><code>git rm 이름</code></td><td>지우고 <strong><code>add</code>까지 해 준다</strong></td></tr>
@@ -1081,7 +1081,7 @@ $ git merge origin/main                # 보고 나서 합친다</code></pre>
   <details>
     <summary><strong>되돌리는 명령 — 이름만 알아 둔다</strong></summary>
     <div class="tablewrap">
-    <table>
+    <table><caption>되돌리는 명령의 이름</caption>
       <tr><th>이럴 때</th><th>이걸 찾아본다</th></tr>
       <tr><td>충돌 상태를 통째로 취소한다</td><td><code>git merge --abort</code> (⑥절)</td></tr>
       <tr><td>rebase 도중에 취소한다</td><td><code>git rebase --abort</code></td></tr>
@@ -1105,7 +1105,7 @@ $ git merge origin/main                # 보고 나서 합친다</code></pre>
       널리 쓰이는 방식은 <strong>앞에 종류를 붙이는 것</strong>이다.
     </p>
     <div class="tablewrap">
-    <table>
+    <table><caption>커밋 메시지 앞머리</caption>
       <tr><th>앞머리</th><th>언제</th><th>예</th></tr>
       <tr><td><code>feature/</code></td><td>기능을 새로 넣는다</td><td><code>feature/cone-detect</code></td></tr>
       <tr><td><code>fix/</code></td><td>고장을 고친다</td><td><code>fix/lidar-nan</code></td></tr>
@@ -1126,5 +1126,6 @@ $ git merge origin/main                # 보고 나서 합친다</code></pre>
 </div>
 
 <script src="../assets/site.js" defer></script>
+<script src="assets/lecture.js" defer></script>
 </body>
 </html>
