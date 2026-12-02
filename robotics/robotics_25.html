@@ -7,6 +7,9 @@
 <script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}})();</script>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="assets/lecture.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']]},
+  options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
 <header class="bar">
@@ -135,10 +138,11 @@
   <p>
     거리 r, 각도 θ인 점을 1-2의 축 위에 놓으면 직각삼각형이 하나 생긴다. 빗변이 r이고, x축 쪽 변이 x, 그것과 직각인 변이 y다.
   </p>
-<pre><code>θ = angle_min + i × angle_increment        (24회)
-
-x = r × cos θ
-y = r × sin θ</code></pre>
+$$\begin{aligned}
+\theta &= \texttt{angle_min} + i \times \texttt{angle_increment} \qquad \text{(24회)} \\[4pt]
+x &= r\cos\theta \\
+y &= r\sin\theta
+\end{aligned}$$
   <figure class="narrow">
     <img src="assets/img/25_polar_to_xy.png" width="520"
          alt="아래 오른쪽의 검은 점(라이다)에서 위로 붉은 x축, 왼쪽으로 초록 y축이 뻗는다. 라이다에서 왼쪽 위의 점 P까지 파란 선 r 0.195미터가 x축과 30도를 이룬다. P에서 x축과 y축으로 내린 점선에 x는 r 코사인 세타 0.169, y는 r 사인 세타 0.097이라고 적혀 있다">
@@ -146,10 +150,11 @@ y = r × sin θ</code></pre>
       각도 θ는 x축에서 y축 쪽으로 잰다.</figcaption>
   </figure>
   <p>숫자를 넣어 본다. 인덱스 18, <code>angle_min</code> 0.0024 rad, <code>angle_increment</code> 0.02896 rad, 거리 0.195 m.</p>
-<pre><code>θ = 0.0024 + 18 × 0.02896 = 0.5237 rad   (= 30.0도)
-
-x = 0.195 × cos(0.5237) = 0.195 × 0.866 = 0.169 m     앞으로 16.9 cm
-y = 0.195 × sin(0.5237) = 0.195 × 0.500 = 0.097 m     왼쪽으로 9.7 cm</code></pre>
+$$\begin{aligned}
+\theta &= 0.0024 + 18 \times 0.02896 = 0.5237\ \text{rad} \qquad (= 30.0^\circ) \\[4pt]
+x &= 0.195 \times \cos(0.5237) = 0.195 \times 0.866 = 0.169\ \text{m} \qquad \text{앞으로 16.9 cm} \\
+y &= 0.195 \times \sin(0.5237) = 0.195 \times 0.500 = 0.097\ \text{m} \qquad \text{왼쪽으로 9.7 cm}
+\end{aligned}$$
   <p>
     각도가 0~180도 사이이면 sin이 +라서 y가 +, 180~360도 사이이면 y가 −가 된다. <strong>좌우는 따로 따지지 않아도 부호로 나온다.</strong>
   </p>
@@ -377,12 +382,13 @@ $ ros2 run cone_drive scan_points</code></pre>
 
   <h3 id="toxy-dist">1-5 두 점 사이의 거리</h3>
   <p>이 절의 처음 물음으로 돌아간다. 0도 쪽의 점 A와 90도 쪽의 점 B 사이는 얼마인가? 이제 둘 다 좌표가 있다.</p>
-<pre><code>d = √( (x₁ − x₂)² + (y₁ − y₂)² )          C++ 에서는  std::hypot(x1 - x2, y1 - y2)
-
-A = (0.763, 0.002)      0도 방향, 거리 0.763 m
-B = (0.015, 3.234)      90도 방향, 거리 3.234 m
-
-d = √( 0.748² + 3.232² ) = √11.006 = 3.318 m</code></pre>
+$$d = \sqrt{(x_1 - x_2)^2 + (y_1 - y_2)^2}$$
+  <p>C++에서는 <code>std::hypot(x1 - x2, y1 - y2)</code>로 구한다. 두 점의 값을 넣는다.</p>
+$$\begin{aligned}
+A &= (0.763,\ 0.002) \qquad \text{0도 방향, 거리 0.763 m} \\
+B &= (0.015,\ 3.234) \qquad \text{90도 방향, 거리 3.234 m} \\[4pt]
+d &= \sqrt{0.748^2 + 3.232^2} = \sqrt{11.006} = 3.318\ \text{m}
+\end{aligned}$$
   <div class="interp">
     <strong>해석:</strong> 3.32m다. 거리를 뺀 2.44m보다 88cm나 길다. <a class="ref" href="#fig-scan-xy"></a>의 주황 점선이 이 길이다.
     직교좌표에서는 <strong>같은 축의 값끼리 빼는 것이 뜻을 가진다</strong> — 극좌표에서 안 되던 것이 이것이다.
@@ -416,17 +422,18 @@ d = √( 0.748² + 3.232² ) = √11.006 = 3.318 m</code></pre>
     평면에서 두 좌표계는 두 가지로만 어긋날 수 있다. <strong>축이 돌아가 있거나</strong>(각 φ), <strong>원점이 떨어져 있거나</strong>(t<sub>x</sub>, t<sub>y</sub>). 그래서 좌표 변환도 그 둘을 차례로 하면 된다.
     여기서 φ와 (t<sub>x</sub>, t<sub>y</sub>)는 <strong>옮겨 갈 좌표계에서 본, 원래 좌표계의 방향과 자리</strong>다.
   </p>
-<pre><code>(1) 회전 — 축이 φ 만큼 돌아가 있으면 그만큼 돌린다
-
-    ⎡ x′ ⎤   ⎡ cos φ   −sin φ ⎤ ⎡ x ⎤             x′ = x·cos φ − y·sin φ
-    ⎣ y′ ⎦ = ⎣ sin φ    cos φ ⎦ ⎣ y ⎦      풀면    y′ = x·sin φ + y·cos φ
-
-(2) 평행이동 — 원점이 (tx, ty) 떨어져 있으면 그만큼 민다
-
-    ⎡ x″ ⎤   ⎡ x′ ⎤   ⎡ tx ⎤
-    ⎣ y″ ⎦ = ⎣ y′ ⎦ + ⎣ ty ⎦
-
-한 줄로   p″ = R(φ)·p + t</code></pre>
+  <p><strong>(1) 회전</strong> — 축이 φ만큼 돌아가 있으면 그만큼 돌린다.</p>
+$$\begin{bmatrix} x' \\ y' \end{bmatrix} =
+\begin{bmatrix} \cos\phi & -\sin\phi \\ \sin\phi & \cos\phi \end{bmatrix}
+\begin{bmatrix} x \\ y \end{bmatrix}
+\qquad\text{풀면}\qquad
+\begin{aligned} x' &= x\cos\phi - y\sin\phi \\ y' &= x\sin\phi + y\cos\phi \end{aligned}$$
+  <p><strong>(2) 평행이동</strong> — 원점이 (t<sub>x</sub>, t<sub>y</sub>) 떨어져 있으면 그만큼 민다.</p>
+$$\begin{bmatrix} x'' \\ y'' \end{bmatrix} =
+\begin{bmatrix} x' \\ y' \end{bmatrix} +
+\begin{bmatrix} t_x \\ t_y \end{bmatrix}$$
+  <p>둘을 한 줄로 쓰면 이렇다.</p>
+$$\mathbf{p}'' = R(\phi)\,\mathbf{p} + \mathbf{t}$$
   <p>
     가운데의 2×2 행렬 R(φ)를 <strong>회전 행렬(rotation matrix)</strong>이라고 한다. 첫 열 (cos φ, sin φ)는 「원래 x축이 새 좌표계에서 가리키는 방향」이고,
     둘째 열 (−sin φ, cos φ)는 「원래 y축이 가리키는 방향」이다. 회전한 뒤에 민다 — <strong>순서가 있다.</strong> 거꾸로 하면 민 것까지 같이 돌아가 다른 자리가 된다.
@@ -440,29 +447,42 @@ d = √( 0.748² + 3.232² ) = √11.006 = 3.318 m</code></pre>
   <p>
     점 (x, y) 끝에 <strong>1을 하나 덧붙여 (x, y, 1)로 적으면</strong> 회전과 평행이동을 <strong>3×3 행렬 하나</strong>에 함께 담을 수 있다.
   </p>
-<pre><code>⎡ x″ ⎤   ⎡ cos φ   −sin φ   tx ⎤ ⎡ x ⎤
-⎢ y″ ⎥ = ⎢ sin φ    cos φ   ty ⎥ ⎢ y ⎥          T = ⎡ R  t ⎤
-⎣ 1  ⎦   ⎣   0        0      1 ⎦ ⎣ 1 ⎦              ⎣ 0  1 ⎦
-
-첫 줄을 풀면   x″ = x·cos φ − y·sin φ + tx      ← 2-2의 (1)과 (2)를 합친 것과 같다</code></pre>
+$$\begin{bmatrix} x'' \\ y'' \\ 1 \end{bmatrix} =
+\begin{bmatrix} \cos\phi & -\sin\phi & t_x \\ \sin\phi & \cos\phi & t_y \\ 0 & 0 & 1 \end{bmatrix}
+\begin{bmatrix} x \\ y \\ 1 \end{bmatrix},
+\qquad
+T = \begin{bmatrix} R & \mathbf{t} \\ \mathbf{0} & 1 \end{bmatrix}$$
+  <p>첫 줄을 풀면 2-2의 (1)과 (2)를 합친 것과 같다.</p>
+$$x'' = x\cos\phi - y\sin\phi + t_x$$
   <p>
     이렇게 1을 덧붙여 적는 좌표를 <strong>동차좌표(homogeneous coordinates)</strong>라고 하고, 회전과 평행이동을 한데 담은 행렬 T를 <strong>변환 행렬</strong>이라고 한다.
     덧붙인 1이 하는 일은 하나다 — <strong>더하기(평행이동)를 곱하기 안으로 끌어들인다.</strong> 그러면 변환을 잇는 것이 행렬을 곱하는 것이 된다.
   </p>
-<pre><code>T(라이다 → 출발한 자리) = T(몸체 → 출발한 자리) · T(라이다 → 몸체)        뒤에 할 것을 왼쪽에 쓴다</code></pre>
+$$T(\text{라이다} \to \text{출발한 자리}) = T(\text{몸체} \to \text{출발한 자리})\; T(\text{라이다} \to \text{몸체})$$
+  <p>뒤에 할 것을 왼쪽에 쓴다.</p>
 
   <h3 id="tr-num">2-4 숫자를 넣어 본다</h3>
   <p>터틀봇3의 몸체에서 본 라이다는 돌아가지 않았고(φ = 0), 3.2cm 뒤에 있다(t<sub>x</sub> = −0.032, t<sub>y</sub> = 0). 그림의 점 P를 옮긴다.</p>
-<pre><code>⎡ 1  0  −0.032 ⎤ ⎡ 0.143 ⎤   ⎡ 0.143 − 0.032 ⎤   ⎡ 0.111 ⎤
-⎢ 0  1     0   ⎥ ⎢ 0.100 ⎥ = ⎢ 0.100         ⎥ = ⎢ 0.100 ⎥        몸체 기준 P = (0.111, 0.100)
-⎣ 0  0     1   ⎦ ⎣   1   ⎦   ⎣ 1             ⎦   ⎣   1   ⎦</code></pre>
+$$\begin{bmatrix} 1 & 0 & -0.032 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}
+\begin{bmatrix} 0.143 \\ 0.100 \\ 1 \end{bmatrix} =
+\begin{bmatrix} 0.143 - 0.032 \\ 0.100 \\ 1 \end{bmatrix} =
+\begin{bmatrix} 0.111 \\ 0.100 \\ 1 \end{bmatrix}$$
+  <p>몸체 기준 P = (0.111, 0.100)이다.</p>
   <p>
     라이다가 뒤에 있으니, 라이다가 「14.3cm 앞」이라고 본 점은 몸체 가운데에서는 「11.1cm 앞」이다. 부호가 헷갈릴 때는 말로 확인한다 — <strong>뒤에서 본 것이 더 멀리 보인다.</strong>
     회전이 들어가는 경우도 하나 해 본다. 라이다를 <strong>반 바퀴(180도) 돌려</strong> 달았다면 cos 180° = −1, sin 180° = 0이다.
   </p>
-<pre><code>⎡ −1   0  −0.032 ⎤ ⎡ 0.762 ⎤   ⎡ −0.762 − 0.032 ⎤   ⎡ −0.794 ⎤
-⎢  0  −1     0   ⎥ ⎢ 0.006 ⎥ = ⎢ −0.006         ⎥ = ⎢ −0.006 ⎥     라이다가 「앞」이라고 본 것이 실제로는 로봇의 뒤에 있다
-⎣  0   0     1   ⎦ ⎣   1   ⎦   ⎣ 1              ⎦   ⎣    1   ⎦</code></pre>
+$$\begin{bmatrix} -1 & 0 & -0.032 \\ 0 & -1 & 0 \\ 0 & 0 & 1 \end{bmatrix}
+\begin{bmatrix} 0.762 \\ 0.006 \\ 1 \end{bmatrix} =
+\begin{bmatrix} -0.762 - 0.032 \\ -0.006 \\ 1 \end{bmatrix} =
+\begin{bmatrix} -0.794 \\ -0.006 \\ 1 \end{bmatrix}$$
+  <p>라이다가 「앞」이라고 본 것이 실제로는 로봇의 뒤에 있다. 두 경우를 위에서 내려다본 모습이 <a class="ref" href="#fig-transform-cases"></a>에 있다.</p>
+  <figure id="fig-transform-cases">
+    <img src="assets/img/25_transform_cases.png" width="720"
+         alt="두 칸. 왼쪽 칸은 라이다를 그대로 단 경우로, 회색 원인 몸체 가운데의 검은 원점에서 위로 붉은 몸체 x, 왼쪽으로 초록 몸체 y가 나가고, 그 3.2센티미터 아래 파란 라이다 원점에서 같은 방향의 점선 축이 나간다. 왼쪽 위의 주황 점 P는 라이다 기준 0.143, 0.100, 몸체 기준 0.111, 0.100. 오른쪽 칸은 라이다를 180도 돌려 단 경우로, 라이다의 x 점선이 아래(로봇의 뒤)를 향하고, 그 방향 0.76미터 아래의 점 P는 라이다 기준 0.762, 0.006, 몸체 기준 -0.794, -0.006">
+    <figcaption>2-4의 두 계산을 위에서 내려다본 모습. 굵은 축이 몸체 좌표계, 점선 축이 라이다 좌표계다.
+      (1)은 축 방향이 같아 x만 3.2cm 줄고, (2)는 라이다의 x가 로봇의 뒤를 향해 <strong>x와 y의 부호가 모두 뒤집힌다.</strong> 두 칸의 축척은 다르다.</figcaption>
+  </figure>
   <div class="interp">
     <strong>해석:</strong> 회전과 평행이동은 모양을 늘이거나 찌그러뜨리지 않는다. 그래서 <strong>좌표계를 바꿔도 두 점 사이의 거리는 바뀌지 않는다.</strong> 변환을 직접 짰을 때 맞게 짰는지 확인하는 쉬운 방법이 이것이다.
     그런데 이 −0.032를 사람이 코드에 적어 넣으면 로봇이 바뀔 때마다 고쳐야 하고, 고치는 것을 잊으면 조용히 틀린다. <strong>로봇은 사실 이 숫자를 스스로 알고 있다.</strong> 다음 절이 그 이야기다.
@@ -752,6 +772,10 @@ target_link_libraries(scan_points PRIVATE
   <div class="box firstseen">
     <p class="boxtitle">🆕 이 코드에서 처음 나오는 것</p>
     <dl>
+      <dt><code>in.header = msg-&gt;header;</code></dt>
+      <dd><strong><code>in</code>이 어느 프레임의 점인지 정하는 줄</strong>이다. 스캔 메시지의 <code>header</code>를 통째로 복사한다.
+        <code>frame_id</code>는 라이다 드라이버가 스캔에 붙여 보낸 <code>base_scan</code>이고(23회 <code>/scan</code> 출력의 <code>frame_id: base_scan</code>), <code>stamp</code>는 그 스캔을 잰 시각이다.
+        코드 어디에도 <code>"base_scan"</code>을 적지 않았다 — 메시지가 들고 온 이름을 따라가므로 라이다가 바뀌어도 이 줄은 그대로다.</dd>
       <dt><code>tf_buffer_-&gt;transform(in, target_frame_)</code></dt>
       <dd><code>in</code>의 <code>header.frame_id</code>(어디서)와 둘째 인자(어디로)를 보고, <code>header.stamp</code> 시각의 관계로 점을 옮겨 <strong>새 <code>PointStamped</code>를 돌려준다.</strong> 돌려받은 것의 <code>frame_id</code>는 옮겨 간 프레임 이름으로 바뀌어 있다.</dd>
       <dt><code>tf2_geometry_msgs/tf2_geometry_msgs.hpp</code></dt>
@@ -980,6 +1004,7 @@ $ ros2 run cone_drive scan_points --ros-args -p target_frame:=base_footprint
 [WARN] [1794551254.572071950] [scan_points]: base_scan → base_footprint 로 옮기지 못했습니다: "base_footprint" passed to lookupTransform argument target_frame does not exist.
 [INFO] [1794551254.661811567] [scan_points]: base_scan 기준 A (0.765, 0.004) · base_footprint 기준 A (0.733, 0.004, 0.182)
 [INFO] [1794551255.701950158] [scan_points]: base_scan 기준 A (0.765, -0.023) · base_footprint 기준 A (0.733, -0.023, 0.182)</code></pre>
+  <p>줄마다 앞에 찍힌 <code>base_scan</code>이 <code>in.header.frame_id</code>다. <code>in.header = msg-&gt;header;</code>로 스캔 메시지에서 옮겨 온 이름이고, 뒤에 찍힌 이름은 <code>transform()</code>이 돌려준 <code>out</code>의 <code>frame_id</code>다.</p>
   <div class="interp">
     <strong>해석:</strong> 네 가지를 읽는다.
     (1) x가 0.765에서 <strong>0.733으로 0.032 줄었다.</strong> 2-4에서 행렬로 손으로 구한 것과 같다. 우리는 3.2cm를 알려 준 적이 없는데 TF2가 <code>/tf_static</code>에서 받아 알고 있었다.
@@ -1247,8 +1272,10 @@ ament_package()</code></pre></div>
   <details>
     <summary>거꾸로 가기 — x, y에서 거리와 각도로 (<code>atan2</code>)</summary>
     <p>직교좌표에서 극좌표로 돌아가는 식도 있다.</p>
-<pre><code>r = √(x² + y²)            C++ 에서는  std::hypot(x, y)
-θ = atan2(y, x)           C++ 에서는  std::atan2(y, x)   — 결과는 −π ~ π rad</code></pre>
+$$\begin{aligned}
+r &= \sqrt{x^2 + y^2} \qquad \text{C++: } \texttt{std::hypot(x, y)} \\
+\theta &= \operatorname{atan2}(y,\ x) \qquad \text{C++: } \texttt{std::atan2(y, x)} \ \text{— 결과는 } -\pi \sim \pi\ \text{rad}
+\end{aligned}$$
     <p>
       <code>atan2</code>는 23회에서 본 <code>atan</code>의 인자 둘짜리 판이다. y와 x의 부호를 따로 받으므로 <strong>네 방향을 모두 구별한다</strong> —
       <code>atan(y / x)</code>는 (1, 1)과 (−1, −1)을 같은 각으로 답하지만 <code>atan2</code>는 45도와 −135도로 가린다. 인자의 순서가 <strong>y 먼저</strong>인 것을 틀리기 쉽다.

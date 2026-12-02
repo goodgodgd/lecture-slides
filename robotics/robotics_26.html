@@ -7,6 +7,9 @@
 <script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}})();</script>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="assets/lecture.css">
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']]},
+  options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
 <header class="bar">
@@ -443,9 +446,12 @@ int main(int argc, char ** argv)
     <code>look_distance_</code>에는 지켜야 할 조건이 하나 있다. 로봇이 콘 한 쌍을 막 지나 그 콘이 옆(앞쪽 반의 끝)으로 빠지는 순간, <strong>다음 쌍이 벌써 보이고 있어야 한다.</strong>
     그 순간 다음 콘까지의 거리는 옆으로 길 폭의 절반, 앞으로 콘 간격만큼이다.
   </p>
-<pre><code>다음 콘의 겉면까지  ≈ √( (길 폭 ÷ 2)² + 콘 간격² ) − 콘 반지름
-그림의 트랙               √( 0.20² + 0.20² ) − 0.05 = 0.283 − 0.05 = 0.23 m   → 0.50 m 면 넉넉하다
-콘 간격이 0.40 m 로 벌어지면  √( 0.20² + 0.40² ) − 0.05 = 0.447 − 0.05 = 0.40 m   → 아직 안이다</code></pre>
+$$\text{다음 콘의 겉면까지} \approx \sqrt{\left(\frac{\text{길 폭}}{2}\right)^2 + \text{콘 간격}^2} - \text{콘 반지름}$$
+  <p>그림의 트랙과, 콘 간격이 0.40 m로 벌어진 경우를 넣어 본다.</p>
+$$\begin{aligned}
+\text{그림의 트랙} &: \sqrt{0.20^2 + 0.20^2} - 0.05 = 0.283 - 0.05 = 0.23\ \text{m} \qquad \text{0.50 m면 넉넉하다} \\
+\text{콘 간격 0.40 m} &: \sqrt{0.20^2 + 0.40^2} - 0.05 = 0.447 - 0.05 = 0.40\ \text{m} \qquad \text{아직 안이다}
+\end{aligned}$$
   <p>
     아무것도 안 보이는 순간에는 3-3대로 곧장 간다. 곧은 길이면 괜찮지만 굽은 길에서는 그사이에 길을 벗어날 수 있다. 거꾸로 너무 멀리 보면 S자의 다음 굽이에 선 콘까지 들어온다. 50cm에서 줄이거나 늘려 보며 로그의 점 개수와 주행이 어떻게 바뀌는지 본다.
   </p>
